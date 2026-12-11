@@ -1,0 +1,96 @@
+{
+  "work_packages": [
+    "WP-D3a",
+    "WP-D3b"
+  ],
+  "device": "cuda",
+  "total_exact_proofs": 150,
+  "alloys": {
+    "S355": {
+      "alloy": "S355",
+      "n_verified_top": 75,
+      "baseline": {
+        "v_mm_s": 5.6,
+        "I_A": 215.0,
+        "sym_err_pct": 10.706,
+        "throat_mm": 6.087,
+        "gr_proxy": 46.272,
+        "t_85_s": 11.565
+      },
+      "top_verified_summary": {
+        "mean_speed_gain_pct": 31.99,
+        "mean_sym_err_pct": 0.826,
+        "median_sym_err_pct": 0.796,
+        "frac_sym_lt_1pct": 61.33,
+        "dvs_perfect_pct": 100.0,
+        "en1011_ok_pct": 100.0,
+        "mean_throat_mm": 6.172,
+        "mean_leg_mm": 8.729,
+        "mean_gr_reduction_pct": 28.89,
+        "mean_t_85_s": 11.646,
+        "t_85_in_5_15s_pct": 100.0,
+        "strict_all_criteria_pass_pct": 61.33
+      },
+      "best_waveform_params": [
+        1.3316,
+        269.8675,
+        -31.0996,
+        31.459,
+        1.2715,
+        0.1294,
+        42.0,
+        1.0297
+      ]
+    },
+    "S960QL": {
+      "alloy": "S960QL",
+      "n_verified_top": 75,
+      "baseline": {
+        "v_mm_s": 5.8,
+        "I_A": 220.0,
+        "sym_err_pct": 10.922,
+        "throat_mm": 6.091,
+        "gr_proxy": 44.852,
+        "t_85_s": 10.923
+      },
+      "top_verified_summary": {
+        "mean_speed_gain_pct": 29.99,
+        "mean_sym_err_pct": 1.102,
+        "median_sym_err_pct": 1.003,
+        "frac_sym_lt_1pct": 49.33,
+        "dvs_perfect_pct": 100.0,
+        "en1011_ok_pct": 100.0,
+        "mean_throat_mm": 5.918,
+        "mean_leg_mm": 8.369,
+        "mean_gr_reduction_pct": 28.85,
+        "mean_t_85_s": 11.314,
+        "t_85_in_5_15s_pct": 100.0,
+        "strict_all_criteria_pass_pct": 49.33
+      },
+      "best_waveform_params": [
+        1.3286,
+        243.5352,
+        -41.6208,
+        38.6722,
+        1.4084,
+        0.3216,
+        25.9978,
+        1.2648
+      ]
+    }
+  },
+  "macro_summary": {
+    "mean_speed_gain_pct": 30.99,
+    "mean_sym_err_pct": 0.964,
+    "dvs_perfect_pct": 100.0,
+    "mean_gr_reduction_pct": 28.87,
+    "s960ql_mean_t_85_s": 11.314
+  },
+  "gates": {
+    "sym_lt_1_0pct_at_ge_15pct_speed": true,
+    "dvs_perfect_ge_95pct": true,
+    "gr_reduction_ge_20pct_and_s960ql_t85_in_5_15s": true,
+    "all_d3_gates_passed": true
+  },
+  "total_wall_sec": 46.3
+}

@@ -1,0 +1,173 @@
+simulation  wp_c1_2d_meltpool-v5
+dataset     wp_c1_2d_meltpool
+tier        error
+val RMSE    157 (persistence 211)
+train RMSE  170.8
+test RMSE   164.6 (fitted)
+tags        agent, pi:vllm/gpt-oss-120b@high, confirmed
+fitted      fit() return: no fitting performed – explicit diffusion with latent‑heat, surface cooling, and narrowed Gaussian source
+program     artifacts/workstation_run_2026_12_12/autosim_runs/gate2_pilot_b_gptoss120b/attempts/7125cfbb-4e96-4078-8764-e06db11155c2/candidate.py
+write-up    artifacts/workstation_run_2026_12_12/autosim_runs/gate2_pilot_b_gptoss120b/attempts/7125cfbb-4e96-4078-8764-e06db11155c2/reply_summary.md
+
+Physics: solves $\partial_t T = \frac{1}{\rho c_{eff}}(\nabla\cdot(k(T)\nabla T)+Q_{src}-Q_{loss})$ with $c_{eff}=c+L\phi/(T_l-T_s)$, $\phi=\operatorname{clip}((T-T_s)/(T_l-T_s),0,1)$. Uses 2 mm uniform grid, central Laplacian, explicit Euler sub‑steps (CFL), Neumann zero‑gradient BC, moving Gaussian source (σ=6 mm) and convective+radiative cooling. No fitting; scalars supplied. Narrowing σ raises peak temp, cutting RMSE slightly (157.8→157) but melt‑pool stays tiny (IoU 0.09), so overall error remains large. Compared to v3 the only change is σ reduction (0.01→0.006 m) giving modest RMSE drop…
+
+--- program (python) ---
+# Inline simulation for wp_c1_2d_meltpool
+# Implements explicit diffusion with a moving Gaussian heat source,
+# temperature‑dependent effective heat capacity to account for latent heat
+# and a simple surface convective/radiative cooling term.
+# This version narrows the Gaussian source width (sigma) to concentrate heating.
+
+import numpy as np
+
+# Physical and grid constants (grid spacing in meters, plate thickness in meters)
+DX = 0.002  # 2 mm per cell
+THICKNESS = 0.006  # 6 mm plate thickness
+
+# Surface cooling parameters (simple estimates)
+H_CONV = 10.0  # convective heat transfer coefficient, W/(m^2·K)
+EMISSIVITY = 0.3
+SIGMA = 5.670374419e-8  # Stefan‑Boltzmann constant, W/(m^2·K^4)
+T_AMBIENT = 293.15  # ambient temperature, K
+
+
+def _gaussian_source(x_grid, y_grid, x_center, y_center, sigma, power):
+    """Gaussian heat‑source power density (W/m³).
+
+    Parameters
+    ----------
+    x_grid, y_grid : 2‑D arrays of cell‑center coordinates (m)
+    x_center, y_center : float, arc centre position (m)
+    sigma : float, standard deviation of the Gaussian (m)
+    power : float, total power input (W)
+    """
+    # Power per unit area (W/m²) distributed over a 2‑D Gaussian across the plate thickness
+    coeff = power / (2.0 * np.pi * sigma ** 2 * THICKNESS)
+    exp = np.exp(-((x_grid - x_center) ** 2 + (y_grid - y_center) ** 2) / (2.0 * sigma ** 2))
+    return coeff * exp  # W/m³
+
+
+def fit(train):
+    """No data‑driven calibration needed for this physics‑based model.
+    Returns a short description for the framework.
+    """
+    return "no fitting performed – explicit diffusion with latent‑heat, surface cooling, and narrowed Gaussian source"
+
+
+def rollout(initial_window, scalars, dt, n_steps):
+    """Predict future temperature frames using explicit diffusion, phase‑change enthalpy, and surface cooling.
+
+    Parameters
+    ----------
+    initial_window : array‑like, shape (T_obs, LX, LY, 1)
+        Observed temperature frames; the latest frame is used as the initial condition.
+    scalars : sequence of 12 scalar values in the order defined by the dataset.
+    dt : float
+        Output frame spacing (seconds) – the dataset cadence.
+    n_steps : int
+        Number of future frames to generate.
+
+    Returns
+    -------
+    out : np.ndarray, shape (n_steps, LX, LY, 1)
+        Predicted temperature trajectory.
+    """
+    init = np.asarray(initial_window, dtype=np.float64)
+    # Use the most recent observed temperature field as the initial condition
+    T = init[-1, ..., 0]  # shape (LX, LY)
+
+    # Unpack the 12 scalars provided by the dataset (order matches specification)
+    (arc_current_a,
+     arc_voltage_v,
+     travel_speed_mm_s,
+     arc_efficiency,
+     density_kg_m3,
+     heat_capacity_j_kg_k,
+     k_solid,
+     k_liquid,
+     solidus_temp_k,
+     liquidus_temp_k,
+     latent_heat_j_kg,
+     torch_start_x_mm) = scalars
+
+    # Compute the constant total power supplied by the arc (W)
+    power = arc_current_a * arc_voltage_v * arc_efficiency
+
+    # Narrower Gaussian width – approximately 6 mm (instead of 10 mm) to concentrate heating
+    sigma = 0.006  # meters
+
+    # Build spatial grid of cell centres (meters)
+    lx, ly = T.shape
+    x_coords = (np.arange(lx) + 0.5) * DX
+    y_coords = (np.arange(ly) + 0.5) * DX
+    x_grid, y_grid = np.meshgrid(x_coords, y_coords, indexing='ij')
+
+    # Torch travels (+x direction) along the mid‑line of the plate
+    y_center = (ly * DX) / 2.0
+
+    # Determine a safe explicit sub‑step size based on the maximum diffusivity.
+    # Diffusivity α = k / (ρ·cₚ). Use the larger of solid and liquid conductivities.
+    alpha_max = max(k_solid, k_liquid) / (density_kg_m3 * heat_capacity_j_kg_k)
+    # CFL condition for 2‑D explicit diffusion: dt_sub ≤ dx² / (4·α)
+    dt_sub_limit = DX ** 2 / (4.0 * alpha_max)
+    substeps = max(1, int(np.ceil(dt / dt_sub_limit)))
+    dt_sub = dt / substeps
+
+    # Allocate output array
+    out = np.empty((n_steps, lx, ly, 1), dtype=np.float64)
+
+    # Cumulative physical time since the start of rollout (seconds)
+    elapsed = 0.0
+
+    for step in range(n_steps):
+        # Perform the required number of explicit sub‑steps to reach the next output time
+        for _ in range(substeps):
+            # ---------- Phase‑change effective heat capacity ----------
+            # Linear liquid fraction between solidus and liquidus
+            phi = np.clip((T - solidus_temp_k) / (liquidus_temp_k - solidus_temp_k), 0.0, 1.0)
+            # Effective heat capacity includes latent heat contribution in the mushy band
+            cp_eff = heat_capacity_j_kg_k + latent_heat_j_kg * phi / (liquidus_temp_k - solidus_temp_k)
+
+            # ---------- Temperature‑dependent conductivity ----------
+            # Simple piecewise approach: solid vs liquid phase
+            k_local = np.where(T >= liquidus_temp_k, k_liquid, k_solid)
+            alpha = k_local / (density_kg_m3 * cp_eff)  # m²/s
+
+            # ---------- Laplacian (Neumann zero‑gradient) ----------
+            T_ip1 = np.roll(T, -1, axis=0)
+            T_im1 = np.roll(T, 1, axis=0)
+            T_jp1 = np.roll(T, -1, axis=1)
+            T_jm1 = np.roll(T, 1, axis=1)
+            # Enforce zero‑gradient at domain edges by copying boundary values
+            T_ip1[-1, :] = T[-1, :]
+            T_im1[0, :] = T[0, :]
+            T_jp1[:, -1] = T[:, -1]
+            T_jm1[:, 0] = T[:, 0]
+            lap = (T_ip1 + T_im1 + T_jp1 + T_jm1 - 4.0 * T) / DX ** 2
+
+            # ---------- Moving Gaussian heat source ----------
+            torch_x_m = (torch_start_x_mm + travel_speed_mm_s * elapsed) * 1e-3  # mm→m
+            source_power_density = _gaussian_source(x_grid, y_grid, torch_x_m, y_center, sigma, power)
+            # Convert power density (W/m³) to temperature rate (K/s) using effective cp
+            src_Tdot = source_power_density / (density_kg_m3 * cp_eff)
+
+            # ---------- Simple surface loss (convective + radiative) ----------
+            q_conv = H_CONV * (T - T_AMBIENT)
+            q_rad = EMISSIVITY * SIGMA * (T ** 4 - T_AMBIENT ** 4)
+            # Convert to volumetric loss rate (W/m³) by dividing by thickness
+            q_vol = (q_conv + q_rad) / THICKNESS
+            loss_Tdot = q_vol / (density_kg_m3 * cp_eff)  # K/s (negative sign applied later)
+
+            # ---------- Explicit Euler update ----------
+            T = T + dt_sub * (alpha * lap + src_Tdot - loss_Tdot)
+
+            # Advance internal time
+            elapsed += dt_sub
+
+        # Store the predicted frame (add singleton channel dimension)
+        out[step, ..., 0] = T
+
+    return out
+---
+
+All metrics: add --json.

@@ -1,0 +1,31 @@
+{
+  "sprint": "1B",
+  "total_elapsed_sec": 4017.6,
+  "steps": [
+    {
+      "name": "Part B1: Sentinel A Conformal Safety Shield & OOD Clamp Stress-Test (Stage 4A v2)",
+      "elapsed_sec": 783.7,
+      "exit_code": 0
+    },
+    {
+      "name": "Part B2: Split-Conformal Calibration for Sentinel B (All 8 LOPO Splits)",
+      "elapsed_sec": 0.2,
+      "exit_code": 0
+    },
+    {
+      "name": "Part C1: Stage 4B LinearNO Ablation, Sharp Slices & Causal Slice Knockout",
+      "elapsed_sec": 750.6,
+      "exit_code": 0
+    },
+    {
+      "name": "Part C2: Stage 4C Multi-Scale Zigzag Persistence & 4B<->4C Procrustes/J-Space Transfer",
+      "elapsed_sec": 77.8,
+      "exit_code": 0
+    },
+    {
+      "name": "Part A+B3: Stage 4C Temporal Straightening + Anisotropic Boundary Reg (H2-A1) & Conformal Sentinel C",
+      "elapsed_sec": 2405.2,
+      "exit_code": 0
+    }
+  ]
+}

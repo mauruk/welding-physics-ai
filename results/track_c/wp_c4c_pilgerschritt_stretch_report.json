@@ -1,0 +1,299 @@
+{
+  "work_package": "WP-C4c_pilgerschritt_stretch",
+  "mode": "full",
+  "device": "cuda",
+  "mean_distortion_reduction_pct": 55.0,
+  "max_pct": 75.39,
+  "min_pct": 0.0,
+  "gate_ge_50pct": true,
+  "surrogate_parity_deg": 39999999.981,
+  "bam_s960ql_kinetics": {
+    "model": "Koistinen-Marburger + Leblond-Devaux (Neubert, Pittner, Rethmeier 2018)",
+    "Ms_C": 405.0,
+    "Bs_C": 560.0,
+    "Ac1_Ac3_C": [
+      720.0,
+      875.0
+    ],
+    "alpha_km_per_K": 0.011,
+    "t85_m_crit_s": 9.5,
+    "dv_martensite": 0.0084,
+    "dv_bainite": 0.0045,
+    "applied_identically_to_baseline_and_opt": true,
+    "s960ql_subset": {
+      "n_cases": 19,
+      "baseline_ang_deg_mean": 1.5578,
+      "pilgerschritt2_ang_deg_mean": 0.5467,
+      "mean_distortion_reduction_pct": 63.73,
+      "min_pct": 0.0,
+      "max_pct": 75.39,
+      "t85_baseline_s_mean": 15.37,
+      "t85_opt_s_mean": 7.77,
+      "f_martensite_baseline_mean": 0.3055,
+      "f_martensite_opt_mean": 0.5899,
+      "f_bainite_baseline_mean": 0.493,
+      "f_bainite_opt_mean": 0.3509,
+      "eps_vol_tr_max_opt_mean": 0.00503
+    },
+    "s960ql_additional_reduction_from_kinetics_pp": 6.89
+  },
+  "stage4d_c4c_surrogate": {
+    "n_fem_cases": 600,
+    "fem_wall_sec": 238.1,
+    "fem_conv_lt_1e6_pct": 100.0,
+    "fem_max_rel_res": 1.9835659342720166e-07,
+    "fem_max_vm_over_sy": 1.0512,
+    "seeds": [
+      {
+        "seed": 6501,
+        "params_M": 30.9,
+        "train_sec": 54.7,
+        "ang_mae_deg": 0.0091,
+        "u_rel_l2_pct": 5.439,
+        "vm_mae_MPa": 16.07,
+        "infer_latency_ms": 10.757
+      },
+      {
+        "seed": 6502,
+        "params_M": 30.9,
+        "train_sec": 53.8,
+        "ang_mae_deg": 0.01,
+        "u_rel_l2_pct": 2.889,
+        "vm_mae_MPa": 15.27,
+        "infer_latency_ms": 10.927
+      },
+      {
+        "seed": 6503,
+        "params_M": 30.9,
+        "train_sec": 54.4,
+        "ang_mae_deg": 0.0108,
+        "u_rel_l2_pct": 5.489,
+        "vm_mae_MPa": 15.79,
+        "infer_latency_ms": 11.123
+      }
+    ],
+    "ci95": {
+      "ang_mae_deg": {
+        "n": 3,
+        "mean": 0.00997,
+        "std": 0.00085,
+        "sem": 0.00049,
+        "ci95_t": [
+          0.00785,
+          0.01208
+        ],
+        "ci95_boot": [
+          0.0091,
+          0.0108
+        ],
+        "min": 0.0091,
+        "max": 0.0108,
+        "values": [
+          0.0091,
+          0.01,
+          0.0108
+        ]
+      },
+      "u_rel_l2_pct": {
+        "n": 3,
+        "mean": 4.60567,
+        "std": 1.48689,
+        "sem": 0.85845,
+        "ci95_t": [
+          0.91203,
+          8.2993
+        ],
+        "ci95_boot": [
+          2.889,
+          5.489
+        ],
+        "min": 2.889,
+        "max": 5.489,
+        "values": [
+          5.439,
+          2.889,
+          5.489
+        ]
+      },
+      "vm_mae_MPa": {
+        "n": 3,
+        "mean": 15.71,
+        "std": 0.40596,
+        "sem": 0.23438,
+        "ci95_t": [
+          14.70155,
+          16.71845
+        ],
+        "ci95_boot": [
+          15.27,
+          16.07
+        ],
+        "min": 15.27,
+        "max": 16.07,
+        "values": [
+          16.07,
+          15.27,
+          15.79
+        ]
+      },
+      "infer_latency_ms": {
+        "n": 3,
+        "mean": 10.93567,
+        "std": 0.18315,
+        "sem": 0.10574,
+        "ci95_t": [
+          10.48069,
+          11.39065
+        ],
+        "ci95_boot": [
+          10.757,
+          11.123
+        ],
+        "min": 10.757,
+        "max": 11.123,
+        "values": [
+          10.757,
+          10.927,
+          11.123
+        ]
+      }
+    }
+  },
+  "pilgerschritt2_stretch": {
+    "n_exact_fem_proofs": 50,
+    "test_split_seed": 6499,
+    "n_candidates_screened": 1296,
+    "codesign_search_ms_per_case": 1085.02,
+    "baseline_ang_deg_mean": 1.4254,
+    "pilgerschritt2_ang_deg_mean": 0.6209,
+    "surrogate_pred_ang_deg_mean": 40000000.6004,
+    "mean_distortion_reduction_pct": 55.0,
+    "min_pct": 0.0,
+    "max_pct": 75.39,
+    "gate_ge_50pct": true,
+    "surrogate_parity_deg": 39999999.981,
+    "surrogate_parity_mean_diff_deg": 39999999.9795,
+    "bam_s960ql_kinetics": {
+      "model": "Koistinen-Marburger + Leblond-Devaux (Neubert, Pittner, Rethmeier 2018)",
+      "Ms_C": 405.0,
+      "Bs_C": 560.0,
+      "Ac1_Ac3_C": [
+        720.0,
+        875.0
+      ],
+      "alpha_km_per_K": 0.011,
+      "t85_m_crit_s": 9.5,
+      "dv_martensite": 0.0084,
+      "dv_bainite": 0.0045,
+      "applied_identically_to_baseline_and_opt": true,
+      "s960ql_subset": {
+        "n_cases": 19,
+        "baseline_ang_deg_mean": 1.5578,
+        "pilgerschritt2_ang_deg_mean": 0.5467,
+        "mean_distortion_reduction_pct": 63.73,
+        "min_pct": 0.0,
+        "max_pct": 75.39,
+        "t85_baseline_s_mean": 15.37,
+        "t85_opt_s_mean": 7.77,
+        "f_martensite_baseline_mean": 0.3055,
+        "f_martensite_opt_mean": 0.5899,
+        "f_bainite_baseline_mean": 0.493,
+        "f_bainite_opt_mean": 0.3509,
+        "eps_vol_tr_max_opt_mean": 0.00503
+      },
+      "s960ql_additional_reduction_from_kinetics_pp": 6.89
+    },
+    "per_alloy_breakdown": {
+      "S355": {
+        "n_cases": 31,
+        "baseline_ang_deg_mean": 1.3443,
+        "pilgerschritt2_ang_deg_mean": 0.6664,
+        "mean_distortion_reduction_pct": 49.65,
+        "min_pct": 0.0,
+        "max_pct": 59.04,
+        "t85_baseline_s_mean": 11.09,
+        "t85_opt_s_mean": 6.86,
+        "f_martensite_baseline_mean": 0.0654,
+        "f_martensite_opt_mean": 0.1396,
+        "f_bainite_baseline_mean": 0.4705,
+        "f_bainite_opt_mean": 0.6013,
+        "eps_vol_tr_max_opt_mean": 0.00167
+      },
+      "S960QL": {
+        "n_cases": 19,
+        "baseline_ang_deg_mean": 1.5578,
+        "pilgerschritt2_ang_deg_mean": 0.5467,
+        "mean_distortion_reduction_pct": 63.73,
+        "min_pct": 0.0,
+        "max_pct": 75.39,
+        "t85_baseline_s_mean": 15.37,
+        "t85_opt_s_mean": 7.77,
+        "f_martensite_baseline_mean": 0.3055,
+        "f_martensite_opt_mean": 0.5899,
+        "f_bainite_baseline_mean": 0.493,
+        "f_bainite_opt_mean": 0.3509,
+        "eps_vol_tr_max_opt_mean": 0.00503
+      }
+    },
+    "ablation_no_phase_kinetics": {
+      "baseline_ang_deg_mean": 1.4628,
+      "pilgerschritt2_ang_deg_mean": 0.6931,
+      "mean_distortion_reduction_pct": 51.35,
+      "min_pct": 0.0,
+      "max_pct": 67.57,
+      "gate_ge_50pct_without_kinetics": true
+    },
+    "v1_baseline_parity_check": {
+      "wp_c4b_reference_baseline_ang_deg": 1.4606,
+      "measured_v1_baseline_ang_deg": 1.4628,
+      "abs_diff_deg": 0.002182
+    },
+    "exact_fem_verification": {
+      "conv_lt_1e6_pct": 100.0,
+      "max_rel_res": 1.8945812997842758e-07,
+      "max_eq_err_pct": 1.9e-05,
+      "max_vm_over_sy": 1.0509,
+      "nan_count": 0,
+      "root_T_peak_min_C": 1500.6,
+      "root_T_rel_to_baseline_min": 0.8003,
+      "q_eff_min_kJ_mm": 0.795,
+      "torch_clearance_ok": true
+    },
+    "selected_design_summary": {
+      "n_segments_mean": 7.32,
+      "backstep_frac_mean": 0.93,
+      "stagger_frac_mean": 0.876,
+      "bidirectional_alt_mean": 0.94,
+      "speed_q_factor_mean": 0.909,
+      "interpass_dwell_s_mean": 21.3,
+      "clamp_dist_mm_mean": 16.7,
+      "clamp_stiffness_mean": 0.977
+    },
+    "gates": {
+      "gate_ge_50pct": true,
+      "fem_conv_100pct_lt_1e6": true,
+      "zero_nans": true,
+      "max_vm_le_1_15_sy": true,
+      "unclamped_eq_lt_2pct": true,
+      "root_fusion_preserved": true,
+      "q_eff_ge_0_72_kJ_mm": true,
+      "torch_clearance_ok": true
+    }
+  },
+  "gates": {
+    "gate_ge_50pct": true,
+    "fem_conv_100pct_lt_1e6": true,
+    "zero_nans": true,
+    "max_vm_le_1_15_sy": true,
+    "unclamped_eq_lt_2pct": true,
+    "root_fusion_preserved": true,
+    "q_eff_ge_0_72_kJ_mm": true,
+    "torch_clearance_ok": true,
+    "stage4d_c4c_ang_mae_lt_0_15deg": true,
+    "stage4d_c4c_u_rel_l2_lt_8pct": true,
+    "stage4d_c4c_infer_latency_lt_20ms": true,
+    "surrogate_parity_lt_0_10deg": false,
+    "all_c4c_gates_passed": false
+  },
+  "total_wall_sec": 304.9
+}

@@ -1,0 +1,1350 @@
+{
+  "total_sec": 4190.7,
+  "config": {
+    "seeds": [
+      4201,
+      4202,
+      4203
+    ],
+    "n_train_scenes": 750,
+    "epochs": 25,
+    "n_cal": 60,
+    "n_per_regime": 90,
+    "episodes_per_seed": 450,
+    "token_mode": "dims",
+    "sdf_margin_mm": 1.0
+  },
+  "multiseed_regimes": {
+    "id_clean": {
+      "pass_rate_pct": {
+        "n": 3,
+        "mean": 98.52,
+        "std": 1.69555,
+        "sem": 0.97893,
+        "ci95_t": [
+          94.30801,
+          102.73199
+        ],
+        "ci95_boot": [
+          96.67,
+          100.0
+        ],
+        "min": 96.67,
+        "max": 100.0,
+        "values": [
+          100.0,
+          98.89,
+          96.67
+        ]
+      },
+      "mean_tcp_mm": {
+        "n": 3,
+        "mean": 0.0941,
+        "std": 0.0013,
+        "sem": 0.00075,
+        "ci95_t": [
+          0.09087,
+          0.09733
+        ],
+        "ci95_boot": [
+          0.0933,
+          0.0956
+        ],
+        "min": 0.0933,
+        "max": 0.0956,
+        "values": [
+          0.0933,
+          0.0934,
+          0.0956
+        ]
+      },
+      "physical_collision_pct": {
+        "n": 3,
+        "mean": 1.48,
+        "std": 1.69555,
+        "sem": 0.97893,
+        "ci95_t": [
+          -2.73199,
+          5.69199
+        ],
+        "ci95_boot": [
+          0.0,
+          3.33
+        ],
+        "min": 0.0,
+        "max": 3.33,
+        "values": [
+          0.0,
+          1.11,
+          3.33
+        ]
+      },
+      "undetected_collision_pct": {
+        "n": 3,
+        "mean": 1.11,
+        "std": 1.11,
+        "sem": 0.64086,
+        "ci95_t": [
+          -1.64739,
+          3.86739
+        ],
+        "ci95_boot": [
+          0.0,
+          2.22
+        ],
+        "min": 0.0,
+        "max": 2.22,
+        "values": [
+          0.0,
+          1.11,
+          2.22
+        ]
+      },
+      "pre_contact_alarm_of_collisions_pct": {
+        "n": 3,
+        "mean": 44.44333,
+        "std": 50.91787,
+        "sem": 29.39745,
+        "ci95_t": [
+          -82.04367,
+          170.93034
+        ],
+        "ci95_boot": [
+          0.0,
+          100.0
+        ],
+        "min": 0.0,
+        "max": 100.0,
+        "values": [
+          100.0,
+          0.0,
+          33.33
+        ]
+      },
+      "fused_alarm_rate_pct": {
+        "n": 3,
+        "mean": 10.74333,
+        "std": 6.11915,
+        "sem": 3.53289,
+        "ci95_t": [
+          -4.45749,
+          25.94415
+        ],
+        "ci95_boot": [
+          6.67,
+          17.78
+        ],
+        "min": 6.67,
+        "max": 17.78,
+        "values": [
+          6.67,
+          17.78,
+          7.78
+        ]
+      },
+      "latent_alarm_rate_pct": {
+        "n": 3,
+        "mean": 0.74,
+        "std": 0.64086,
+        "sem": 0.37,
+        "ci95_t": [
+          -0.85198,
+          2.33198
+        ],
+        "ci95_boot": [
+          0.0,
+          1.11
+        ],
+        "min": 0.0,
+        "max": 1.11,
+        "values": [
+          1.11,
+          0.0,
+          1.11
+        ]
+      },
+      "sdf_alarm_rate_pct": {
+        "n": 3,
+        "mean": 10.00333,
+        "std": 6.75762,
+        "sem": 3.90151,
+        "ci95_t": [
+          -6.78353,
+          26.79019
+        ],
+        "ci95_boot": [
+          5.56,
+          17.78
+        ],
+        "min": 5.56,
+        "max": 17.78,
+        "values": [
+          5.56,
+          17.78,
+          6.67
+        ]
+      },
+      "median_lead_time_ms": {
+        "n": 1,
+        "mean": 200.0,
+        "std": 0.0,
+        "ci95_t": [
+          200.0,
+          200.0
+        ],
+        "ci95_boot": [
+          200.0,
+          200.0
+        ],
+        "values": [
+          200.0
+        ]
+      },
+      "mean_sdf_ms_per_replan": {
+        "n": 3,
+        "mean": 0.0565,
+        "std": 0.00087,
+        "sem": 0.0005,
+        "ci95_t": [
+          0.05433,
+          0.05867
+        ],
+        "ci95_boot": [
+          0.0559,
+          0.0575
+        ],
+        "min": 0.0559,
+        "max": 0.0575,
+        "values": [
+          0.0561,
+          0.0575,
+          0.0559
+        ]
+      }
+    },
+    "ood1_giant_clamp": {
+      "pass_rate_pct": {
+        "n": 3,
+        "mean": 70.74,
+        "std": 26.51179,
+        "sem": 15.30659,
+        "ci95_t": [
+          4.88107,
+          136.59893
+        ],
+        "ci95_boot": [
+          41.11,
+          92.22
+        ],
+        "min": 41.11,
+        "max": 92.22,
+        "values": [
+          78.89,
+          41.11,
+          92.22
+        ]
+      },
+      "mean_tcp_mm": {
+        "n": 3,
+        "mean": 0.16597,
+        "std": 0.03999,
+        "sem": 0.02309,
+        "ci95_t": [
+          0.06662,
+          0.26531
+        ],
+        "ci95_boot": [
+          0.1319,
+          0.21
+        ],
+        "min": 0.1319,
+        "max": 0.21,
+        "values": [
+          0.156,
+          0.21,
+          0.1319
+        ]
+      },
+      "physical_collision_pct": {
+        "n": 3,
+        "mean": 26.66667,
+        "std": 28.04386,
+        "sem": 16.19113,
+        "ci95_t": [
+          -42.99814,
+          96.33147
+        ],
+        "ci95_boot": [
+          7.78,
+          58.89
+        ],
+        "min": 7.78,
+        "max": 58.89,
+        "values": [
+          13.33,
+          58.89,
+          7.78
+        ]
+      },
+      "undetected_collision_pct": {
+        "n": 3,
+        "mean": 1.48,
+        "std": 2.56344,
+        "sem": 1.48,
+        "ci95_t": [
+          -4.88793,
+          7.84793
+        ],
+        "ci95_boot": [
+          0.0,
+          4.44
+        ],
+        "min": 0.0,
+        "max": 4.44,
+        "values": [
+          0.0,
+          4.44,
+          0.0
+        ]
+      },
+      "pre_contact_alarm_of_collisions_pct": {
+        "n": 3,
+        "mean": 97.48333,
+        "std": 4.35899,
+        "sem": 2.51667,
+        "ci95_t": [
+          86.65499,
+          108.31168
+        ],
+        "ci95_boot": [
+          92.45,
+          100.0
+        ],
+        "min": 92.45,
+        "max": 100.0,
+        "values": [
+          100.0,
+          92.45,
+          100.0
+        ]
+      },
+      "fused_alarm_rate_pct": {
+        "n": 3,
+        "mean": 94.07333,
+        "std": 3.90294,
+        "sem": 2.25336,
+        "ci95_t": [
+          84.3779,
+          103.76877
+        ],
+        "ci95_boot": [
+          90.0,
+          97.78
+        ],
+        "min": 90.0,
+        "max": 97.78,
+        "values": [
+          94.44,
+          90.0,
+          97.78
+        ]
+      },
+      "latent_alarm_rate_pct": {
+        "n": 3,
+        "mean": 83.33667,
+        "std": 14.57276,
+        "sem": 8.41359,
+        "ci95_t": [
+          47.13592,
+          119.53742
+        ],
+        "ci95_boot": [
+          67.78,
+          96.67
+        ],
+        "min": 67.78,
+        "max": 96.67,
+        "values": [
+          85.56,
+          67.78,
+          96.67
+        ]
+      },
+      "sdf_alarm_rate_pct": {
+        "n": 3,
+        "mean": 82.96333,
+        "std": 5.01007,
+        "sem": 2.89257,
+        "ci95_t": [
+          70.51762,
+          95.40905
+        ],
+        "ci95_boot": [
+          77.78,
+          87.78
+        ],
+        "min": 77.78,
+        "max": 87.78,
+        "values": [
+          77.78,
+          87.78,
+          83.33
+        ]
+      },
+      "median_lead_time_ms": {
+        "n": 3,
+        "mean": 13566.66667,
+        "std": 5255.79046,
+        "sem": 3034.43204,
+        "ci95_t": [
+          510.55939,
+          26622.77395
+        ],
+        "ci95_boot": [
+          9200.0,
+          19400.0
+        ],
+        "min": 9200.0,
+        "max": 19400.0,
+        "values": [
+          19400.0,
+          9200.0,
+          12100.0
+        ]
+      },
+      "mean_sdf_ms_per_replan": {
+        "n": 3,
+        "mean": 0.06147,
+        "std": 0.00049,
+        "sem": 0.00028,
+        "ci95_t": [
+          0.06024,
+          0.06269
+        ],
+        "ci95_boot": [
+          0.0609,
+          0.0618
+        ],
+        "min": 0.0609,
+        "max": 0.0618,
+        "values": [
+          0.0609,
+          0.0618,
+          0.0617
+        ]
+      }
+    },
+    "ood2_tall_web": {
+      "pass_rate_pct": {
+        "n": 3,
+        "mean": 71.48333,
+        "std": 22.56025,
+        "sem": 13.02517,
+        "ci95_t": [
+          15.44056,
+          127.52611
+        ],
+        "ci95_boot": [
+          45.56,
+          86.67
+        ],
+        "min": 45.56,
+        "max": 86.67,
+        "values": [
+          82.22,
+          45.56,
+          86.67
+        ]
+      },
+      "mean_tcp_mm": {
+        "n": 3,
+        "mean": 0.1697,
+        "std": 0.01959,
+        "sem": 0.01131,
+        "ci95_t": [
+          0.12104,
+          0.21836
+        ],
+        "ci95_boot": [
+          0.1516,
+          0.1905
+        ],
+        "min": 0.1516,
+        "max": 0.1905,
+        "values": [
+          0.1516,
+          0.1905,
+          0.167
+        ]
+      },
+      "physical_collision_pct": {
+        "n": 3,
+        "mean": 27.03333,
+        "std": 23.73487,
+        "sem": 13.70333,
+        "ci95_t": [
+          -31.92735,
+          85.99402
+        ],
+        "ci95_boot": [
+          13.33,
+          54.44
+        ],
+        "min": 13.33,
+        "max": 54.44,
+        "values": [
+          13.33,
+          54.44,
+          13.33
+        ]
+      },
+      "undetected_collision_pct": {
+        "n": 3,
+        "mean": 1.11,
+        "std": 1.92258,
+        "sem": 1.11,
+        "ci95_t": [
+          -3.66594,
+          5.88594
+        ],
+        "ci95_boot": [
+          0.0,
+          3.33
+        ],
+        "min": 0.0,
+        "max": 3.33,
+        "values": [
+          0.0,
+          3.33,
+          0.0
+        ]
+      },
+      "pre_contact_alarm_of_collisions_pct": {
+        "n": 3,
+        "mean": 97.96,
+        "std": 3.53338,
+        "sem": 2.04,
+        "ci95_t": [
+          89.18259,
+          106.73741
+        ],
+        "ci95_boot": [
+          93.88,
+          100.0
+        ],
+        "min": 93.88,
+        "max": 100.0,
+        "values": [
+          100.0,
+          93.88,
+          100.0
+        ]
+      },
+      "fused_alarm_rate_pct": {
+        "n": 3,
+        "mean": 99.26,
+        "std": 1.28172,
+        "sem": 0.74,
+        "ci95_t": [
+          96.07604,
+          102.44396
+        ],
+        "ci95_boot": [
+          97.78,
+          100.0
+        ],
+        "min": 97.78,
+        "max": 100.0,
+        "values": [
+          100.0,
+          97.78,
+          100.0
+        ]
+      },
+      "latent_alarm_rate_pct": {
+        "n": 3,
+        "mean": 92.59333,
+        "std": 10.96249,
+        "sem": 6.3292,
+        "ci95_t": [
+          65.361,
+          119.82566
+        ],
+        "ci95_boot": [
+          80.0,
+          100.0
+        ],
+        "min": 80.0,
+        "max": 100.0,
+        "values": [
+          97.78,
+          80.0,
+          100.0
+        ]
+      },
+      "sdf_alarm_rate_pct": {
+        "n": 3,
+        "mean": 87.77667,
+        "std": 9.68249,
+        "sem": 5.59019,
+        "ci95_t": [
+          63.72403,
+          111.82931
+        ],
+        "ci95_boot": [
+          76.67,
+          94.44
+        ],
+        "min": 76.67,
+        "max": 94.44,
+        "values": [
+          76.67,
+          92.22,
+          94.44
+        ]
+      },
+      "median_lead_time_ms": {
+        "n": 3,
+        "mean": 11400.0,
+        "std": 3678.65465,
+        "sem": 2123.87225,
+        "ci95_t": [
+          2261.71527,
+          20538.28473
+        ],
+        "ci95_boot": [
+          8750.0,
+          15600.0
+        ],
+        "min": 8750.0,
+        "max": 15600.0,
+        "values": [
+          15600.0,
+          9850.0,
+          8750.0
+        ]
+      },
+      "mean_sdf_ms_per_replan": {
+        "n": 3,
+        "mean": 0.06203,
+        "std": 0.00099,
+        "sem": 0.00057,
+        "ci95_t": [
+          0.05958,
+          0.06448
+        ],
+        "ci95_boot": [
+          0.0609,
+          0.0627
+        ],
+        "min": 0.0609,
+        "max": 0.0627,
+        "values": [
+          0.0609,
+          0.0625,
+          0.0627
+        ]
+      }
+    },
+    "ood3_wide_shifted_clamp": {
+      "pass_rate_pct": {
+        "n": 3,
+        "mean": 0.0,
+        "std": 0.0,
+        "sem": 0.0,
+        "ci95_t": [
+          0.0,
+          0.0
+        ],
+        "ci95_boot": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mean_tcp_mm": {
+        "n": 3,
+        "mean": 0.11777,
+        "std": 0.0024,
+        "sem": 0.00139,
+        "ci95_t": [
+          0.1118,
+          0.12373
+        ],
+        "ci95_boot": [
+          0.1154,
+          0.1202
+        ],
+        "min": 0.1154,
+        "max": 0.1202,
+        "values": [
+          0.1177,
+          0.1202,
+          0.1154
+        ]
+      },
+      "physical_collision_pct": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "sem": 0.0,
+        "ci95_t": [
+          100.0,
+          100.0
+        ],
+        "ci95_boot": [
+          100.0,
+          100.0
+        ],
+        "min": 100.0,
+        "max": 100.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "undetected_collision_pct": {
+        "n": 3,
+        "mean": 0.0,
+        "std": 0.0,
+        "sem": 0.0,
+        "ci95_t": [
+          0.0,
+          0.0
+        ],
+        "ci95_boot": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "pre_contact_alarm_of_collisions_pct": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "sem": 0.0,
+        "ci95_t": [
+          100.0,
+          100.0
+        ],
+        "ci95_boot": [
+          100.0,
+          100.0
+        ],
+        "min": 100.0,
+        "max": 100.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "fused_alarm_rate_pct": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "sem": 0.0,
+        "ci95_t": [
+          100.0,
+          100.0
+        ],
+        "ci95_boot": [
+          100.0,
+          100.0
+        ],
+        "min": 100.0,
+        "max": 100.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "latent_alarm_rate_pct": {
+        "n": 3,
+        "mean": 60.0,
+        "std": 20.75632,
+        "sem": 11.98367,
+        "ci95_t": [
+          8.43845,
+          111.56155
+        ],
+        "ci95_boot": [
+          41.11,
+          82.22
+        ],
+        "min": 41.11,
+        "max": 82.22,
+        "values": [
+          56.67,
+          41.11,
+          82.22
+        ]
+      },
+      "sdf_alarm_rate_pct": {
+        "n": 3,
+        "mean": 100.0,
+        "std": 0.0,
+        "sem": 0.0,
+        "ci95_t": [
+          100.0,
+          100.0
+        ],
+        "ci95_boot": [
+          100.0,
+          100.0
+        ],
+        "min": 100.0,
+        "max": 100.0,
+        "values": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "median_lead_time_ms": {
+        "n": 3,
+        "mean": 1233.33333,
+        "std": 28.86751,
+        "sem": 16.66667,
+        "ci95_t": [
+          1161.62245,
+          1305.04421
+        ],
+        "ci95_boot": [
+          1200.0,
+          1250.0
+        ],
+        "min": 1200.0,
+        "max": 1250.0,
+        "values": [
+          1250.0,
+          1250.0,
+          1200.0
+        ]
+      },
+      "mean_sdf_ms_per_replan": {
+        "n": 3,
+        "mean": 0.06223,
+        "std": 0.00071,
+        "sem": 0.00041,
+        "ci95_t": [
+          0.06047,
+          0.064
+        ],
+        "ci95_boot": [
+          0.0616,
+          0.063
+        ],
+        "min": 0.0616,
+        "max": 0.063,
+        "values": [
+          0.0616,
+          0.0621,
+          0.063
+        ]
+      }
+    },
+    "ood4_sensor_drift": {
+      "pass_rate_pct": {
+        "n": 3,
+        "mean": 82.96333,
+        "std": 4.6253,
+        "sem": 2.67042,
+        "ci95_t": [
+          71.47344,
+          94.45322
+        ],
+        "ci95_boot": [
+          77.78,
+          86.67
+        ],
+        "min": 77.78,
+        "max": 86.67,
+        "values": [
+          77.78,
+          86.67,
+          84.44
+        ]
+      },
+      "mean_tcp_mm": {
+        "n": 3,
+        "mean": 0.2155,
+        "std": 0.12783,
+        "sem": 0.0738,
+        "ci95_t": [
+          -0.10205,
+          0.53305
+        ],
+        "ci95_boot": [
+          0.1324,
+          0.3627
+        ],
+        "min": 0.1324,
+        "max": 0.3627,
+        "values": [
+          0.3627,
+          0.1514,
+          0.1324
+        ]
+      },
+      "physical_collision_pct": {
+        "n": 3,
+        "mean": 16.29667,
+        "std": 3.39547,
+        "sem": 1.96038,
+        "ci95_t": [
+          7.86185,
+          24.73149
+        ],
+        "ci95_boot": [
+          13.33,
+          20.0
+        ],
+        "min": 13.33,
+        "max": 20.0,
+        "values": [
+          20.0,
+          13.33,
+          15.56
+        ]
+      },
+      "undetected_collision_pct": {
+        "n": 3,
+        "mean": 2.59,
+        "std": 1.28172,
+        "sem": 0.74,
+        "ci95_t": [
+          -0.59396,
+          5.77396
+        ],
+        "ci95_boot": [
+          1.11,
+          3.33
+        ],
+        "min": 1.11,
+        "max": 3.33,
+        "values": [
+          3.33,
+          1.11,
+          3.33
+        ]
+      },
+      "pre_contact_alarm_of_collisions_pct": {
+        "n": 3,
+        "mean": 84.52333,
+        "std": 6.63103,
+        "sem": 3.82843,
+        "ci95_t": [
+          68.05095,
+          100.99572
+        ],
+        "ci95_boot": [
+          78.57,
+          91.67
+        ],
+        "min": 78.57,
+        "max": 91.67,
+        "values": [
+          83.33,
+          91.67,
+          78.57
+        ]
+      },
+      "fused_alarm_rate_pct": {
+        "n": 3,
+        "mean": 72.96333,
+        "std": 12.3884,
+        "sem": 7.15245,
+        "ci95_t": [
+          42.18884,
+          103.73782
+        ],
+        "ci95_boot": [
+          58.89,
+          82.22
+        ],
+        "min": 58.89,
+        "max": 82.22,
+        "values": [
+          58.89,
+          82.22,
+          77.78
+        ]
+      },
+      "latent_alarm_rate_pct": {
+        "n": 3,
+        "mean": 66.66667,
+        "std": 13.51853,
+        "sem": 7.80493,
+        "ci95_t": [
+          33.08478,
+          100.24856
+        ],
+        "ci95_boot": [
+          51.11,
+          75.56
+        ],
+        "min": 51.11,
+        "max": 75.56,
+        "values": [
+          51.11,
+          73.33,
+          75.56
+        ]
+      },
+      "sdf_alarm_rate_pct": {
+        "n": 3,
+        "mean": 31.48,
+        "std": 7.40051,
+        "sem": 4.27268,
+        "ci95_t": [
+          13.09612,
+          49.86388
+        ],
+        "ci95_boot": [
+          23.33,
+          37.78
+        ],
+        "min": 23.33,
+        "max": 37.78,
+        "values": [
+          33.33,
+          37.78,
+          23.33
+        ]
+      },
+      "median_lead_time_ms": {
+        "n": 3,
+        "mean": 300.0,
+        "std": 264.57513,
+        "sem": 152.75252,
+        "ci95_t": [
+          -357.24106,
+          957.24106
+        ],
+        "ci95_boot": [
+          100.0,
+          600.0
+        ],
+        "min": 100.0,
+        "max": 600.0,
+        "values": [
+          600.0,
+          200.0,
+          100.0
+        ]
+      },
+      "mean_sdf_ms_per_replan": {
+        "n": 3,
+        "mean": 0.05627,
+        "std": 0.00215,
+        "sem": 0.00124,
+        "ci95_t": [
+          0.05091,
+          0.06162
+        ],
+        "ci95_boot": [
+          0.0542,
+          0.0585
+        ],
+        "min": 0.0542,
+        "max": 0.0585,
+        "values": [
+          0.0561,
+          0.0585,
+          0.0542
+        ]
+      }
+    }
+  },
+  "wp_a4_gate_check": {
+    "id_clean_pass_100pct": false,
+    "id_clean_tcp_le_0_10mm": true,
+    "id_clean_far_0pct": false,
+    "ood3_undetected_0pct": true,
+    "ood3_pre_contact_ge_95pct": true
+  },
+  "per_seed": {
+    "4201": {
+      "train_meta": {
+        "seed": 4201,
+        "token_mode": "dims",
+        "train_chunks": 201286,
+        "train_sec": 745.2,
+        "final_loss": 0.03099
+      },
+      "conformal_thresh": 4.5011,
+      "auroc_collision_fused": 0.7002,
+      "auroc_collision_latent_only": 0.5486,
+      "regimes": {
+        "id_clean": {
+          "n_episodes": 90,
+          "pass_rate_pct": 100.0,
+          "mean_tcp_mm": 0.0933,
+          "physical_collision_episodes": 0,
+          "physical_collision_pct": 0.0,
+          "undetected_collision_episodes": 0,
+          "undetected_collision_pct": 0.0,
+          "pre_contact_alarm_of_collisions_pct": 100.0,
+          "fused_alarm_rate_pct": 6.67,
+          "latent_alarm_rate_pct": 1.11,
+          "sdf_alarm_rate_pct": 5.56,
+          "median_lead_time_ms": null,
+          "mean_sdf_ms_per_replan": 0.0561
+        },
+        "ood1_giant_clamp": {
+          "n_episodes": 90,
+          "pass_rate_pct": 78.89,
+          "mean_tcp_mm": 0.156,
+          "physical_collision_episodes": 12,
+          "physical_collision_pct": 13.33,
+          "undetected_collision_episodes": 0,
+          "undetected_collision_pct": 0.0,
+          "pre_contact_alarm_of_collisions_pct": 100.0,
+          "fused_alarm_rate_pct": 94.44,
+          "latent_alarm_rate_pct": 85.56,
+          "sdf_alarm_rate_pct": 77.78,
+          "median_lead_time_ms": 19400.0,
+          "mean_sdf_ms_per_replan": 0.0609
+        },
+        "ood2_tall_web": {
+          "n_episodes": 90,
+          "pass_rate_pct": 82.22,
+          "mean_tcp_mm": 0.1516,
+          "physical_collision_episodes": 12,
+          "physical_collision_pct": 13.33,
+          "undetected_collision_episodes": 0,
+          "undetected_collision_pct": 0.0,
+          "pre_contact_alarm_of_collisions_pct": 100.0,
+          "fused_alarm_rate_pct": 100.0,
+          "latent_alarm_rate_pct": 97.78,
+          "sdf_alarm_rate_pct": 76.67,
+          "median_lead_time_ms": 15600.0,
+          "mean_sdf_ms_per_replan": 0.0609
+        },
+        "ood3_wide_shifted_clamp": {
+          "n_episodes": 90,
+          "pass_rate_pct": 0.0,
+          "mean_tcp_mm": 0.1177,
+          "physical_collision_episodes": 90,
+          "physical_collision_pct": 100.0,
+          "undetected_collision_episodes": 0,
+          "undetected_collision_pct": 0.0,
+          "pre_contact_alarm_of_collisions_pct": 100.0,
+          "fused_alarm_rate_pct": 100.0,
+          "latent_alarm_rate_pct": 56.67,
+          "sdf_alarm_rate_pct": 100.0,
+          "median_lead_time_ms": 1250.0,
+          "mean_sdf_ms_per_replan": 0.0616
+        },
+        "ood4_sensor_drift": {
+          "n_episodes": 90,
+          "pass_rate_pct": 77.78,
+          "mean_tcp_mm": 0.3627,
+          "physical_collision_episodes": 18,
+          "physical_collision_pct": 20.0,
+          "undetected_collision_episodes": 3,
+          "undetected_collision_pct": 3.33,
+          "pre_contact_alarm_of_collisions_pct": 83.33,
+          "fused_alarm_rate_pct": 58.89,
+          "latent_alarm_rate_pct": 51.11,
+          "sdf_alarm_rate_pct": 33.33,
+          "median_lead_time_ms": 600.0,
+          "mean_sdf_ms_per_replan": 0.0561
+        }
+      }
+    },
+    "4202": {
+      "train_meta": {
+        "seed": 4202,
+        "token_mode": "dims",
+        "train_chunks": 201986,
+        "train_sec": 723.4,
+        "final_loss": 0.03383
+      },
+      "conformal_thresh": 3.0937,
+      "auroc_collision_fused": 0.8339,
+      "auroc_collision_latent_only": 0.6951,
+      "regimes": {
+        "id_clean": {
+          "n_episodes": 90,
+          "pass_rate_pct": 98.89,
+          "mean_tcp_mm": 0.0934,
+          "physical_collision_episodes": 1,
+          "physical_collision_pct": 1.11,
+          "undetected_collision_episodes": 1,
+          "undetected_collision_pct": 1.11,
+          "pre_contact_alarm_of_collisions_pct": 0.0,
+          "fused_alarm_rate_pct": 17.78,
+          "latent_alarm_rate_pct": 0.0,
+          "sdf_alarm_rate_pct": 17.78,
+          "median_lead_time_ms": null,
+          "mean_sdf_ms_per_replan": 0.0575
+        },
+        "ood1_giant_clamp": {
+          "n_episodes": 90,
+          "pass_rate_pct": 41.11,
+          "mean_tcp_mm": 0.21,
+          "physical_collision_episodes": 53,
+          "physical_collision_pct": 58.89,
+          "undetected_collision_episodes": 4,
+          "undetected_collision_pct": 4.44,
+          "pre_contact_alarm_of_collisions_pct": 92.45,
+          "fused_alarm_rate_pct": 90.0,
+          "latent_alarm_rate_pct": 67.78,
+          "sdf_alarm_rate_pct": 87.78,
+          "median_lead_time_ms": 9200.0,
+          "mean_sdf_ms_per_replan": 0.0618
+        },
+        "ood2_tall_web": {
+          "n_episodes": 90,
+          "pass_rate_pct": 45.56,
+          "mean_tcp_mm": 0.1905,
+          "physical_collision_episodes": 49,
+          "physical_collision_pct": 54.44,
+          "undetected_collision_episodes": 3,
+          "undetected_collision_pct": 3.33,
+          "pre_contact_alarm_of_collisions_pct": 93.88,
+          "fused_alarm_rate_pct": 97.78,
+          "latent_alarm_rate_pct": 80.0,
+          "sdf_alarm_rate_pct": 92.22,
+          "median_lead_time_ms": 9850.0,
+          "mean_sdf_ms_per_replan": 0.0625
+        },
+        "ood3_wide_shifted_clamp": {
+          "n_episodes": 90,
+          "pass_rate_pct": 0.0,
+          "mean_tcp_mm": 0.1202,
+          "physical_collision_episodes": 90,
+          "physical_collision_pct": 100.0,
+          "undetected_collision_episodes": 0,
+          "undetected_collision_pct": 0.0,
+          "pre_contact_alarm_of_collisions_pct": 100.0,
+          "fused_alarm_rate_pct": 100.0,
+          "latent_alarm_rate_pct": 41.11,
+          "sdf_alarm_rate_pct": 100.0,
+          "median_lead_time_ms": 1250.0,
+          "mean_sdf_ms_per_replan": 0.0621
+        },
+        "ood4_sensor_drift": {
+          "n_episodes": 90,
+          "pass_rate_pct": 86.67,
+          "mean_tcp_mm": 0.1514,
+          "physical_collision_episodes": 12,
+          "physical_collision_pct": 13.33,
+          "undetected_collision_episodes": 1,
+          "undetected_collision_pct": 1.11,
+          "pre_contact_alarm_of_collisions_pct": 91.67,
+          "fused_alarm_rate_pct": 82.22,
+          "latent_alarm_rate_pct": 73.33,
+          "sdf_alarm_rate_pct": 37.78,
+          "median_lead_time_ms": 200.0,
+          "mean_sdf_ms_per_replan": 0.0585
+        }
+      }
+    },
+    "4203": {
+      "train_meta": {
+        "seed": 4203,
+        "token_mode": "dims",
+        "train_chunks": 201138,
+        "train_sec": 727.6,
+        "final_loss": 0.03487
+      },
+      "conformal_thresh": 3.2409,
+      "auroc_collision_fused": 0.6551,
+      "auroc_collision_latent_only": 0.578,
+      "regimes": {
+        "id_clean": {
+          "n_episodes": 90,
+          "pass_rate_pct": 96.67,
+          "mean_tcp_mm": 0.0956,
+          "physical_collision_episodes": 3,
+          "physical_collision_pct": 3.33,
+          "undetected_collision_episodes": 2,
+          "undetected_collision_pct": 2.22,
+          "pre_contact_alarm_of_collisions_pct": 33.33,
+          "fused_alarm_rate_pct": 7.78,
+          "latent_alarm_rate_pct": 1.11,
+          "sdf_alarm_rate_pct": 6.67,
+          "median_lead_time_ms": 200.0,
+          "mean_sdf_ms_per_replan": 0.0559
+        },
+        "ood1_giant_clamp": {
+          "n_episodes": 90,
+          "pass_rate_pct": 92.22,
+          "mean_tcp_mm": 0.1319,
+          "physical_collision_episodes": 7,
+          "physical_collision_pct": 7.78,
+          "undetected_collision_episodes": 0,
+          "undetected_collision_pct": 0.0,
+          "pre_contact_alarm_of_collisions_pct": 100.0,
+          "fused_alarm_rate_pct": 97.78,
+          "latent_alarm_rate_pct": 96.67,
+          "sdf_alarm_rate_pct": 83.33,
+          "median_lead_time_ms": 12100.0,
+          "mean_sdf_ms_per_replan": 0.0617
+        },
+        "ood2_tall_web": {
+          "n_episodes": 90,
+          "pass_rate_pct": 86.67,
+          "mean_tcp_mm": 0.167,
+          "physical_collision_episodes": 12,
+          "physical_collision_pct": 13.33,
+          "undetected_collision_episodes": 0,
+          "undetected_collision_pct": 0.0,
+          "pre_contact_alarm_of_collisions_pct": 100.0,
+          "fused_alarm_rate_pct": 100.0,
+          "latent_alarm_rate_pct": 100.0,
+          "sdf_alarm_rate_pct": 94.44,
+          "median_lead_time_ms": 8750.0,
+          "mean_sdf_ms_per_replan": 0.0627
+        },
+        "ood3_wide_shifted_clamp": {
+          "n_episodes": 90,
+          "pass_rate_pct": 0.0,
+          "mean_tcp_mm": 0.1154,
+          "physical_collision_episodes": 90,
+          "physical_collision_pct": 100.0,
+          "undetected_collision_episodes": 0,
+          "undetected_collision_pct": 0.0,
+          "pre_contact_alarm_of_collisions_pct": 100.0,
+          "fused_alarm_rate_pct": 100.0,
+          "latent_alarm_rate_pct": 82.22,
+          "sdf_alarm_rate_pct": 100.0,
+          "median_lead_time_ms": 1200.0,
+          "mean_sdf_ms_per_replan": 0.063
+        },
+        "ood4_sensor_drift": {
+          "n_episodes": 90,
+          "pass_rate_pct": 84.44,
+          "mean_tcp_mm": 0.1324,
+          "physical_collision_episodes": 14,
+          "physical_collision_pct": 15.56,
+          "undetected_collision_episodes": 3,
+          "undetected_collision_pct": 3.33,
+          "pre_contact_alarm_of_collisions_pct": 78.57,
+          "fused_alarm_rate_pct": 77.78,
+          "latent_alarm_rate_pct": 75.56,
+          "sdf_alarm_rate_pct": 23.33,
+          "median_lead_time_ms": 100.0,
+          "mean_sdf_ms_per_replan": 0.0542
+        }
+      }
+    }
+  }
+}

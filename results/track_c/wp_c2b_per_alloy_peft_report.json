@@ -1,0 +1,1577 @@
+{
+  "work_package": "WP-C2b_per_alloy_peft_v2.2_chirx",
+  "device": "cuda",
+  "seeds": [
+    6201,
+    6202,
+    6203
+  ],
+  "peft_param_stats": {
+    "total_params": 77856769,
+    "total_params_M": 77.857,
+    "peft_trainable_params": 40219201,
+    "peft_trainable_params_M": 40.219,
+    "peft_trainable_pct": 51.66,
+    "frozen_trunk_params": 37637568,
+    "frozen_trunk_params_M": 37.638
+  },
+  "hyperparams": {
+    "shots_per_alloy": 16,
+    "ep1": 10,
+    "ep_pf": 10,
+    "max_k": 5,
+    "windows_per_epoch": 4,
+    "batch_size": 8,
+    "primary_lr": 5e-05,
+    "sweep_lrs": [
+      2e-05,
+      5e-05
+    ],
+    "warmup_epochs": 2,
+    "lambda_l1": 0.12,
+    "lambda_enthalpy_1step": 0.04,
+    "lambda_enthalpy_pf": 0.08,
+    "lambda_dice": 0.005,
+    "lambda_straighten": 0.008,
+    "eval_max_per_alloy": 64
+  },
+  "v21_nightshift1_reference": {
+    "unseen_zeroshot": {
+      "S960QL": {
+        "rmse_K": 35.49,
+        "enthalpy_err_pct": 1.058,
+        "melt_iou": 0.8587
+      },
+      "Inconel718": {
+        "rmse_K": 47.71,
+        "enthalpy_err_pct": 2.193,
+        "melt_iou": 0.4658
+      }
+    },
+    "unseen_joint_16shot": {
+      "S960QL": {
+        "rmse_K": 50.88,
+        "enthalpy_err_pct": 1.909,
+        "melt_iou": 0.6991
+      },
+      "Inconel718": {
+        "rmse_K": 30.01,
+        "enthalpy_err_pct": 1.411,
+        "melt_iou": 0.8288
+      }
+    }
+  },
+  "dataset_summary": {
+    "unseen": {
+      "S960QL": {
+        "total": 700,
+        "train": 350,
+        "val": 350,
+        "val_nyquist_0_10s": 94
+      },
+      "Inconel718": {
+        "total": 700,
+        "train": 350,
+        "val": 350,
+        "val_nyquist_0_10s": 94
+      }
+    },
+    "cache_stats": {
+      "max_cached_shards": 16,
+      "current_cached": 16,
+      "hits": 22287,
+      "misses": 881,
+      "hit_rate_pct": 96.2
+    }
+  },
+  "multi_seed_results": [
+    {
+      "seed": 6201,
+      "base_checkpoint": "artifacts/workstation_run_2026_12_10/track_c/wp_c2_thermoforge_v21/thermoforge_80M_v21_seed6201.pt",
+      "trunk_sha256": "a3a63558d4c9725f8a5fa988c116e571ed964a63d79ce1c9f6d8b2931136c6a6",
+      "zs_parity_delta_K": 0.0,
+      "unseen_zeroshot": {
+        "n_total": 128,
+        "rmse_K": 43.3,
+        "enthalpy_err_pct": 1.535,
+        "melt_iou": 0.6577,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 36.97,
+            "enthalpy_err_pct": 0.913,
+            "melt_iou": 0.8488
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 49.63,
+            "enthalpy_err_pct": 2.157,
+            "melt_iou": 0.4665
+          }
+        }
+      },
+      "joint_16shot": {
+        "n_total": 128,
+        "rmse_K": 41.86,
+        "enthalpy_err_pct": 1.466,
+        "melt_iou": 0.7686,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 52.96,
+            "enthalpy_err_pct": 1.638,
+            "melt_iou": 0.6874
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 30.76,
+            "enthalpy_err_pct": 1.293,
+            "melt_iou": 0.8498
+          }
+        }
+      },
+      "joint_train_sec": 41.8,
+      "isolated_primary_lr_key": "lr_5.0e-05",
+      "isolated_16shot": {
+        "n_total": 128,
+        "rmse_K": 33.02,
+        "enthalpy_err_pct": 1.393,
+        "melt_iou": 0.8725,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 38.24,
+            "enthalpy_err_pct": 0.911,
+            "melt_iou": 0.8495
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 27.8,
+            "enthalpy_err_pct": 1.874,
+            "melt_iou": 0.8955
+          }
+        }
+      },
+      "isolated_by_lr": {
+        "lr_2.0e-05": {
+          "lr": 2e-05,
+          "eval": {
+            "n_total": 128,
+            "rmse_K": 32.62,
+            "enthalpy_err_pct": 1.367,
+            "melt_iou": 0.8778,
+            "per_alloy": {
+              "S960QL": {
+                "n": 64,
+                "rmse_K": 37.37,
+                "enthalpy_err_pct": 0.938,
+                "melt_iou": 0.8556
+              },
+              "Inconel718": {
+                "n": 64,
+                "rmse_K": 27.87,
+                "enthalpy_err_pct": 1.796,
+                "melt_iou": 0.8999
+              }
+            }
+          },
+          "train_sec": {
+            "S960QL": 8.4,
+            "Inconel718": 11.1
+          },
+          "adapter_isolation": {
+            "base_unchanged": true,
+            "frozen_a_identical": true,
+            "frozen_b_identical": true,
+            "shared_storage_ptrs": 0,
+            "peft_a_changed_tensors": 42,
+            "peft_b_changed_tensors": 42,
+            "peft_ab_diff_tensors": 42,
+            "mutation_probe_ok": true,
+            "all_ok": true
+          },
+          "adapter_paths": {
+            "S960QL": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_S960QL_seed6201_lr_2.0e-05.pt",
+            "Inconel718": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_Inconel718_seed6201_lr_2.0e-05.pt"
+          }
+        },
+        "lr_5.0e-05": {
+          "lr": 5e-05,
+          "eval": {
+            "n_total": 128,
+            "rmse_K": 33.02,
+            "enthalpy_err_pct": 1.393,
+            "melt_iou": 0.8725,
+            "per_alloy": {
+              "S960QL": {
+                "n": 64,
+                "rmse_K": 38.24,
+                "enthalpy_err_pct": 0.911,
+                "melt_iou": 0.8495
+              },
+              "Inconel718": {
+                "n": 64,
+                "rmse_K": 27.8,
+                "enthalpy_err_pct": 1.874,
+                "melt_iou": 0.8955
+              }
+            }
+          },
+          "train_sec": {
+            "S960QL": 8.9,
+            "Inconel718": 11.9
+          },
+          "adapter_isolation": {
+            "base_unchanged": true,
+            "frozen_a_identical": true,
+            "frozen_b_identical": true,
+            "shared_storage_ptrs": 0,
+            "peft_a_changed_tensors": 42,
+            "peft_b_changed_tensors": 42,
+            "peft_ab_diff_tensors": 42,
+            "mutation_probe_ok": true,
+            "all_ok": true
+          },
+          "adapter_paths": {
+            "S960QL": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_S960QL_seed6201_lr_5.0e-05.pt",
+            "Inconel718": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_Inconel718_seed6201_lr_5.0e-05.pt"
+          }
+        }
+      }
+    },
+    {
+      "seed": 6202,
+      "base_checkpoint": "artifacts/workstation_run_2026_12_10/track_c/wp_c2_thermoforge_v21/thermoforge_80M_v21_seed6202.pt",
+      "trunk_sha256": "9edc47d3b9761620e649a44a08c932963db7524e526738b2a8afea2b86c00094",
+      "zs_parity_delta_K": 0.0,
+      "unseen_zeroshot": {
+        "n_total": 128,
+        "rmse_K": 40.01,
+        "enthalpy_err_pct": 1.393,
+        "melt_iou": 0.6513,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 33.78,
+            "enthalpy_err_pct": 1.079,
+            "melt_iou": 0.8569
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 46.24,
+            "enthalpy_err_pct": 1.707,
+            "melt_iou": 0.4456
+          }
+        }
+      },
+      "joint_16shot": {
+        "n_total": 128,
+        "rmse_K": 38.64,
+        "enthalpy_err_pct": 1.703,
+        "melt_iou": 0.7483,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 49.36,
+            "enthalpy_err_pct": 1.977,
+            "melt_iou": 0.6999
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 27.92,
+            "enthalpy_err_pct": 1.429,
+            "melt_iou": 0.7968
+          }
+        }
+      },
+      "joint_train_sec": 42.2,
+      "isolated_primary_lr_key": "lr_5.0e-05",
+      "isolated_16shot": {
+        "n_total": 128,
+        "rmse_K": 29.64,
+        "enthalpy_err_pct": 1.453,
+        "melt_iou": 0.871,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 33.68,
+            "enthalpy_err_pct": 1.175,
+            "melt_iou": 0.8329
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 25.6,
+            "enthalpy_err_pct": 1.731,
+            "melt_iou": 0.9091
+          }
+        }
+      },
+      "isolated_by_lr": {
+        "lr_2.0e-05": {
+          "lr": 2e-05,
+          "eval": {
+            "n_total": 128,
+            "rmse_K": 28.92,
+            "enthalpy_err_pct": 1.452,
+            "melt_iou": 0.8882,
+            "per_alloy": {
+              "S960QL": {
+                "n": 64,
+                "rmse_K": 32.44,
+                "enthalpy_err_pct": 1.168,
+                "melt_iou": 0.8672
+              },
+              "Inconel718": {
+                "n": 64,
+                "rmse_K": 25.41,
+                "enthalpy_err_pct": 1.736,
+                "melt_iou": 0.9092
+              }
+            }
+          },
+          "train_sec": {
+            "S960QL": 8.9,
+            "Inconel718": 12.0
+          },
+          "adapter_isolation": {
+            "base_unchanged": true,
+            "frozen_a_identical": true,
+            "frozen_b_identical": true,
+            "shared_storage_ptrs": 0,
+            "peft_a_changed_tensors": 42,
+            "peft_b_changed_tensors": 42,
+            "peft_ab_diff_tensors": 42,
+            "mutation_probe_ok": true,
+            "all_ok": true
+          },
+          "adapter_paths": {
+            "S960QL": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_S960QL_seed6202_lr_2.0e-05.pt",
+            "Inconel718": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_Inconel718_seed6202_lr_2.0e-05.pt"
+          }
+        },
+        "lr_5.0e-05": {
+          "lr": 5e-05,
+          "eval": {
+            "n_total": 128,
+            "rmse_K": 29.64,
+            "enthalpy_err_pct": 1.453,
+            "melt_iou": 0.871,
+            "per_alloy": {
+              "S960QL": {
+                "n": 64,
+                "rmse_K": 33.68,
+                "enthalpy_err_pct": 1.175,
+                "melt_iou": 0.8329
+              },
+              "Inconel718": {
+                "n": 64,
+                "rmse_K": 25.6,
+                "enthalpy_err_pct": 1.731,
+                "melt_iou": 0.9091
+              }
+            }
+          },
+          "train_sec": {
+            "S960QL": 9.4,
+            "Inconel718": 12.1
+          },
+          "adapter_isolation": {
+            "base_unchanged": true,
+            "frozen_a_identical": true,
+            "frozen_b_identical": true,
+            "shared_storage_ptrs": 0,
+            "peft_a_changed_tensors": 42,
+            "peft_b_changed_tensors": 42,
+            "peft_ab_diff_tensors": 42,
+            "mutation_probe_ok": true,
+            "all_ok": true
+          },
+          "adapter_paths": {
+            "S960QL": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_S960QL_seed6202_lr_5.0e-05.pt",
+            "Inconel718": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_Inconel718_seed6202_lr_5.0e-05.pt"
+          }
+        }
+      }
+    },
+    {
+      "seed": 6203,
+      "base_checkpoint": "artifacts/workstation_run_2026_12_10/track_c/wp_c2_thermoforge_v21/thermoforge_80M_v21_seed6203.pt",
+      "trunk_sha256": "bcac3e3c02d9adede7f641c5d37a611c08f0514c75f8340f453642a0fff9dc00",
+      "zs_parity_delta_K": 0.0,
+      "unseen_zeroshot": {
+        "n_total": 128,
+        "rmse_K": 41.49,
+        "enthalpy_err_pct": 1.949,
+        "melt_iou": 0.6779,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 35.72,
+            "enthalpy_err_pct": 1.183,
+            "melt_iou": 0.8704
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 47.26,
+            "enthalpy_err_pct": 2.715,
+            "melt_iou": 0.4854
+          }
+        }
+      },
+      "joint_16shot": {
+        "n_total": 128,
+        "rmse_K": 40.01,
+        "enthalpy_err_pct": 1.874,
+        "melt_iou": 0.7674,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 48.53,
+            "enthalpy_err_pct": 2.168,
+            "melt_iou": 0.7199
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 31.49,
+            "enthalpy_err_pct": 1.58,
+            "melt_iou": 0.8149
+          }
+        }
+      },
+      "joint_train_sec": 42.5,
+      "isolated_primary_lr_key": "lr_5.0e-05",
+      "isolated_16shot": {
+        "n_total": 128,
+        "rmse_K": 32.6,
+        "enthalpy_err_pct": 1.559,
+        "melt_iou": 0.8603,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 37.58,
+            "enthalpy_err_pct": 1.708,
+            "melt_iou": 0.8227
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 27.63,
+            "enthalpy_err_pct": 1.411,
+            "melt_iou": 0.8979
+          }
+        }
+      },
+      "isolated_by_lr": {
+        "lr_2.0e-05": {
+          "lr": 2e-05,
+          "eval": {
+            "n_total": 128,
+            "rmse_K": 32.44,
+            "enthalpy_err_pct": 1.528,
+            "melt_iou": 0.8693,
+            "per_alloy": {
+              "S960QL": {
+                "n": 64,
+                "rmse_K": 36.37,
+                "enthalpy_err_pct": 1.554,
+                "melt_iou": 0.8476
+              },
+              "Inconel718": {
+                "n": 64,
+                "rmse_K": 28.5,
+                "enthalpy_err_pct": 1.503,
+                "melt_iou": 0.8909
+              }
+            }
+          },
+          "train_sec": {
+            "S960QL": 9.1,
+            "Inconel718": 12.0
+          },
+          "adapter_isolation": {
+            "base_unchanged": true,
+            "frozen_a_identical": true,
+            "frozen_b_identical": true,
+            "shared_storage_ptrs": 0,
+            "peft_a_changed_tensors": 42,
+            "peft_b_changed_tensors": 42,
+            "peft_ab_diff_tensors": 42,
+            "mutation_probe_ok": true,
+            "all_ok": true
+          },
+          "adapter_paths": {
+            "S960QL": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_S960QL_seed6203_lr_2.0e-05.pt",
+            "Inconel718": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_Inconel718_seed6203_lr_2.0e-05.pt"
+          }
+        },
+        "lr_5.0e-05": {
+          "lr": 5e-05,
+          "eval": {
+            "n_total": 128,
+            "rmse_K": 32.6,
+            "enthalpy_err_pct": 1.559,
+            "melt_iou": 0.8603,
+            "per_alloy": {
+              "S960QL": {
+                "n": 64,
+                "rmse_K": 37.58,
+                "enthalpy_err_pct": 1.708,
+                "melt_iou": 0.8227
+              },
+              "Inconel718": {
+                "n": 64,
+                "rmse_K": 27.63,
+                "enthalpy_err_pct": 1.411,
+                "melt_iou": 0.8979
+              }
+            }
+          },
+          "train_sec": {
+            "S960QL": 9.5,
+            "Inconel718": 11.8
+          },
+          "adapter_isolation": {
+            "base_unchanged": true,
+            "frozen_a_identical": true,
+            "frozen_b_identical": true,
+            "shared_storage_ptrs": 0,
+            "peft_a_changed_tensors": 42,
+            "peft_b_changed_tensors": 42,
+            "peft_ab_diff_tensors": 42,
+            "mutation_probe_ok": true,
+            "all_ok": true
+          },
+          "adapter_paths": {
+            "S960QL": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_S960QL_seed6203_lr_5.0e-05.pt",
+            "Inconel718": "artifacts/workstation_run_2026_12_12/track_c/wp_c2b_per_alloy_peft/adapters/peft_Inconel718_seed6203_lr_5.0e-05.pt"
+          }
+        }
+      }
+    }
+  ],
+  "ci95": {
+    "unseen_zeroshot": {
+      "macro_rmse_K": {
+        "n": 3,
+        "mean": 41.6,
+        "std": 1.64776,
+        "sem": 0.95133,
+        "ci95_t": [
+          37.50675,
+          45.69325
+        ],
+        "ci95_boot": [
+          40.01,
+          43.3
+        ],
+        "min": 40.01,
+        "max": 43.3,
+        "values": [
+          43.3,
+          40.01,
+          41.49
+        ]
+      },
+      "macro_enthalpy_err_pct": {
+        "n": 3,
+        "mean": 1.62567,
+        "std": 0.28888,
+        "sem": 0.16678,
+        "ci95_t": [
+          0.90806,
+          2.34327
+        ],
+        "ci95_boot": [
+          1.393,
+          1.949
+        ],
+        "min": 1.393,
+        "max": 1.949,
+        "values": [
+          1.535,
+          1.393,
+          1.949
+        ]
+      },
+      "macro_melt_iou": {
+        "n": 3,
+        "mean": 0.6623,
+        "std": 0.01388,
+        "sem": 0.00802,
+        "ci95_t": [
+          0.62781,
+          0.69679
+        ],
+        "ci95_boot": [
+          0.6513,
+          0.6779
+        ],
+        "min": 0.6513,
+        "max": 0.6779,
+        "values": [
+          0.6577,
+          0.6513,
+          0.6779
+        ]
+      },
+      "per_alloy": {
+        "S960QL": {
+          "rmse_K": {
+            "n": 3,
+            "mean": 35.49,
+            "std": 1.60739,
+            "sem": 0.92803,
+            "ci95_t": [
+              31.49702,
+              39.48298
+            ],
+            "ci95_boot": [
+              33.78,
+              36.97
+            ],
+            "min": 33.78,
+            "max": 36.97,
+            "values": [
+              36.97,
+              33.78,
+              35.72
+            ]
+          },
+          "enthalpy_err_pct": {
+            "n": 3,
+            "mean": 1.05833,
+            "std": 0.13618,
+            "sem": 0.07862,
+            "ci95_t": [
+              0.72004,
+              1.39663
+            ],
+            "ci95_boot": [
+              0.913,
+              1.183
+            ],
+            "min": 0.913,
+            "max": 1.183,
+            "values": [
+              0.913,
+              1.079,
+              1.183
+            ]
+          },
+          "melt_iou": {
+            "n": 3,
+            "mean": 0.8587,
+            "std": 0.01091,
+            "sem": 0.0063,
+            "ci95_t": [
+              0.83159,
+              0.88581
+            ],
+            "ci95_boot": [
+              0.8488,
+              0.8704
+            ],
+            "min": 0.8488,
+            "max": 0.8704,
+            "values": [
+              0.8488,
+              0.8569,
+              0.8704
+            ]
+          }
+        },
+        "Inconel718": {
+          "rmse_K": {
+            "n": 3,
+            "mean": 47.71,
+            "std": 1.73922,
+            "sem": 1.00414,
+            "ci95_t": [
+              43.38953,
+              52.03047
+            ],
+            "ci95_boot": [
+              46.24,
+              49.63
+            ],
+            "min": 46.24,
+            "max": 49.63,
+            "values": [
+              49.63,
+              46.24,
+              47.26
+            ]
+          },
+          "enthalpy_err_pct": {
+            "n": 3,
+            "mean": 2.193,
+            "std": 0.50496,
+            "sem": 0.29154,
+            "ci95_t": [
+              0.9386,
+              3.4474
+            ],
+            "ci95_boot": [
+              1.707,
+              2.715
+            ],
+            "min": 1.707,
+            "max": 2.715,
+            "values": [
+              2.157,
+              1.707,
+              2.715
+            ]
+          },
+          "melt_iou": {
+            "n": 3,
+            "mean": 0.46583,
+            "std": 0.01991,
+            "sem": 0.01149,
+            "ci95_t": [
+              0.41638,
+              0.51529
+            ],
+            "ci95_boot": [
+              0.4456,
+              0.4854
+            ],
+            "min": 0.4456,
+            "max": 0.4854,
+            "values": [
+              0.4665,
+              0.4456,
+              0.4854
+            ]
+          }
+        }
+      }
+    },
+    "joint_16shot": {
+      "macro_rmse_K": {
+        "n": 3,
+        "mean": 40.17,
+        "std": 1.61595,
+        "sem": 0.93297,
+        "ci95_t": [
+          36.15575,
+          44.18425
+        ],
+        "ci95_boot": [
+          38.64,
+          41.86
+        ],
+        "min": 38.64,
+        "max": 41.86,
+        "values": [
+          41.86,
+          38.64,
+          40.01
+        ]
+      },
+      "macro_enthalpy_err_pct": {
+        "n": 3,
+        "mean": 1.681,
+        "std": 0.20489,
+        "sem": 0.11829,
+        "ci95_t": [
+          1.17203,
+          2.18997
+        ],
+        "ci95_boot": [
+          1.466,
+          1.874
+        ],
+        "min": 1.466,
+        "max": 1.874,
+        "values": [
+          1.466,
+          1.703,
+          1.874
+        ]
+      },
+      "macro_melt_iou": {
+        "n": 3,
+        "mean": 0.76143,
+        "std": 0.01139,
+        "sem": 0.00658,
+        "ci95_t": [
+          0.73314,
+          0.78973
+        ],
+        "ci95_boot": [
+          0.7483,
+          0.7686
+        ],
+        "min": 0.7483,
+        "max": 0.7686,
+        "values": [
+          0.7686,
+          0.7483,
+          0.7674
+        ]
+      },
+      "per_alloy": {
+        "S960QL": {
+          "rmse_K": {
+            "n": 3,
+            "mean": 50.28333,
+            "std": 2.35492,
+            "sem": 1.35961,
+            "ci95_t": [
+              44.4334,
+              56.13327
+            ],
+            "ci95_boot": [
+              48.53,
+              52.96
+            ],
+            "min": 48.53,
+            "max": 52.96,
+            "values": [
+              52.96,
+              49.36,
+              48.53
+            ]
+          },
+          "enthalpy_err_pct": {
+            "n": 3,
+            "mean": 1.92767,
+            "std": 0.26842,
+            "sem": 0.15497,
+            "ci95_t": [
+              1.26087,
+              2.59446
+            ],
+            "ci95_boot": [
+              1.638,
+              2.168
+            ],
+            "min": 1.638,
+            "max": 2.168,
+            "values": [
+              1.638,
+              1.977,
+              2.168
+            ]
+          },
+          "melt_iou": {
+            "n": 3,
+            "mean": 0.7024,
+            "std": 0.01639,
+            "sem": 0.00946,
+            "ci95_t": [
+              0.66168,
+              0.74312
+            ],
+            "ci95_boot": [
+              0.6874,
+              0.7199
+            ],
+            "min": 0.6874,
+            "max": 0.7199,
+            "values": [
+              0.6874,
+              0.6999,
+              0.7199
+            ]
+          }
+        },
+        "Inconel718": {
+          "rmse_K": {
+            "n": 3,
+            "mean": 30.05667,
+            "std": 1.88606,
+            "sem": 1.08892,
+            "ci95_t": [
+              25.37143,
+              34.74191
+            ],
+            "ci95_boot": [
+              27.92,
+              31.49
+            ],
+            "min": 27.92,
+            "max": 31.49,
+            "values": [
+              30.76,
+              27.92,
+              31.49
+            ]
+          },
+          "enthalpy_err_pct": {
+            "n": 3,
+            "mean": 1.434,
+            "std": 0.14357,
+            "sem": 0.08289,
+            "ci95_t": [
+              1.07736,
+              1.79064
+            ],
+            "ci95_boot": [
+              1.293,
+              1.58
+            ],
+            "min": 1.293,
+            "max": 1.58,
+            "values": [
+              1.293,
+              1.429,
+              1.58
+            ]
+          },
+          "melt_iou": {
+            "n": 3,
+            "mean": 0.8205,
+            "std": 0.02694,
+            "sem": 0.01555,
+            "ci95_t": [
+              0.75358,
+              0.88742
+            ],
+            "ci95_boot": [
+              0.7968,
+              0.8498
+            ],
+            "min": 0.7968,
+            "max": 0.8498,
+            "values": [
+              0.8498,
+              0.7968,
+              0.8149
+            ]
+          }
+        }
+      }
+    },
+    "isolated_primary": {
+      "macro_rmse_K": {
+        "n": 3,
+        "mean": 31.75333,
+        "std": 1.84221,
+        "sem": 1.0636,
+        "ci95_t": [
+          27.17703,
+          36.32963
+        ],
+        "ci95_boot": [
+          29.64,
+          33.02
+        ],
+        "min": 29.64,
+        "max": 33.02,
+        "values": [
+          33.02,
+          29.64,
+          32.6
+        ]
+      },
+      "macro_enthalpy_err_pct": {
+        "n": 3,
+        "mean": 1.46833,
+        "std": 0.08406,
+        "sem": 0.04853,
+        "ci95_t": [
+          1.25953,
+          1.67714
+        ],
+        "ci95_boot": [
+          1.393,
+          1.559
+        ],
+        "min": 1.393,
+        "max": 1.559,
+        "values": [
+          1.393,
+          1.453,
+          1.559
+        ]
+      },
+      "macro_melt_iou": {
+        "n": 3,
+        "mean": 0.86793,
+        "std": 0.00665,
+        "sem": 0.00384,
+        "ci95_t": [
+          0.85141,
+          0.88446
+        ],
+        "ci95_boot": [
+          0.8603,
+          0.8725
+        ],
+        "min": 0.8603,
+        "max": 0.8725,
+        "values": [
+          0.8725,
+          0.871,
+          0.8603
+        ]
+      },
+      "per_alloy": {
+        "S960QL": {
+          "rmse_K": {
+            "n": 3,
+            "mean": 36.5,
+            "std": 2.46439,
+            "sem": 1.42281,
+            "ci95_t": [
+              30.37812,
+              42.62188
+            ],
+            "ci95_boot": [
+              33.68,
+              38.24
+            ],
+            "min": 33.68,
+            "max": 38.24,
+            "values": [
+              38.24,
+              33.68,
+              37.58
+            ]
+          },
+          "enthalpy_err_pct": {
+            "n": 3,
+            "mean": 1.26467,
+            "std": 0.406,
+            "sem": 0.2344,
+            "ci95_t": [
+              0.25612,
+              2.27322
+            ],
+            "ci95_boot": [
+              0.911,
+              1.708
+            ],
+            "min": 0.911,
+            "max": 1.708,
+            "values": [
+              0.911,
+              1.175,
+              1.708
+            ]
+          },
+          "melt_iou": {
+            "n": 3,
+            "mean": 0.83503,
+            "std": 0.01353,
+            "sem": 0.00781,
+            "ci95_t": [
+              0.80143,
+              0.86864
+            ],
+            "ci95_boot": [
+              0.8227,
+              0.8495
+            ],
+            "min": 0.8227,
+            "max": 0.8495,
+            "values": [
+              0.8495,
+              0.8329,
+              0.8227
+            ]
+          }
+        },
+        "Inconel718": {
+          "rmse_K": {
+            "n": 3,
+            "mean": 27.01,
+            "std": 1.22405,
+            "sem": 0.70671,
+            "ci95_t": [
+              23.96929,
+              30.05071
+            ],
+            "ci95_boot": [
+              25.6,
+              27.8
+            ],
+            "min": 25.6,
+            "max": 27.8,
+            "values": [
+              27.8,
+              25.6,
+              27.63
+            ]
+          },
+          "enthalpy_err_pct": {
+            "n": 3,
+            "mean": 1.672,
+            "std": 0.23707,
+            "sem": 0.13687,
+            "ci95_t": [
+              1.08308,
+              2.26092
+            ],
+            "ci95_boot": [
+              1.411,
+              1.874
+            ],
+            "min": 1.411,
+            "max": 1.874,
+            "values": [
+              1.874,
+              1.731,
+              1.411
+            ]
+          },
+          "melt_iou": {
+            "n": 3,
+            "mean": 0.90083,
+            "std": 0.00726,
+            "sem": 0.00419,
+            "ci95_t": [
+              0.8828,
+              0.91887
+            ],
+            "ci95_boot": [
+              0.8955,
+              0.9091
+            ],
+            "min": 0.8955,
+            "max": 0.9091,
+            "values": [
+              0.8955,
+              0.9091,
+              0.8979
+            ]
+          }
+        }
+      }
+    },
+    "isolated_by_lr": {
+      "lr_2.0e-05": {
+        "macro_rmse_K": {
+          "n": 3,
+          "mean": 31.32667,
+          "std": 2.08618,
+          "sem": 1.20445,
+          "ci95_t": [
+            26.14432,
+            36.50902
+          ],
+          "ci95_boot": [
+            28.92,
+            32.62
+          ],
+          "min": 28.92,
+          "max": 32.62,
+          "values": [
+            32.62,
+            28.92,
+            32.44
+          ]
+        },
+        "macro_enthalpy_err_pct": {
+          "n": 3,
+          "mean": 1.449,
+          "std": 0.08054,
+          "sem": 0.0465,
+          "ci95_t": [
+            1.24892,
+            1.64908
+          ],
+          "ci95_boot": [
+            1.367,
+            1.528
+          ],
+          "min": 1.367,
+          "max": 1.528,
+          "values": [
+            1.367,
+            1.452,
+            1.528
+          ]
+        },
+        "macro_melt_iou": {
+          "n": 3,
+          "mean": 0.87843,
+          "std": 0.00947,
+          "sem": 0.00547,
+          "ci95_t": [
+            0.85492,
+            0.90195
+          ],
+          "ci95_boot": [
+            0.8693,
+            0.8882
+          ],
+          "min": 0.8693,
+          "max": 0.8882,
+          "values": [
+            0.8778,
+            0.8882,
+            0.8693
+          ]
+        },
+        "per_alloy": {
+          "S960QL": {
+            "rmse_K": {
+              "n": 3,
+              "mean": 35.39333,
+              "std": 2.60608,
+              "sem": 1.50462,
+              "ci95_t": [
+                28.91948,
+                41.86719
+              ],
+              "ci95_boot": [
+                32.44,
+                37.37
+              ],
+              "min": 32.44,
+              "max": 37.37,
+              "values": [
+                37.37,
+                32.44,
+                36.37
+              ]
+            },
+            "enthalpy_err_pct": {
+              "n": 3,
+              "mean": 1.22,
+              "std": 0.31127,
+              "sem": 0.17971,
+              "ci95_t": [
+                0.44675,
+                1.99325
+              ],
+              "ci95_boot": [
+                0.938,
+                1.554
+              ],
+              "min": 0.938,
+              "max": 1.554,
+              "values": [
+                0.938,
+                1.168,
+                1.554
+              ]
+            },
+            "melt_iou": {
+              "n": 3,
+              "mean": 0.8568,
+              "std": 0.00985,
+              "sem": 0.00569,
+              "ci95_t": [
+                0.83232,
+                0.88128
+              ],
+              "ci95_boot": [
+                0.8476,
+                0.8672
+              ],
+              "min": 0.8476,
+              "max": 0.8672,
+              "values": [
+                0.8556,
+                0.8672,
+                0.8476
+              ]
+            }
+          },
+          "Inconel718": {
+            "rmse_K": {
+              "n": 3,
+              "mean": 27.26,
+              "std": 1.63282,
+              "sem": 0.94271,
+              "ci95_t": [
+                23.20385,
+                31.31615
+              ],
+              "ci95_boot": [
+                25.41,
+                28.5
+              ],
+              "min": 25.41,
+              "max": 28.5,
+              "values": [
+                27.87,
+                25.41,
+                28.5
+              ]
+            },
+            "enthalpy_err_pct": {
+              "n": 3,
+              "mean": 1.67833,
+              "std": 0.15478,
+              "sem": 0.08936,
+              "ci95_t": [
+                1.29384,
+                2.06282
+              ],
+              "ci95_boot": [
+                1.503,
+                1.796
+              ],
+              "min": 1.503,
+              "max": 1.796,
+              "values": [
+                1.796,
+                1.736,
+                1.503
+              ]
+            },
+            "melt_iou": {
+              "n": 3,
+              "mean": 0.9,
+              "std": 0.00915,
+              "sem": 0.00528,
+              "ci95_t": [
+                0.87727,
+                0.92273
+              ],
+              "ci95_boot": [
+                0.8909,
+                0.9092
+              ],
+              "min": 0.8909,
+              "max": 0.9092,
+              "values": [
+                0.8999,
+                0.9092,
+                0.8909
+              ]
+            }
+          }
+        }
+      },
+      "lr_5.0e-05": {
+        "macro_rmse_K": {
+          "n": 3,
+          "mean": 31.75333,
+          "std": 1.84221,
+          "sem": 1.0636,
+          "ci95_t": [
+            27.17703,
+            36.32963
+          ],
+          "ci95_boot": [
+            29.64,
+            33.02
+          ],
+          "min": 29.64,
+          "max": 33.02,
+          "values": [
+            33.02,
+            29.64,
+            32.6
+          ]
+        },
+        "macro_enthalpy_err_pct": {
+          "n": 3,
+          "mean": 1.46833,
+          "std": 0.08406,
+          "sem": 0.04853,
+          "ci95_t": [
+            1.25953,
+            1.67714
+          ],
+          "ci95_boot": [
+            1.393,
+            1.559
+          ],
+          "min": 1.393,
+          "max": 1.559,
+          "values": [
+            1.393,
+            1.453,
+            1.559
+          ]
+        },
+        "macro_melt_iou": {
+          "n": 3,
+          "mean": 0.86793,
+          "std": 0.00665,
+          "sem": 0.00384,
+          "ci95_t": [
+            0.85141,
+            0.88446
+          ],
+          "ci95_boot": [
+            0.8603,
+            0.8725
+          ],
+          "min": 0.8603,
+          "max": 0.8725,
+          "values": [
+            0.8725,
+            0.871,
+            0.8603
+          ]
+        },
+        "per_alloy": {
+          "S960QL": {
+            "rmse_K": {
+              "n": 3,
+              "mean": 36.5,
+              "std": 2.46439,
+              "sem": 1.42281,
+              "ci95_t": [
+                30.37812,
+                42.62188
+              ],
+              "ci95_boot": [
+                33.68,
+                38.24
+              ],
+              "min": 33.68,
+              "max": 38.24,
+              "values": [
+                38.24,
+                33.68,
+                37.58
+              ]
+            },
+            "enthalpy_err_pct": {
+              "n": 3,
+              "mean": 1.26467,
+              "std": 0.406,
+              "sem": 0.2344,
+              "ci95_t": [
+                0.25612,
+                2.27322
+              ],
+              "ci95_boot": [
+                0.911,
+                1.708
+              ],
+              "min": 0.911,
+              "max": 1.708,
+              "values": [
+                0.911,
+                1.175,
+                1.708
+              ]
+            },
+            "melt_iou": {
+              "n": 3,
+              "mean": 0.83503,
+              "std": 0.01353,
+              "sem": 0.00781,
+              "ci95_t": [
+                0.80143,
+                0.86864
+              ],
+              "ci95_boot": [
+                0.8227,
+                0.8495
+              ],
+              "min": 0.8227,
+              "max": 0.8495,
+              "values": [
+                0.8495,
+                0.8329,
+                0.8227
+              ]
+            }
+          },
+          "Inconel718": {
+            "rmse_K": {
+              "n": 3,
+              "mean": 27.01,
+              "std": 1.22405,
+              "sem": 0.70671,
+              "ci95_t": [
+                23.96929,
+                30.05071
+              ],
+              "ci95_boot": [
+                25.6,
+                27.8
+              ],
+              "min": 25.6,
+              "max": 27.8,
+              "values": [
+                27.8,
+                25.6,
+                27.63
+              ]
+            },
+            "enthalpy_err_pct": {
+              "n": 3,
+              "mean": 1.672,
+              "std": 0.23707,
+              "sem": 0.13687,
+              "ci95_t": [
+                1.08308,
+                2.26092
+              ],
+              "ci95_boot": [
+                1.411,
+                1.874
+              ],
+              "min": 1.411,
+              "max": 1.874,
+              "values": [
+                1.874,
+                1.731,
+                1.411
+              ]
+            },
+            "melt_iou": {
+              "n": 3,
+              "mean": 0.90083,
+              "std": 0.00726,
+              "sem": 0.00419,
+              "ci95_t": [
+                0.8828,
+                0.91887
+              ],
+              "ci95_boot": [
+                0.8955,
+                0.9091
+              ],
+              "min": 0.8955,
+              "max": 0.9091,
+              "values": [
+                0.8955,
+                0.9091,
+                0.8979
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "primary_lr_key": "lr_5.0e-05",
+  "gates": {
+    "s960ql_melt_iou_ge_0_85": false,
+    "in718_melt_iou_ge_0_82": true,
+    "s960ql_enthalpy_lt_3_5pct": true,
+    "in718_enthalpy_lt_3_5pct": true,
+    "macro_enthalpy_lt_3_5pct": true,
+    "beats_joint_s960ql_iou": true,
+    "zero_nans": true,
+    "adapter_isolation_verified": true,
+    "all_primary_gates_passed": false
+  },
+  "gates_by_lr": {
+    "lr_2.0e-05": {
+      "s960ql_melt_iou_ge_0_85": true,
+      "in718_melt_iou_ge_0_82": true,
+      "s960ql_enthalpy_lt_3_5pct": true,
+      "in718_enthalpy_lt_3_5pct": true,
+      "macro_enthalpy_lt_3_5pct": true,
+      "beats_joint_s960ql_iou": true,
+      "zero_nans": true,
+      "adapter_isolation_verified": true,
+      "all_primary_gates_passed": true
+    },
+    "lr_5.0e-05": {
+      "s960ql_melt_iou_ge_0_85": false,
+      "in718_melt_iou_ge_0_82": true,
+      "s960ql_enthalpy_lt_3_5pct": true,
+      "in718_enthalpy_lt_3_5pct": true,
+      "macro_enthalpy_lt_3_5pct": true,
+      "beats_joint_s960ql_iou": true,
+      "zero_nans": true,
+      "adapter_isolation_verified": true,
+      "all_primary_gates_passed": false
+    }
+  },
+  "total_wall_sec": 296.9
+}

@@ -1,0 +1,172 @@
+simulation  pulse700fps_arc_pool-v4
+dataset     pulse700fps_arc_pool
+tier        execution
+val RMSE    0.1253 (persistence 0.1557)
+train RMSE  0.1241
+test RMSE   0.1264 (fitted)
+tags        agent, pi:vllm/gpt-oss-120b@high, confirmed
+fitted      fit() return: nu=51.2761, gamma=380.142, v=33.89 fitted from train
+program     artifacts/workstation_run_2026_12_12/autosim_runs/gate2_pilot_a_gptoss120b/attempts/c9f4aa2d-7994-409a-a15d-6e0eefa8be72/candidate.py
+write-up    artifacts/workstation_run_2026_12_12/autosim_runs/gate2_pilot_a_gptoss120b/attempts/c9f4aa2d-7994-409a-a15d-6e0eefa8be72/reply_summary.md
+
+Physics: implements $\partial_t u = \nu \Delta u - \gamma u + v\,(-\hat r\cdot\nabla u)$ (diffusion, exponential decay, outward radial advection). Discretisation: 4‑point periodic Laplacian, central‑difference radial derivative, explicit Euler with 10 sub‑steps per frame, non‑negative clipping; $\nu,\gamma,v$ fitted by least‑squares on frame pairs (≈51,380,34). Why score: diffusion spreads the hotspot but advection is weak; high‑frequency rim details and small‑scale structure remain unmodelled, limiting RMSE and yielding low outage AUROC. Diff vs parent: metrics unchanged – adding radial adve…
+
+--- program (python) ---
+"""
+Simulation for the pulse700fps_arc_pool dataset.
+
+Observation‑driven model:
+- The arc‑radiance hotspot expands outward while its peak fades (see dataset_observation.png).
+- Candidate residuals show large errors at the expanding rim in the final step (see candidate_residual.png).
+
+Model:
+- 2‑D diffusion with constant diffusivity ν.
+- Linear decay term γ u to model the fading of the hotspot.
+- Outward radial advection term v A where A = - (\hat r·∇u) captures the observed expansion.
+Both ν, γ, and v are fitted from the training split via least‑squares on
+    du/dt ≈ ν·∇²u - γ·u - v·(\hat r·∇u)
+using the last observed frame and the first target frame of each trajectory.
+"""
+
+import numpy as np
+
+# Global container for fitted constants.
+_C = {"nu": 0.0, "gamma": 0.0, "v": 0.0}
+
+
+def _laplacian(u: np.ndarray) -> np.ndarray:
+    """Discrete 4‑point Laplacian with periodic boundaries."""
+    return (
+        np.roll(u, 1, axis=0)
+        + np.roll(u, -1, axis=0)
+        + np.roll(u, 1, axis=1)
+        + np.roll(u, -1, axis=1)
+        - 4 * u
+    )
+
+
+def _radial_advection_term(u: np.ndarray) -> np.ndarray:
+    """Compute A = - (\hat r·∇u) for outward radial advection.
+
+    The unit radial vector \hat r is taken w.r.t. the centre of the grid.
+    Central differences with a spacing of one pixel are used for the gradient.
+    """
+    # Gradient (central differences)
+    ux = (np.roll(u, -1, axis=0) - np.roll(u, 1, axis=0)) / 2.0
+    uy = (np.roll(u, -1, axis=1) - np.roll(u, 1, axis=1)) / 2.0
+
+    LX, LY = u.shape
+    # Coordinate arrays
+    x = np.arange(LX)[:, None]
+    y = np.arange(LY)[None, :]
+    cx = (LX - 1) / 2.0
+    cy = (LY - 1) / 2.0
+    dx = x - cx
+    dy = y - cy
+    r = np.sqrt(dx ** 2 + dy ** 2)
+    # Avoid division by zero at the centre
+    inv_r = np.where(r == 0, 0.0, 1.0 / r)
+    # Unit radial components
+    ur = dx * inv_r
+    vr = dy * inv_r
+    # Radial derivative = \hat r·∇u
+    radial_deriv = ur * ux + vr * uy
+    # A = - (\hat r·∇u)
+    return -radial_deriv
+
+
+def fit(train):
+    """Fit diffusion (ν), decay (γ), and radial‑advection speed (v) from training data.
+
+    The linear model for each pixel is:
+        du/dt = ν·L + β·u + v·A,
+    where β = -γ and A = - (\hat r·∇u).
+    Stacking all pixels from all trajectories yields an over‑determined
+    least‑squares problem for the three unknowns (ν, β, v).
+    """
+    X_blocks = []  # each block: (N, 3) columns [L, u, A]
+    y_blocks = []  # each block: (N,)
+
+    for rec in train:
+        # Last observed frame (shape [LX, LY, F]) and first target frame
+        u = np.asarray(rec["data_in"])[-1, ..., 0]
+        u_next = np.asarray(rec["data_out"])[0, ..., 0]
+        dt = float(rec["dt"])
+
+        du = (u_next - u) / dt
+        L = _laplacian(u)
+        A = _radial_advection_term(u)
+
+        # Flatten to vectors
+        X_blocks.append(np.stack([L.ravel(), u.ravel(), A.ravel()], axis=1))
+        y_blocks.append(du.ravel())
+
+    if X_blocks:
+        X = np.concatenate(X_blocks, axis=0)
+        y = np.concatenate(y_blocks, axis=0)
+        # Solve least‑squares X @ [nu, beta, v] = y
+        coeffs, *_ = np.linalg.lstsq(X, y, rcond=None)
+        nu, beta, v = coeffs
+        gamma = -beta if beta < 0 else 0.0  # enforce non‑negative decay
+        v = float(v) if v > 0 else 0.0      # enforce outward speed ≥ 0
+        _C["nu"] = float(nu)
+        _C["gamma"] = float(gamma)
+        _C["v"] = float(v)
+        return f"nu={_C['nu']:.6g}, gamma={_C['gamma']:.6g}, v={_C['v']:.6g} fitted from train"
+    else:
+        _C["nu"] = 0.0
+        _C["gamma"] = 0.0
+        _C["v"] = 0.0
+        return "no training data – defaults nu=0, gamma=0, v=0"
+
+
+def rollout(initial_window, scalars, dt, n_steps):
+    """Predict future frames using diffusion + decay + radial advection.
+
+    Parameters
+    ----------
+    initial_window : np.ndarray
+        Shape [T, LX, LY, F] – the observed input window.
+    scalars : np.ndarray
+        Unused in this simple model (present for contract compliance).
+    dt : float
+        Time interval (seconds) between consecutive *output* frames.
+    n_steps : int
+        Number of future frames to generate.
+
+    Returns
+    -------
+    np.ndarray
+        Predicted trajectory of shape [n_steps, LX, LY, 1].
+    """
+    # Most recent observed frame (drop the feature axis)
+    u = np.asarray(initial_window)[-1, ..., 0].astype(np.float64)
+    u = np.maximum(u, 0.0)  # enforce non‑negativity
+
+    LX, LY = u.shape
+    out = np.empty((n_steps, LX, LY, 1), dtype=np.float64)
+
+    nu = _C.get("nu", 0.0)
+    gamma = _C.get("gamma", 0.0)
+    v = _C.get("v", 0.0)
+
+    # Choose a safe number of sub‑steps for explicit Euler.
+    # Diffusion CFL: nu * dt_sub <= 0.25 on a unit grid.
+    substeps = max(1, int(np.ceil(10)))  # 10 sub‑steps per output interval
+    dt_sub = dt / substeps
+
+    for step in range(n_steps):
+        for _ in range(substeps):
+            if nu != 0.0:
+                u = u + nu * dt_sub * _laplacian(u)
+            if gamma != 0.0:
+                u = u - gamma * dt_sub * u
+            if v != 0.0:
+                u = u + v * dt_sub * _radial_advection_term(u)
+            u = np.maximum(u, 0.0)
+            u = np.where(np.isfinite(u), u, 0.0)
+        out[step, ..., 0] = u
+    return out
+---
+
+All metrics: add --json.

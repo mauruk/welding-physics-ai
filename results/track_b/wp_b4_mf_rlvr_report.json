@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "work_package": "WP-B4a/b",
+    "warp_cuda": true,
+    "warp_128env_sec": 2.065,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "updates_7b": 45,
+    "updates_14b": 24,
+    "total_wall_sec": 10539.7
+  },
+  "base_7b_summary": {
+    "Hindernis-Thermik": {
+      "n_samples": 80,
+      "reward": 0.1589,
+      "strict_pass": 0.0,
+      "geom_ok": 0.0125,
+      "teleport_rate": 0.075,
+      "collision_free": 0.2875,
+      "sim_ran": 0.075,
+      "phys_ok": 0.025,
+      "temp_ok": 0.025,
+      "sym_ok": 0.05,
+      "melt_ok": 0.025,
+      "st_ok": 0.0375,
+      "dvs_perfect": 0.0375,
+      "dvs_lcb": 0.0531
+    },
+    "Medium-Steel-MAG-a5": {
+      "n_samples": 80,
+      "reward": 0.1347,
+      "strict_pass": 0.0,
+      "geom_ok": 0.0,
+      "teleport_rate": 0.1,
+      "collision_free": 0.3625,
+      "sim_ran": 0.05,
+      "phys_ok": 0.0125,
+      "temp_ok": 0.0125,
+      "sym_ok": 0.025,
+      "melt_ok": 0.0125,
+      "st_ok": 0.0125,
+      "dvs_perfect": 0.025,
+      "dvs_lcb": 0.0305
+    },
+    "Structural-MAG-a7": {
+      "n_samples": 80,
+      "reward": 0.1694,
+      "strict_pass": 0.0,
+      "geom_ok": 0.0,
+      "teleport_rate": 0.05,
+      "collision_free": 0.425,
+      "sim_ran": 0.1,
+      "phys_ok": 0.0,
+      "temp_ok": 0.0125,
+      "sym_ok": 0.05,
+      "melt_ok": 0.025,
+      "st_ok": 0.025,
+      "dvs_perfect": 0.0375,
+      "dvs_lcb": 0.0586
+    },
+    "Thin-Sheet-MIG": {
+      "n_samples": 80,
+      "reward": 0.1533,
+      "strict_pass": 0.0,
+      "geom_ok": 0.0125,
+      "teleport_rate": 0.0625,
+      "collision_free": 0.4,
+      "sim_ran": 0.075,
+      "phys_ok": 0.0125,
+      "temp_ok": 0.0375,
+      "sym_ok": 0.05,
+      "melt_ok": 0.025,
+      "st_ok": 0.075,
+      "dvs_perfect": 0.0,
+      "dvs_lcb": 0.0156
+    },
+    "MACRO_AVG": {
+      "n_samples": 320,
+      "reward": 0.1541,
+      "strict_pass": 0.0,
+      "geom_ok": 0.0063,
+      "teleport_rate": 0.0719,
+      "collision_free": 0.3688,
+      "sim_ran": 0.075,
+      "phys_ok": 0.0125,
+      "temp_ok": 0.0219,
+      "sym_ok": 0.0438,
+      "melt_ok": 0.0219,
+      "st_ok": 0.0375,
+      "dvs_perfect": 0.025,
+      "dvs_lcb": 0.0394
+    }
+  },
+  "base_7b_fr_thin_med": {
+    "n_scenes": 60,
+    "fr_thin_med_centroid_rad": 0.6143,
+    "fr_thin_med_pair_rad": 0.6191,
+    "all_regime_fr": {
+      "within_medium_steel": 0.1009,
+      "between_medium_steel_vs_structural_mean_pair": 0.4977,
+      "centroid_medium_steel_vs_structural": 0.4911,
+      "between_medium_steel_vs_thin_sheet_mean_pair": 0.6191,
+      "centroid_medium_steel_vs_thin_sheet": 0.6143,
+      "within_structural": 0.1211,
+      "between_structural_vs_thin_sheet_mean_pair": 0.2096,
+      "centroid_structural_vs_thin_sheet": 0.164,
+      "within_thin_sheet": 0.1483
+    }
+  },
+  "qwen7b_v2_seeds": [
+    {
+      "seed": 42,
+      "train_sec": 0.0,
+      "eval_sec": 0.0,
+      "peak_vram_gib": 43.2,
+      "summary": {
+        "Hindernis-Thermik": {
+          "n_samples": 80,
+          "reward": 0.8829,
+          "strict_pass": 0.5875,
+          "geom_ok": 0.975,
+          "teleport_rate": 0.025,
+          "collision_free": 0.975,
+          "sim_ran": 0.975,
+          "phys_ok": 0.5875,
+          "temp_ok": 0.5875,
+          "sym_ok": 0.975,
+          "melt_ok": 0.6375,
+          "st_ok": 0.975,
+          "dvs_perfect": 0.975,
+          "dvs_lcb": 0.9082
+        },
+        "Medium-Steel-MAG-a5": {
+          "n_samples": 80,
+          "reward": 0.9791,
+          "strict_pass": 0.975,
+          "geom_ok": 1.0,
+          "teleport_rate": 0.0,
+          "collision_free": 1.0,
+          "sim_ran": 0.9875,
+          "phys_ok": 0.975,
+          "temp_ok": 0.975,
+          "sym_ok": 0.975,
+          "melt_ok": 0.9875,
+          "st_ok": 0.9875,
+          "dvs_perfect": 0.9875,
+          "dvs_lcb": 0.9182
+        },
+        "Structural-MAG-a7": {
+          "n_samples": 80,
+          "reward": 0.9661,
+          "strict_pass": 0.9,
+          "geom_ok": 0.9875,
+          "teleport_rate": 0.0125,
+          "collision_free": 0.9875,
+          "sim_ran": 0.9875,
+          "phys_ok": 0.9,
+          "temp_ok": 0.9125,
+          "sym_ok": 0.975,
+          "melt_ok": 0.975,
+          "st_ok": 0.9875,
+          "dvs_perfect": 0.9875,
+          "dvs_lcb": 0.9168
+        },
+        "Thin-Sheet-MIG": {
+          "n_samples": 80,
+          "reward": 0.764,
+          "strict_pass": 0.0,
+          "geom_ok": 1.0,
+          "teleport_rate": 0.0,
+          "collision_free": 1.0,
+          "sim_ran": 1.0,
+          "phys_ok": 0.0,
+          "temp_ok": 0.0,
+          "sym_ok": 1.0,
+          "melt_ok": 0.0,
+          "st_ok": 1.0,
+          "dvs_perfect": 1.0,
+          "dvs_lcb": 0.9364
+        },
+        "MACRO_AVG": {
+          "n_samples": 320,
+          "reward": 0.898,
+          "strict_pass": 0.6156,
+          "geom_ok": 0.9906,
+          "teleport_rate": 0.0094,
+          "collision_free": 0.9906,
+          "sim_ran": 0.9875,
+          "phys_ok": 0.6156,
+          "temp_ok": 0.6188,
+          "sym_ok": 0.9812,
+          "melt_ok": 0.65,
+          "st_ok": 0.9875,
+          "dvs_perfect": 0.9875,
+          "dvs_lcb": 0.9199
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "train_sec": 0.0,
+      "eval_sec": 0.0,
+      "peak_vram_gib": 43.2,
+      "summary": {
+        "Hindernis-Thermik": {
+          "n_samples": 80,
+          "reward": 0.8894,
+          "strict_pass": 0.6,
+          "geom_ok": 0.95,
+          "teleport_rate": 0.0125,
+          "collision_free": 0.9875,
+          "sim_ran": 0.9875,
+          "phys_ok": 0.6375,
+          "temp_ok": 0.6375,
+          "sym_ok": 0.9875,
+          "melt_ok": 0.6375,
+          "st_ok": 0.9875,
+          "dvs_perfect": 0.9875,
+          "dvs_lcb": 0.9177
+        },
+        "Medium-Steel-MAG-a5": {
+          "n_samples": 80,
+          "reward": 0.9741,
+          "strict_pass": 0.9375,
+          "geom_ok": 0.9375,
+          "teleport_rate": 0.0,
+          "collision_free": 1.0,
+          "sim_ran": 1.0,
+          "phys_ok": 1.0,
+          "temp_ok": 1.0,
+          "sym_ok": 1.0,
+          "melt_ok": 1.0,
+          "st_ok": 1.0,
+          "dvs_perfect": 1.0,
+          "dvs_lcb": 0.9206
+        },
+        "Structural-MAG-a7": {
+          "n_samples": 80,
+          "reward": 0.9863,
+          "strict_pass": 0.9875,
+          "geom_ok": 0.9875,
+          "teleport_rate": 0.0,
+          "collision_free": 1.0,
+          "sim_ran": 1.0,
+          "phys_ok": 1.0,
+          "temp_ok": 1.0,
+          "sym_ok": 1.0,
+          "melt_ok": 1.0,
+          "st_ok": 1.0,
+          "dvs_perfect": 1.0,
+          "dvs_lcb": 0.9308
+        },
+        "Thin-Sheet-MIG": {
+          "n_samples": 80,
+          "reward": 0.7563,
+          "strict_pass": 0.0,
+          "geom_ok": 0.9625,
+          "teleport_rate": 0.0,
+          "collision_free": 1.0,
+          "sim_ran": 1.0,
+          "phys_ok": 0.0,
+          "temp_ok": 0.0,
+          "sym_ok": 1.0,
+          "melt_ok": 0.0,
+          "st_ok": 1.0,
+          "dvs_perfect": 1.0,
+          "dvs_lcb": 0.9363
+        },
+        "MACRO_AVG": {
+          "n_samples": 320,
+          "reward": 0.9015,
+          "strict_pass": 0.6312,
+          "geom_ok": 0.9594,
+          "teleport_rate": 0.0031,
+          "collision_free": 0.9969,
+          "sim_ran": 0.9969,
+          "phys_ok": 0.6594,
+          "temp_ok": 0.6594,
+          "sym_ok": 0.9969,
+          "melt_ok": 0.6594,
+          "st_ok": 0.9969,
+          "dvs_perfect": 0.9969,
+          "dvs_lcb": 0.9264
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "train_sec": 0.0,
+      "eval_sec": 0.0,
+      "peak_vram_gib": 43.2,
+      "summary": {
+        "Hindernis-Thermik": {
+          "n_samples": 80,
+          "reward": 0.878,
+          "strict_pass": 0.35,
+          "geom_ok": 1.0,
+          "teleport_rate": 0.0,
+          "collision_free": 1.0,
+          "sim_ran": 1.0,
+          "phys_ok": 0.35,
+          "temp_ok": 0.7,
+          "sym_ok": 1.0,
+          "melt_ok": 0.35,
+          "st_ok": 1.0,
+          "dvs_perfect": 1.0,
+          "dvs_lcb": 0.878
+        },
+        "Medium-Steel-MAG-a5": {
+          "n_samples": 80,
+          "reward": 0.973,
+          "strict_pass": 0.9875,
+          "geom_ok": 0.9875,
+          "teleport_rate": 0.0,
+          "collision_free": 0.9875,
+          "sim_ran": 0.9875,
+          "phys_ok": 0.9875,
+          "temp_ok": 0.9875,
+          "sym_ok": 0.9875,
+          "melt_ok": 0.9875,
+          "st_ok": 0.9875,
+          "dvs_perfect": 0.9875,
+          "dvs_lcb": 0.8803
+        },
+        "Structural-MAG-a7": {
+          "n_samples": 80,
+          "reward": 0.824,
+          "strict_pass": 0.0125,
+          "geom_ok": 1.0,
+          "teleport_rate": 0.0,
+          "collision_free": 1.0,
+          "sim_ran": 1.0,
+          "phys_ok": 0.0125,
+          "temp_ok": 0.0125,
+          "sym_ok": 1.0,
+          "melt_ok": 0.0125,
+          "st_ok": 1.0,
+          "dvs_perfect": 1.0,
+          "dvs_lcb": 0.917
+        },
+        "Thin-Sheet-MIG": {
+          "n_samples": 80,
+          "reward": 0.761,
+          "strict_pass": 0.0,
+          "geom_ok": 0.9125,
+          "teleport_rate": 0.0,
+          "collision_free": 0.9125,
+          "sim_ran": 0.9125,
+          "phys_ok": 0.0,
+          "temp_ok": 0.9125,
+          "sym_ok": 0.9125,
+          "melt_ok": 0.0,
+          "st_ok": 0.9125,
+          "dvs_perfect": 0.9125,
+          "dvs_lcb": 0.7562
+        },
+        "MACRO_AVG": {
+          "n_samples": 320,
+          "reward": 0.859,
+          "strict_pass": 0.3375,
+          "geom_ok": 0.975,
+          "teleport_rate": 0.0,
+          "collision_free": 0.975,
+          "sim_ran": 0.975,
+          "phys_ok": 0.3375,
+          "temp_ok": 0.6531,
+          "sym_ok": 0.975,
+          "melt_ok": 0.3375,
+          "st_ok": 0.975,
+          "dvs_perfect": 0.975,
+          "dvs_lcb": 0.8579
+        }
+      }
+    }
+  ],
+  "qwen7b_v2_ci95": {
+    "macro_all4_ok": {
+      "n": 3,
+      "mean": 0.5281,
+      "std": 0.16525,
+      "sem": 0.09541,
+      "ci95_t": [
+        0.1176,
+        0.9386
+      ],
+      "ci95_boot": [
+        0.3375,
+        0.6312
+      ],
+      "min": 0.3375,
+      "max": 0.6312,
+      "values": [
+        0.6156,
+        0.6312,
+        0.3375
+      ]
+    },
+    "teleport_rate": {
+      "n": 3,
+      "mean": 0.00417,
+      "std": 0.00479,
+      "sem": 0.00277,
+      "ci95_t": [
+        -0.00773,
+        0.01607
+      ],
+      "ci95_boot": [
+        0.0,
+        0.0094
+      ],
+      "min": 0.0,
+      "max": 0.0094,
+      "values": [
+        0.0094,
+        0.0031,
+        0.0
+      ]
+    },
+    "dvs_perfect_rate": {
+      "n": 3,
+      "mean": 0.98647,
+      "std": 0.01099,
+      "sem": 0.00634,
+      "ci95_t": [
+        0.95917,
+        1.01376
+      ],
+      "ci95_boot": [
+        0.975,
+        0.9969
+      ],
+      "min": 0.975,
+      "max": 0.9969,
+      "values": [
+        0.9875,
+        0.9969,
+        0.975
+      ]
+    },
+    "by_category_all4_ok": {
+      "Thin-Sheet-MIG": {
+        "n": 3,
+        "mean": 0.0,
+        "std": 0.0,
+        "sem": 0.0,
+        "ci95_t": [
+          0.0,
+          0.0
+        ],
+        "ci95_boot": [
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "Medium-Steel-MAG-a5": {
+        "n": 3,
+        "mean": 0.96667,
+        "std": 0.02602,
+        "sem": 0.01502,
+        "ci95_t": [
+          0.90203,
+          1.03131
+        ],
+        "ci95_boot": [
+          0.9375,
+          0.9875
+        ],
+        "min": 0.9375,
+        "max": 0.9875,
+        "values": [
+          0.975,
+          0.9375,
+          0.9875
+        ]
+      },
+      "Structural-MAG-a7": {
+        "n": 3,
+        "mean": 0.63333,
+        "std": 0.53943,
+        "sem": 0.31144,
+        "ci95_t": [
+          -0.7067,
+          1.97336
+        ],
+        "ci95_boot": [
+          0.0125,
+          0.9875
+        ],
+        "min": 0.0125,
+        "max": 0.9875,
+        "values": [
+          0.9,
+          0.9875,
+          0.0125
+        ]
+      },
+      "Hindernis-Thermik": {
+        "n": 3,
+        "mean": 0.5125,
+        "std": 0.14087,
+        "sem": 0.08133,
+        "ci95_t": [
+          0.16256,
+          0.86244
+        ],
+        "ci95_boot": [
+          0.35,
+          0.6
+        ],
+        "min": 0.35,
+        "max": 0.6,
+        "values": [
+          0.5875,
+          0.6,
+          0.35
+        ]
+      }
+    }
+  },
+  "qwen7b_v2_best_fr_thin_med": {
+    "n_scenes": 60,
+    "fr_thin_med_centroid_rad": 0.4363,
+    "fr_thin_med_pair_rad": 0.4148,
+    "all_regime_fr": {
+      "within_medium_steel": 0.0131,
+      "between_medium_steel_vs_structural_mean_pair": 2.8971,
+      "centroid_medium_steel_vs_structural": 2.8618,
+      "between_medium_steel_vs_thin_sheet_mean_pair": 0.4148,
+      "centroid_medium_steel_vs_thin_sheet": 0.4363,
+      "within_structural": 0.1497,
+      "between_structural_vs_thin_sheet_mean_pair": 2.8884,
+      "centroid_structural_vs_thin_sheet": 2.845,
+      "within_thin_sheet": 0.1889
+    }
+  },
+  "l2_l3_cai_audit": {
+    "n_audited": 36,
+    "l2_stefan": {
+      "available": false
+    },
+    "l3_mpm_dvs_perfect_rate": 0.6667,
+    "l3_mpm_sagging_or_fail_rate": 0.3333,
+    "cai_noisy_verifier_calibration": {
+      "n": 36,
+      "pearson_r": 0.9883,
+      "mae": 0.0304,
+      "noise_clip_alpha": 0.9767
+    }
+  },
+  "qwen14b_v2": {
+    "skipped": false,
+    "updates": 24,
+    "train_sec": 9844.7,
+    "eval_sec": 326.0,
+    "peak_vram_gib": 59.47,
+    "base_summary": {
+      "Hindernis-Thermik": {
+        "n_samples": 80,
+        "reward": 0.202,
+        "strict_pass": 0.0,
+        "geom_ok": 0.025,
+        "teleport_rate": 0.0625,
+        "collision_free": 0.3375,
+        "sim_ran": 0.1875,
+        "phys_ok": 0.0375,
+        "temp_ok": 0.0375,
+        "sym_ok": 0.1375,
+        "melt_ok": 0.05,
+        "st_ok": 0.0875,
+        "dvs_perfect": 0.1,
+        "dvs_lcb": 0.109
+      },
+      "Medium-Steel-MAG-a5": {
+        "n_samples": 80,
+        "reward": 0.2692,
+        "strict_pass": 0.0,
+        "geom_ok": 0.075,
+        "teleport_rate": 0.1,
+        "collision_free": 0.4375,
+        "sim_ran": 0.3375,
+        "phys_ok": 0.0125,
+        "temp_ok": 0.025,
+        "sym_ok": 0.3,
+        "melt_ok": 0.0625,
+        "st_ok": 0.3,
+        "dvs_perfect": 0.1375,
+        "dvs_lcb": 0.1557
+      },
+      "Structural-MAG-a7": {
+        "n_samples": 80,
+        "reward": 0.2191,
+        "strict_pass": 0.0,
+        "geom_ok": 0.0,
+        "teleport_rate": 0.1,
+        "collision_free": 0.525,
+        "sim_ran": 0.175,
+        "phys_ok": 0.0375,
+        "temp_ok": 0.0375,
+        "sym_ok": 0.1375,
+        "melt_ok": 0.05,
+        "st_ok": 0.1625,
+        "dvs_perfect": 0.1,
+        "dvs_lcb": 0.12
+      },
+      "Thin-Sheet-MIG": {
+        "n_samples": 80,
+        "reward": 0.2244,
+        "strict_pass": 0.0,
+        "geom_ok": 0.0125,
+        "teleport_rate": 0.05,
+        "collision_free": 0.5,
+        "sim_ran": 0.25,
+        "phys_ok": 0.025,
+        "temp_ok": 0.0625,
+        "sym_ok": 0.1875,
+        "melt_ok": 0.0875,
+        "st_ok": 0.0875,
+        "dvs_perfect": 0.0,
+        "dvs_lcb": 0.0409
+      },
+      "MACRO_AVG": {
+        "n_samples": 320,
+        "reward": 0.2287,
+        "strict_pass": 0.0,
+        "geom_ok": 0.0281,
+        "teleport_rate": 0.0781,
+        "collision_free": 0.45,
+        "sim_ran": 0.2375,
+        "phys_ok": 0.0281,
+        "temp_ok": 0.0406,
+        "sym_ok": 0.1906,
+        "melt_ok": 0.0625,
+        "st_ok": 0.1594,
+        "dvs_perfect": 0.0844,
+        "dvs_lcb": 0.1064
+      }
+    },
+    "post_summary": {
+      "Hindernis-Thermik": {
+        "n_samples": 80,
+        "reward": 0.8282,
+        "strict_pass": 0.35,
+        "geom_ok": 1.0,
+        "teleport_rate": 0.0,
+        "collision_free": 1.0,
+        "sim_ran": 1.0,
+        "phys_ok": 0.35,
+        "temp_ok": 0.35,
+        "sym_ok": 1.0,
+        "melt_ok": 0.35,
+        "st_ok": 0.8375,
+        "dvs_perfect": 1.0,
+        "dvs_lcb": 0.9175
+      },
+      "Medium-Steel-MAG-a5": {
+        "n_samples": 80,
+        "reward": 0.9852,
+        "strict_pass": 1.0,
+        "geom_ok": 1.0,
+        "teleport_rate": 0.0,
+        "collision_free": 1.0,
+        "sim_ran": 1.0,
+        "phys_ok": 1.0,
+        "temp_ok": 1.0,
+        "sym_ok": 1.0,
+        "melt_ok": 1.0,
+        "st_ok": 1.0,
+        "dvs_perfect": 1.0,
+        "dvs_lcb": 0.9287
+      },
+      "Structural-MAG-a7": {
+        "n_samples": 80,
+        "reward": 0.7026,
+        "strict_pass": 0.0,
+        "geom_ok": 1.0,
+        "teleport_rate": 0.0,
+        "collision_free": 1.0,
+        "sim_ran": 1.0,
+        "phys_ok": 0.0,
+        "temp_ok": 0.0,
+        "sym_ok": 1.0,
+        "melt_ok": 0.0,
+        "st_ok": 0.1625,
+        "dvs_perfect": 1.0,
+        "dvs_lcb": 0.8783
+      },
+      "Thin-Sheet-MIG": {
+        "n_samples": 80,
+        "reward": 0.7681,
+        "strict_pass": 0.0,
+        "geom_ok": 1.0,
+        "teleport_rate": 0.0,
+        "collision_free": 1.0,
+        "sim_ran": 1.0,
+        "phys_ok": 0.0,
+        "temp_ok": 0.0,
+        "sym_ok": 1.0,
+        "melt_ok": 0.0,
+        "st_ok": 1.0,
+        "dvs_perfect": 1.0,
+        "dvs_lcb": 0.9365
+      },
+      "MACRO_AVG": {
+        "n_samples": 320,
+        "reward": 0.821,
+        "strict_pass": 0.3375,
+        "geom_ok": 1.0,
+        "teleport_rate": 0.0,
+        "collision_free": 1.0,
+        "sim_ran": 1.0,
+        "phys_ok": 0.3375,
+        "temp_ok": 0.3375,
+        "sym_ok": 1.0,
+        "melt_ok": 0.3375,
+        "st_ok": 0.75,
+        "dvs_perfect": 1.0,
+        "dvs_lcb": 0.9153
+      }
+    },
+    "fr_thin_med": {
+      "n_scenes": 60,
+      "fr_thin_med_centroid_rad": 0.0,
+      "fr_thin_med_pair_rad": 0.0,
+      "all_regime_fr": {
+        "within_medium_steel": 0.0,
+        "between_medium_steel_vs_structural_mean_pair": 0.0,
+        "centroid_medium_steel_vs_structural": 0.0,
+        "between_medium_steel_vs_thin_sheet_mean_pair": 0.0,
+        "centroid_medium_steel_vs_thin_sheet": 0.0,
+        "within_structural": 0.0,
+        "between_structural_vs_thin_sheet_mean_pair": 0.0,
+        "centroid_structural_vs_thin_sheet": 0.0,
+        "within_thin_sheet": 0.0
+      }
+    },
+    "delta_vs_7b_v2_pp": -19.06
+  },
+  "qwen32b_pivot": {
+    "pivot_decision": "CANCELLED_BY_HARD_PIVOT_GATE_SAVED_CU",
+    "delta_14b_vs_7b_pp": -19.06,
+    "required_gate_pp": 8.0
+  },
+  "gates": {
+    "7b_macro_all4_ok_ge_0.75": false,
+    "7b_every_cat_ge_0.60": false,
+    "7b_zero_teleport": true,
+    "7b_dvs_perfect_ge_0.85": true,
+    "7b_fr_thin_med_ge_0.35": true,
+    "all_7b_gates_passed": false
+  }
+}

@@ -1,0 +1,1488 @@
+{
+  "work_package": "WP-C2a/b_v2.1_chirx",
+  "flagship_tier": "80M",
+  "params_M": 77.86,
+  "device": "cuda",
+  "hyperparams": {
+    "ep1": 20,
+    "ep_pf": 40,
+    "max_k": 7,
+    "windows_per_epoch": 2,
+    "batch_size": 16,
+    "lr": 0.0002,
+    "warmup_epochs": 4,
+    "lambda_l1": 0.15,
+    "lambda_enthalpy_1step": 0.02,
+    "lambda_enthalpy_pf": 0.045,
+    "lambda_dice": 0.004,
+    "lambda_straighten": 0.01,
+    "use_ema": true,
+    "ema_decay": 0.992,
+    "shard_cache_shards": 32
+  },
+  "dataset_summary": {
+    "id": {
+      "S355": {
+        "total": 1500,
+        "train": 1350,
+        "val": 150,
+        "val_nyquist_0_10s": 32
+      },
+      "Al2219": {
+        "total": 1100,
+        "train": 989,
+        "val": 111,
+        "val_nyquist_0_10s": 26
+      }
+    },
+    "unseen": {
+      "S960QL": {
+        "total": 700,
+        "train": 350,
+        "val": 350,
+        "val_nyquist_0_10s": 94
+      },
+      "Inconel718": {
+        "total": 700,
+        "train": 350,
+        "val": 350,
+        "val_nyquist_0_10s": 94
+      }
+    },
+    "cache_stats_id": {
+      "max_cached_shards": 32,
+      "current_cached": 32,
+      "hits": 1110887,
+      "misses": 12019,
+      "hit_rate_pct": 98.93
+    },
+    "cache_stats_unseen": {
+      "max_cached_shards": 16,
+      "current_cached": 16,
+      "hits": 6958,
+      "misses": 850,
+      "hit_rate_pct": 89.11
+    }
+  },
+  "v2_colab_reference": {
+    "id_enthalpy_err_pct": 7.437,
+    "id_melt_iou": 0.84173,
+    "nyquist_0_10s_rmse_K": 41.653,
+    "zs_gain_vs_dimensional_pct": 38.2,
+    "unseen_16shot_enthalpy_err_pct": 3.994
+  },
+  "dimensional_baseline_v21": {
+    "train": {
+      "train_sec": 3332.1,
+      "final_loss": 0.002189,
+      "final_loss_components": {
+        "total": 0.002189,
+        "field": 0.001239,
+        "enthalpy": 0.000333,
+        "dice": 0.000612,
+        "straighten": 6e-06
+      },
+      "ema_updates": 16668,
+      "loss_history": [
+        {
+          "epoch": 6,
+          "k_steps": 1,
+          "jitter": 1,
+          "lr": 0.0001994,
+          "total": 0.001884,
+          "field": 0.000858,
+          "enthalpy": 0.001026,
+          "dice": 0.0,
+          "straighten": 0.0,
+          "elapsed_sec": 125.1
+        },
+        {
+          "epoch": 12,
+          "k_steps": 1,
+          "jitter": 1,
+          "lr": 0.0001903,
+          "total": 0.001824,
+          "field": 0.000734,
+          "enthalpy": 0.000903,
+          "dice": 0.000188,
+          "straighten": 0.0,
+          "elapsed_sec": 253.5
+        },
+        {
+          "epoch": 18,
+          "k_steps": 1,
+          "jitter": 1,
+          "lr": 0.0001713,
+          "total": 0.001699,
+          "field": 0.000678,
+          "enthalpy": 0.000555,
+          "dice": 0.000466,
+          "straighten": 0.0,
+          "elapsed_sec": 382.0
+        },
+        {
+          "epoch": 24,
+          "k_steps": 2,
+          "jitter": 1,
+          "lr": 0.0001445,
+          "total": 0.003693,
+          "field": 0.00111,
+          "enthalpy": 0.00168,
+          "dice": 0.000903,
+          "straighten": 0.0,
+          "elapsed_sec": 570.0
+        },
+        {
+          "epoch": 30,
+          "k_steps": 3,
+          "jitter": 1,
+          "lr": 0.000113,
+          "total": 0.004577,
+          "field": 0.001454,
+          "enthalpy": 0.002112,
+          "dice": 0.000982,
+          "straighten": 2.9e-05,
+          "elapsed_sec": 819.8
+        },
+        {
+          "epoch": 36,
+          "k_steps": 3,
+          "jitter": 1,
+          "lr": 8.02e-05,
+          "total": 0.003279,
+          "field": 0.001268,
+          "enthalpy": 0.001139,
+          "dice": 0.000864,
+          "straighten": 8e-06,
+          "elapsed_sec": 1127.6
+        },
+        {
+          "epoch": 42,
+          "k_steps": 5,
+          "jitter": 1,
+          "lr": 4.99e-05,
+          "total": 0.003114,
+          "field": 0.001278,
+          "enthalpy": 0.001035,
+          "dice": 0.000794,
+          "straighten": 7e-06,
+          "elapsed_sec": 1556.0
+        },
+        {
+          "epoch": 48,
+          "k_steps": 5,
+          "jitter": 1,
+          "lr": 2.54e-05,
+          "total": 0.002783,
+          "field": 0.001241,
+          "enthalpy": 0.000787,
+          "dice": 0.000746,
+          "straighten": 9e-06,
+          "elapsed_sec": 2046.7
+        },
+        {
+          "epoch": 54,
+          "k_steps": 7,
+          "jitter": 0,
+          "lr": 9.5e-06,
+          "total": 0.002651,
+          "field": 0.001352,
+          "enthalpy": 0.000644,
+          "dice": 0.00065,
+          "straighten": 6e-06,
+          "elapsed_sec": 2657.9
+        },
+        {
+          "epoch": 60,
+          "k_steps": 7,
+          "jitter": 0,
+          "lr": 4e-06,
+          "total": 0.002189,
+          "field": 0.001239,
+          "enthalpy": 0.000333,
+          "dice": 0.000612,
+          "straighten": 6e-06,
+          "elapsed_sec": 3332.1
+        }
+      ]
+    },
+    "id_val": {
+      "n_total": 128,
+      "rmse_K": 70.8,
+      "enthalpy_err_pct": 7.665,
+      "melt_iou": 0.6171,
+      "per_alloy": {
+        "S355": {
+          "n": 64,
+          "rmse_K": 70.9,
+          "enthalpy_err_pct": 4.472,
+          "melt_iou": 0.7616
+        },
+        "Al2219": {
+          "n": 64,
+          "rmse_K": 70.7,
+          "enthalpy_err_pct": 10.858,
+          "melt_iou": 0.4748
+        }
+      }
+    },
+    "unseen_zeroshot": {
+      "n_total": 128,
+      "rmse_K": 65.68,
+      "enthalpy_err_pct": 3.318,
+      "melt_iou": 0.6951,
+      "per_alloy": {
+        "S960QL": {
+          "n": 64,
+          "rmse_K": 74.39,
+          "enthalpy_err_pct": 3.645,
+          "melt_iou": 0.7439
+        },
+        "Inconel718": {
+          "n": 64,
+          "rmse_K": 56.98,
+          "enthalpy_err_pct": 2.99,
+          "melt_iou": 0.6463
+        }
+      }
+    }
+  },
+  "zs_gain_vs_dimensional_pct": 36.66,
+  "multi_seed_results": [
+    {
+      "seed": 6201,
+      "checkpoint": "artifacts/workstation_run_2026_12_10/track_c/wp_c2_thermoforge_v21/thermoforge_80M_v21_seed6201.pt",
+      "train": {
+        "train_sec": 3353.6,
+        "final_loss": 0.000708,
+        "final_loss_components": {
+          "total": 0.000708,
+          "field": 0.000365,
+          "enthalpy": 3.8e-05,
+          "dice": 0.0003,
+          "straighten": 5e-06
+        },
+        "ema_updates": 16668,
+        "loss_history": [
+          {
+            "epoch": 6,
+            "k_steps": 1,
+            "jitter": 1,
+            "lr": 0.0001994,
+            "total": 0.002206,
+            "field": 0.001598,
+            "enthalpy": 0.000608,
+            "dice": 0.0,
+            "straighten": 0.0,
+            "elapsed_sec": 127.0
+          },
+          {
+            "epoch": 12,
+            "k_steps": 1,
+            "jitter": 1,
+            "lr": 0.0001903,
+            "total": 0.001887,
+            "field": 0.001135,
+            "enthalpy": 0.000606,
+            "dice": 0.000145,
+            "straighten": 0.0,
+            "elapsed_sec": 255.6
+          },
+          {
+            "epoch": 18,
+            "k_steps": 1,
+            "jitter": 1,
+            "lr": 0.0001713,
+            "total": 0.001788,
+            "field": 0.001,
+            "enthalpy": 0.000468,
+            "dice": 0.000319,
+            "straighten": 0.0,
+            "elapsed_sec": 384.8
+          },
+          {
+            "epoch": 24,
+            "k_steps": 2,
+            "jitter": 1,
+            "lr": 0.0001445,
+            "total": 0.002694,
+            "field": 0.001094,
+            "enthalpy": 0.001071,
+            "dice": 0.00053,
+            "straighten": 0.0,
+            "elapsed_sec": 574.3
+          },
+          {
+            "epoch": 30,
+            "k_steps": 3,
+            "jitter": 1,
+            "lr": 0.000113,
+            "total": 0.002835,
+            "field": 0.001069,
+            "enthalpy": 0.001186,
+            "dice": 0.000494,
+            "straighten": 8.6e-05,
+            "elapsed_sec": 825.7
+          },
+          {
+            "epoch": 36,
+            "k_steps": 3,
+            "jitter": 1,
+            "lr": 8.02e-05,
+            "total": 0.002128,
+            "field": 0.000815,
+            "enthalpy": 0.000808,
+            "dice": 0.000478,
+            "straighten": 2.7e-05,
+            "elapsed_sec": 1134.7
+          },
+          {
+            "epoch": 42,
+            "k_steps": 5,
+            "jitter": 1,
+            "lr": 4.99e-05,
+            "total": 0.001556,
+            "field": 0.000629,
+            "enthalpy": 0.000483,
+            "dice": 0.000433,
+            "straighten": 1.2e-05,
+            "elapsed_sec": 1566.6
+          },
+          {
+            "epoch": 48,
+            "k_steps": 5,
+            "jitter": 1,
+            "lr": 2.54e-05,
+            "total": 0.001201,
+            "field": 0.000551,
+            "enthalpy": 0.000216,
+            "dice": 0.000422,
+            "straighten": 1.1e-05,
+            "elapsed_sec": 2060.7
+          },
+          {
+            "epoch": 54,
+            "k_steps": 7,
+            "jitter": 0,
+            "lr": 9.5e-06,
+            "total": 0.000819,
+            "field": 0.000416,
+            "enthalpy": 8.1e-05,
+            "dice": 0.000317,
+            "straighten": 6e-06,
+            "elapsed_sec": 2676.0
+          },
+          {
+            "epoch": 60,
+            "k_steps": 7,
+            "jitter": 0,
+            "lr": 4e-06,
+            "total": 0.000708,
+            "field": 0.000365,
+            "enthalpy": 3.8e-05,
+            "dice": 0.0003,
+            "straighten": 5e-06,
+            "elapsed_sec": 3353.6
+          }
+        ]
+      },
+      "adapt_16shot_train": {
+        "train_sec": 42.5,
+        "final_loss": 0.00104,
+        "final_loss_components": {
+          "total": 0.00104,
+          "field": 0.000456,
+          "enthalpy": 8.1e-05,
+          "dice": 0.000494,
+          "straighten": 9e-06
+        },
+        "ema_updates": 0,
+        "loss_history": [
+          {
+            "epoch": 2,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 5e-05,
+            "total": 0.001271,
+            "field": 0.000302,
+            "enthalpy": 0.000247,
+            "dice": 0.000722,
+            "straighten": 0.0,
+            "elapsed_sec": 3.5
+          },
+          {
+            "epoch": 4,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 4.85e-05,
+            "total": 0.000637,
+            "field": 0.000187,
+            "enthalpy": 2.5e-05,
+            "dice": 0.000424,
+            "straighten": 0.0,
+            "elapsed_sec": 6.8
+          },
+          {
+            "epoch": 6,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 4.43e-05,
+            "total": 0.000777,
+            "field": 0.000263,
+            "enthalpy": 7.9e-05,
+            "dice": 0.000435,
+            "straighten": 0.0,
+            "elapsed_sec": 9.9
+          },
+          {
+            "epoch": 8,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 3.78e-05,
+            "total": 0.000564,
+            "field": 0.000177,
+            "enthalpy": 2.9e-05,
+            "dice": 0.000358,
+            "straighten": 0.0,
+            "elapsed_sec": 13.6
+          },
+          {
+            "epoch": 10,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 2.98e-05,
+            "total": 0.000704,
+            "field": 0.000245,
+            "enthalpy": 4.7e-05,
+            "dice": 0.000412,
+            "straighten": 0.0,
+            "elapsed_sec": 16.8
+          },
+          {
+            "epoch": 12,
+            "k_steps": 2,
+            "jitter": 0,
+            "lr": 2.12e-05,
+            "total": 0.000726,
+            "field": 0.000277,
+            "enthalpy": 8.9e-05,
+            "dice": 0.00036,
+            "straighten": 0.0,
+            "elapsed_sec": 20.5
+          },
+          {
+            "epoch": 14,
+            "k_steps": 3,
+            "jitter": 0,
+            "lr": 1.33e-05,
+            "total": 0.00095,
+            "field": 0.000373,
+            "enthalpy": 0.000175,
+            "dice": 0.000396,
+            "straighten": 7e-06,
+            "elapsed_sec": 24.7
+          },
+          {
+            "epoch": 16,
+            "k_steps": 5,
+            "jitter": 0,
+            "lr": 6.7e-06,
+            "total": 0.001024,
+            "field": 0.000389,
+            "enthalpy": 0.000191,
+            "dice": 0.000435,
+            "straighten": 8e-06,
+            "elapsed_sec": 30.5
+          },
+          {
+            "epoch": 18,
+            "k_steps": 5,
+            "jitter": 0,
+            "lr": 2.5e-06,
+            "total": 0.000935,
+            "field": 0.000383,
+            "enthalpy": 0.000135,
+            "dice": 0.000405,
+            "straighten": 1.2e-05,
+            "elapsed_sec": 36.5
+          },
+          {
+            "epoch": 20,
+            "k_steps": 5,
+            "jitter": 0,
+            "lr": 1e-06,
+            "total": 0.00104,
+            "field": 0.000456,
+            "enthalpy": 8.1e-05,
+            "dice": 0.000494,
+            "straighten": 9e-06,
+            "elapsed_sec": 42.5
+          }
+        ]
+      },
+      "id_val": {
+        "n_total": 128,
+        "rmse_K": 24.06,
+        "enthalpy_err_pct": 1.542,
+        "melt_iou": 0.8835,
+        "per_alloy": {
+          "S355": {
+            "n": 64,
+            "rmse_K": 33.28,
+            "enthalpy_err_pct": 1.21,
+            "melt_iou": 0.8994
+          },
+          "Al2219": {
+            "n": 64,
+            "rmse_K": 14.84,
+            "enthalpy_err_pct": 1.875,
+            "melt_iou": 0.8676
+          }
+        }
+      },
+      "nyquist_0_10s": {
+        "n_total": 58,
+        "rmse_K": 12.46,
+        "enthalpy_err_pct": 1.231,
+        "melt_iou": 0.883,
+        "per_alloy": {
+          "S355": {
+            "n": 32,
+            "rmse_K": 15.06,
+            "enthalpy_err_pct": 1.003,
+            "melt_iou": 0.8667
+          },
+          "Al2219": {
+            "n": 26,
+            "rmse_K": 9.25,
+            "enthalpy_err_pct": 1.511,
+            "melt_iou": 0.9024
+          }
+        }
+      },
+      "unseen_zeroshot": {
+        "n_total": 128,
+        "rmse_K": 43.3,
+        "enthalpy_err_pct": 1.535,
+        "melt_iou": 0.6577,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 36.97,
+            "enthalpy_err_pct": 0.913,
+            "melt_iou": 0.8488
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 49.63,
+            "enthalpy_err_pct": 2.157,
+            "melt_iou": 0.4665
+          }
+        }
+      },
+      "unseen_16shot": {
+        "n_total": 128,
+        "rmse_K": 42.34,
+        "enthalpy_err_pct": 1.443,
+        "melt_iou": 0.7661,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 53.46,
+            "enthalpy_err_pct": 1.62,
+            "melt_iou": 0.6806
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 31.21,
+            "enthalpy_err_pct": 1.267,
+            "melt_iou": 0.8516
+          }
+        }
+      }
+    },
+    {
+      "seed": 6202,
+      "checkpoint": "artifacts/workstation_run_2026_12_10/track_c/wp_c2_thermoforge_v21/thermoforge_80M_v21_seed6202.pt",
+      "train": {
+        "train_sec": 3344.8,
+        "final_loss": 0.000799,
+        "final_loss_components": {
+          "total": 0.000799,
+          "field": 0.000446,
+          "enthalpy": 3.6e-05,
+          "dice": 0.000312,
+          "straighten": 5e-06
+        },
+        "ema_updates": 16682,
+        "loss_history": [
+          {
+            "epoch": 6,
+            "k_steps": 1,
+            "jitter": 1,
+            "lr": 0.0001994,
+            "total": 0.002738,
+            "field": 0.001977,
+            "enthalpy": 0.000761,
+            "dice": 0.0,
+            "straighten": 0.0,
+            "elapsed_sec": 126.8
+          },
+          {
+            "epoch": 12,
+            "k_steps": 1,
+            "jitter": 1,
+            "lr": 0.0001903,
+            "total": 0.002114,
+            "field": 0.001328,
+            "enthalpy": 0.000648,
+            "dice": 0.000138,
+            "straighten": 0.0,
+            "elapsed_sec": 254.1
+          },
+          {
+            "epoch": 18,
+            "k_steps": 1,
+            "jitter": 1,
+            "lr": 0.0001713,
+            "total": 0.001764,
+            "field": 0.000965,
+            "enthalpy": 0.000443,
+            "dice": 0.000356,
+            "straighten": 0.0,
+            "elapsed_sec": 383.2
+          },
+          {
+            "epoch": 24,
+            "k_steps": 2,
+            "jitter": 1,
+            "lr": 0.0001445,
+            "total": 0.002778,
+            "field": 0.001169,
+            "enthalpy": 0.001057,
+            "dice": 0.000552,
+            "straighten": 0.0,
+            "elapsed_sec": 573.3
+          },
+          {
+            "epoch": 30,
+            "k_steps": 3,
+            "jitter": 1,
+            "lr": 0.000113,
+            "total": 0.003084,
+            "field": 0.001251,
+            "enthalpy": 0.001148,
+            "dice": 0.000532,
+            "straighten": 0.000152,
+            "elapsed_sec": 823.2
+          },
+          {
+            "epoch": 36,
+            "k_steps": 3,
+            "jitter": 1,
+            "lr": 8.02e-05,
+            "total": 0.002059,
+            "field": 0.000807,
+            "enthalpy": 0.000747,
+            "dice": 0.000482,
+            "straighten": 2.3e-05,
+            "elapsed_sec": 1132.8
+          },
+          {
+            "epoch": 42,
+            "k_steps": 5,
+            "jitter": 1,
+            "lr": 4.99e-05,
+            "total": 0.00181,
+            "field": 0.000698,
+            "enthalpy": 0.000647,
+            "dice": 0.000454,
+            "straighten": 1e-05,
+            "elapsed_sec": 1563.4
+          },
+          {
+            "epoch": 48,
+            "k_steps": 5,
+            "jitter": 1,
+            "lr": 2.54e-05,
+            "total": 0.001217,
+            "field": 0.000526,
+            "enthalpy": 0.000258,
+            "dice": 0.000424,
+            "straighten": 9e-06,
+            "elapsed_sec": 2057.9
+          },
+          {
+            "epoch": 54,
+            "k_steps": 7,
+            "jitter": 0,
+            "lr": 9.5e-06,
+            "total": 0.000874,
+            "field": 0.000433,
+            "enthalpy": 0.000111,
+            "dice": 0.000325,
+            "straighten": 5e-06,
+            "elapsed_sec": 2671.5
+          },
+          {
+            "epoch": 60,
+            "k_steps": 7,
+            "jitter": 0,
+            "lr": 4e-06,
+            "total": 0.000799,
+            "field": 0.000446,
+            "enthalpy": 3.6e-05,
+            "dice": 0.000312,
+            "straighten": 5e-06,
+            "elapsed_sec": 3344.8
+          }
+        ]
+      },
+      "adapt_16shot_train": {
+        "train_sec": 42.2,
+        "final_loss": 0.000847,
+        "final_loss_components": {
+          "total": 0.000847,
+          "field": 0.000338,
+          "enthalpy": 7.5e-05,
+          "dice": 0.000431,
+          "straighten": 3e-06
+        },
+        "ema_updates": 0,
+        "loss_history": [
+          {
+            "epoch": 2,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 5e-05,
+            "total": 0.000609,
+            "field": 0.000198,
+            "enthalpy": 3.8e-05,
+            "dice": 0.000372,
+            "straighten": 0.0,
+            "elapsed_sec": 3.3
+          },
+          {
+            "epoch": 4,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 4.85e-05,
+            "total": 0.000826,
+            "field": 0.000219,
+            "enthalpy": 7.8e-05,
+            "dice": 0.000529,
+            "straighten": 0.0,
+            "elapsed_sec": 6.4
+          },
+          {
+            "epoch": 6,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 4.43e-05,
+            "total": 0.000604,
+            "field": 0.000204,
+            "enthalpy": 6.4e-05,
+            "dice": 0.000336,
+            "straighten": 0.0,
+            "elapsed_sec": 9.4
+          },
+          {
+            "epoch": 8,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 3.78e-05,
+            "total": 0.000676,
+            "field": 0.000216,
+            "enthalpy": 9.2e-05,
+            "dice": 0.000368,
+            "straighten": 0.0,
+            "elapsed_sec": 12.2
+          },
+          {
+            "epoch": 10,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 2.98e-05,
+            "total": 0.000623,
+            "field": 0.000279,
+            "enthalpy": 6e-05,
+            "dice": 0.000284,
+            "straighten": 0.0,
+            "elapsed_sec": 15.6
+          },
+          {
+            "epoch": 12,
+            "k_steps": 2,
+            "jitter": 0,
+            "lr": 2.12e-05,
+            "total": 0.001097,
+            "field": 0.000322,
+            "enthalpy": 0.000209,
+            "dice": 0.000566,
+            "straighten": 0.0,
+            "elapsed_sec": 19.4
+          },
+          {
+            "epoch": 14,
+            "k_steps": 3,
+            "jitter": 0,
+            "lr": 1.33e-05,
+            "total": 0.000831,
+            "field": 0.000319,
+            "enthalpy": 0.000131,
+            "dice": 0.000374,
+            "straighten": 7e-06,
+            "elapsed_sec": 24.4
+          },
+          {
+            "epoch": 16,
+            "k_steps": 5,
+            "jitter": 0,
+            "lr": 6.7e-06,
+            "total": 0.001029,
+            "field": 0.000437,
+            "enthalpy": 0.00013,
+            "dice": 0.000459,
+            "straighten": 3e-06,
+            "elapsed_sec": 30.0
+          },
+          {
+            "epoch": 18,
+            "k_steps": 5,
+            "jitter": 0,
+            "lr": 2.5e-06,
+            "total": 0.001016,
+            "field": 0.000409,
+            "enthalpy": 0.000126,
+            "dice": 0.000472,
+            "straighten": 8e-06,
+            "elapsed_sec": 36.4
+          },
+          {
+            "epoch": 20,
+            "k_steps": 5,
+            "jitter": 0,
+            "lr": 1e-06,
+            "total": 0.000847,
+            "field": 0.000338,
+            "enthalpy": 7.5e-05,
+            "dice": 0.000431,
+            "straighten": 3e-06,
+            "elapsed_sec": 42.2
+          }
+        ]
+      },
+      "id_val": {
+        "n_total": 128,
+        "rmse_K": 22.56,
+        "enthalpy_err_pct": 1.269,
+        "melt_iou": 0.8774,
+        "per_alloy": {
+          "S355": {
+            "n": 64,
+            "rmse_K": 30.12,
+            "enthalpy_err_pct": 0.927,
+            "melt_iou": 0.897
+          },
+          "Al2219": {
+            "n": 64,
+            "rmse_K": 15.0,
+            "enthalpy_err_pct": 1.611,
+            "melt_iou": 0.8578
+          }
+        }
+      },
+      "nyquist_0_10s": {
+        "n_total": 58,
+        "rmse_K": 13.38,
+        "enthalpy_err_pct": 0.925,
+        "melt_iou": 0.8761,
+        "per_alloy": {
+          "S355": {
+            "n": 32,
+            "rmse_K": 15.99,
+            "enthalpy_err_pct": 0.85,
+            "melt_iou": 0.8654
+          },
+          "Al2219": {
+            "n": 26,
+            "rmse_K": 10.16,
+            "enthalpy_err_pct": 1.017,
+            "melt_iou": 0.889
+          }
+        }
+      },
+      "unseen_zeroshot": {
+        "n_total": 128,
+        "rmse_K": 40.01,
+        "enthalpy_err_pct": 1.393,
+        "melt_iou": 0.6513,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 33.78,
+            "enthalpy_err_pct": 1.079,
+            "melt_iou": 0.8569
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 46.24,
+            "enthalpy_err_pct": 1.707,
+            "melt_iou": 0.4456
+          }
+        }
+      },
+      "unseen_16shot": {
+        "n_total": 128,
+        "rmse_K": 39.14,
+        "enthalpy_err_pct": 1.786,
+        "melt_iou": 0.7535,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 50.84,
+            "enthalpy_err_pct": 2.043,
+            "melt_iou": 0.6981
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 27.44,
+            "enthalpy_err_pct": 1.529,
+            "melt_iou": 0.809
+          }
+        }
+      }
+    },
+    {
+      "seed": 6203,
+      "checkpoint": "artifacts/workstation_run_2026_12_10/track_c/wp_c2_thermoforge_v21/thermoforge_80M_v21_seed6203.pt",
+      "train": {
+        "train_sec": 3336.1,
+        "final_loss": 0.000752,
+        "final_loss_components": {
+          "total": 0.000752,
+          "field": 0.000404,
+          "enthalpy": 3.4e-05,
+          "dice": 0.00031,
+          "straighten": 4e-06
+        },
+        "ema_updates": 16677,
+        "loss_history": [
+          {
+            "epoch": 6,
+            "k_steps": 1,
+            "jitter": 1,
+            "lr": 0.0001994,
+            "total": 0.002276,
+            "field": 0.001551,
+            "enthalpy": 0.000725,
+            "dice": 0.0,
+            "straighten": 0.0,
+            "elapsed_sec": 124.1
+          },
+          {
+            "epoch": 12,
+            "k_steps": 1,
+            "jitter": 1,
+            "lr": 0.0001903,
+            "total": 0.001817,
+            "field": 0.001161,
+            "enthalpy": 0.000507,
+            "dice": 0.000149,
+            "straighten": 0.0,
+            "elapsed_sec": 252.0
+          },
+          {
+            "epoch": 18,
+            "k_steps": 1,
+            "jitter": 1,
+            "lr": 0.0001713,
+            "total": 0.001787,
+            "field": 0.000921,
+            "enthalpy": 0.000529,
+            "dice": 0.000338,
+            "straighten": 0.0,
+            "elapsed_sec": 381.4
+          },
+          {
+            "epoch": 24,
+            "k_steps": 2,
+            "jitter": 1,
+            "lr": 0.0001445,
+            "total": 0.002797,
+            "field": 0.001136,
+            "enthalpy": 0.001134,
+            "dice": 0.000527,
+            "straighten": 0.0,
+            "elapsed_sec": 569.2
+          },
+          {
+            "epoch": 30,
+            "k_steps": 3,
+            "jitter": 1,
+            "lr": 0.000113,
+            "total": 0.003513,
+            "field": 0.001395,
+            "enthalpy": 0.00132,
+            "dice": 0.000554,
+            "straighten": 0.000244,
+            "elapsed_sec": 817.4
+          },
+          {
+            "epoch": 36,
+            "k_steps": 3,
+            "jitter": 1,
+            "lr": 8.02e-05,
+            "total": 0.00212,
+            "field": 0.000853,
+            "enthalpy": 0.000768,
+            "dice": 0.000461,
+            "straighten": 3.8e-05,
+            "elapsed_sec": 1126.1
+          },
+          {
+            "epoch": 42,
+            "k_steps": 5,
+            "jitter": 1,
+            "lr": 4.99e-05,
+            "total": 0.001823,
+            "field": 0.00072,
+            "enthalpy": 0.000643,
+            "dice": 0.000448,
+            "straighten": 1.2e-05,
+            "elapsed_sec": 1557.1
+          },
+          {
+            "epoch": 48,
+            "k_steps": 5,
+            "jitter": 1,
+            "lr": 2.54e-05,
+            "total": 0.001371,
+            "field": 0.000606,
+            "enthalpy": 0.000319,
+            "dice": 0.000435,
+            "straighten": 1e-05,
+            "elapsed_sec": 2049.5
+          },
+          {
+            "epoch": 54,
+            "k_steps": 7,
+            "jitter": 0,
+            "lr": 9.5e-06,
+            "total": 0.000891,
+            "field": 0.000456,
+            "enthalpy": 0.000101,
+            "dice": 0.000329,
+            "straighten": 4e-06,
+            "elapsed_sec": 2663.2
+          },
+          {
+            "epoch": 60,
+            "k_steps": 7,
+            "jitter": 0,
+            "lr": 4e-06,
+            "total": 0.000752,
+            "field": 0.000404,
+            "enthalpy": 3.4e-05,
+            "dice": 0.00031,
+            "straighten": 4e-06,
+            "elapsed_sec": 3336.1
+          }
+        ]
+      },
+      "adapt_16shot_train": {
+        "train_sec": 42.5,
+        "final_loss": 0.000892,
+        "final_loss_components": {
+          "total": 0.000892,
+          "field": 0.000334,
+          "enthalpy": 4.7e-05,
+          "dice": 0.000506,
+          "straighten": 5e-06
+        },
+        "ema_updates": 0,
+        "loss_history": [
+          {
+            "epoch": 2,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 5e-05,
+            "total": 0.000745,
+            "field": 0.000216,
+            "enthalpy": 8.9e-05,
+            "dice": 0.000439,
+            "straighten": 0.0,
+            "elapsed_sec": 2.8
+          },
+          {
+            "epoch": 4,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 4.85e-05,
+            "total": 0.000595,
+            "field": 0.000215,
+            "enthalpy": 2.8e-05,
+            "dice": 0.000353,
+            "straighten": 0.0,
+            "elapsed_sec": 6.0
+          },
+          {
+            "epoch": 6,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 4.43e-05,
+            "total": 0.000632,
+            "field": 0.000216,
+            "enthalpy": 7.4e-05,
+            "dice": 0.000342,
+            "straighten": 0.0,
+            "elapsed_sec": 9.3
+          },
+          {
+            "epoch": 8,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 3.78e-05,
+            "total": 0.00065,
+            "field": 0.00021,
+            "enthalpy": 0.0001,
+            "dice": 0.000341,
+            "straighten": 0.0,
+            "elapsed_sec": 12.9
+          },
+          {
+            "epoch": 10,
+            "k_steps": 1,
+            "jitter": 0,
+            "lr": 2.98e-05,
+            "total": 0.00057,
+            "field": 0.000227,
+            "enthalpy": 5.6e-05,
+            "dice": 0.000288,
+            "straighten": 0.0,
+            "elapsed_sec": 16.2
+          },
+          {
+            "epoch": 12,
+            "k_steps": 2,
+            "jitter": 0,
+            "lr": 2.12e-05,
+            "total": 0.001268,
+            "field": 0.000386,
+            "enthalpy": 0.000318,
+            "dice": 0.000565,
+            "straighten": 0.0,
+            "elapsed_sec": 20.3
+          },
+          {
+            "epoch": 14,
+            "k_steps": 3,
+            "jitter": 0,
+            "lr": 1.33e-05,
+            "total": 0.000917,
+            "field": 0.000328,
+            "enthalpy": 0.000196,
+            "dice": 0.000391,
+            "straighten": 2e-06,
+            "elapsed_sec": 25.2
+          },
+          {
+            "epoch": 16,
+            "k_steps": 5,
+            "jitter": 0,
+            "lr": 6.7e-06,
+            "total": 0.001013,
+            "field": 0.000413,
+            "enthalpy": 8.3e-05,
+            "dice": 0.00051,
+            "straighten": 8e-06,
+            "elapsed_sec": 30.8
+          },
+          {
+            "epoch": 18,
+            "k_steps": 5,
+            "jitter": 0,
+            "lr": 2.5e-06,
+            "total": 0.000922,
+            "field": 0.000407,
+            "enthalpy": 7e-05,
+            "dice": 0.000442,
+            "straighten": 4e-06,
+            "elapsed_sec": 36.5
+          },
+          {
+            "epoch": 20,
+            "k_steps": 5,
+            "jitter": 0,
+            "lr": 1e-06,
+            "total": 0.000892,
+            "field": 0.000334,
+            "enthalpy": 4.7e-05,
+            "dice": 0.000506,
+            "straighten": 5e-06,
+            "elapsed_sec": 42.5
+          }
+        ]
+      },
+      "id_val": {
+        "n_total": 128,
+        "rmse_K": 25.21,
+        "enthalpy_err_pct": 1.398,
+        "melt_iou": 0.8825,
+        "per_alloy": {
+          "S355": {
+            "n": 64,
+            "rmse_K": 33.93,
+            "enthalpy_err_pct": 1.072,
+            "melt_iou": 0.8969
+          },
+          "Al2219": {
+            "n": 64,
+            "rmse_K": 16.5,
+            "enthalpy_err_pct": 1.723,
+            "melt_iou": 0.8681
+          }
+        }
+      },
+      "nyquist_0_10s": {
+        "n_total": 58,
+        "rmse_K": 13.83,
+        "enthalpy_err_pct": 1.148,
+        "melt_iou": 0.8769,
+        "per_alloy": {
+          "S355": {
+            "n": 32,
+            "rmse_K": 16.92,
+            "enthalpy_err_pct": 0.884,
+            "melt_iou": 0.864
+          },
+          "Al2219": {
+            "n": 26,
+            "rmse_K": 10.03,
+            "enthalpy_err_pct": 1.472,
+            "melt_iou": 0.8923
+          }
+        }
+      },
+      "unseen_zeroshot": {
+        "n_total": 128,
+        "rmse_K": 41.49,
+        "enthalpy_err_pct": 1.949,
+        "melt_iou": 0.6779,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 35.72,
+            "enthalpy_err_pct": 1.183,
+            "melt_iou": 0.8704
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 47.26,
+            "enthalpy_err_pct": 2.715,
+            "melt_iou": 0.4854
+          }
+        }
+      },
+      "unseen_16shot": {
+        "n_total": 128,
+        "rmse_K": 39.86,
+        "enthalpy_err_pct": 1.751,
+        "melt_iou": 0.7722,
+        "per_alloy": {
+          "S960QL": {
+            "n": 64,
+            "rmse_K": 48.34,
+            "enthalpy_err_pct": 2.065,
+            "melt_iou": 0.7185
+          },
+          "Inconel718": {
+            "n": 64,
+            "rmse_K": 31.38,
+            "enthalpy_err_pct": 1.438,
+            "melt_iou": 0.8259
+          }
+        }
+      }
+    }
+  ],
+  "ci95": {
+    "id_rmse_K": {
+      "n": 3,
+      "mean": 23.94333,
+      "std": 1.32885,
+      "sem": 0.76721,
+      "ci95_t": [
+        20.6423,
+        27.24437
+      ],
+      "ci95_boot": [
+        22.56,
+        25.21
+      ],
+      "min": 22.56,
+      "max": 25.21,
+      "values": [
+        24.06,
+        22.56,
+        25.21
+      ]
+    },
+    "id_enthalpy_err_pct": {
+      "n": 3,
+      "mean": 1.403,
+      "std": 0.13657,
+      "sem": 0.07885,
+      "ci95_t": [
+        1.06374,
+        1.74226
+      ],
+      "ci95_boot": [
+        1.269,
+        1.542
+      ],
+      "min": 1.269,
+      "max": 1.542,
+      "values": [
+        1.542,
+        1.269,
+        1.398
+      ]
+    },
+    "id_melt_iou": {
+      "n": 3,
+      "mean": 0.88113,
+      "std": 0.00327,
+      "sem": 0.00189,
+      "ci95_t": [
+        0.87301,
+        0.88926
+      ],
+      "ci95_boot": [
+        0.8774,
+        0.8835
+      ],
+      "min": 0.8774,
+      "max": 0.8835,
+      "values": [
+        0.8835,
+        0.8774,
+        0.8825
+      ]
+    },
+    "nyquist_0_10s_rmse_K": {
+      "n": 3,
+      "mean": 13.22333,
+      "std": 0.69831,
+      "sem": 0.40317,
+      "ci95_t": [
+        11.48864,
+        14.95803
+      ],
+      "ci95_boot": [
+        12.46,
+        13.83
+      ],
+      "min": 12.46,
+      "max": 13.83,
+      "values": [
+        12.46,
+        13.38,
+        13.83
+      ]
+    },
+    "unseen_zs_rmse_K": {
+      "n": 3,
+      "mean": 41.6,
+      "std": 1.64776,
+      "sem": 0.95133,
+      "ci95_t": [
+        37.50675,
+        45.69325
+      ],
+      "ci95_boot": [
+        40.01,
+        43.3
+      ],
+      "min": 40.01,
+      "max": 43.3,
+      "values": [
+        43.3,
+        40.01,
+        41.49
+      ]
+    },
+    "unseen_16shot_enthalpy_err_pct": {
+      "n": 3,
+      "mean": 1.66,
+      "std": 0.18874,
+      "sem": 0.10897,
+      "ci95_t": [
+        1.19114,
+        2.12886
+      ],
+      "ci95_boot": [
+        1.443,
+        1.786
+      ],
+      "min": 1.443,
+      "max": 1.786,
+      "values": [
+        1.443,
+        1.786,
+        1.751
+      ]
+    },
+    "unseen_16shot_rmse_K": {
+      "n": 3,
+      "mean": 40.44667,
+      "std": 1.67873,
+      "sem": 0.96922,
+      "ci95_t": [
+        36.27647,
+        44.61686
+      ],
+      "ci95_boot": [
+        39.14,
+        42.34
+      ],
+      "min": 39.14,
+      "max": 42.34,
+      "values": [
+        42.34,
+        39.14,
+        39.86
+      ]
+    },
+    "unseen_16shot_melt_iou": {
+      "n": 3,
+      "mean": 0.76393,
+      "std": 0.00954,
+      "sem": 0.00551,
+      "ci95_t": [
+        0.74024,
+        0.78762
+      ],
+      "ci95_boot": [
+        0.7535,
+        0.7722
+      ],
+      "min": 0.7535,
+      "max": 0.7722,
+      "values": [
+        0.7661,
+        0.7535,
+        0.7722
+      ]
+    }
+  },
+  "gates": {
+    "id_enthalpy_lt_3_5pct": true,
+    "id_melt_iou_ge_0_88": true,
+    "nyquist_rmse_lt_20K": true,
+    "zs_beats_dim_ge_30pct": true,
+    "shot16_enthalpy_lt_5_0pct": true,
+    "all_gates_passed": true
+  },
+  "total_wall_sec": 13542.5
+}

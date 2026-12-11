@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-04T05:20:00+01:00",
+  "colab_subscription": "Google AI Ultra / Colab Pro+",
+  "expiry_policy": "90-day rolling CU expiry (Colab UI reports aggregate balance without per-tranche dates)",
+  "live_cu_rates_per_hour": {
+    "H100_80GB": "Unavailable >5 min during EU evening peak (18:41, 20:01, 22:31 CET) -> auto-cascaded (0.00 CU spent)",
+    "G4_Blackwell_96GB": "Unavailable >3 min during EU evening peak (19:22 CET) -> auto-cascaded (0.00 CU spent)",
+    "A100_SXM4_40GB_HighRAM": 9.59,
+    "L4_22_5GB_HighRAM": 2.73
+  },
+  "balance_start_m1_cu": 3519.22,
+  "balance_end_m1_cu": 3463.74,
+  "actual_ledger_burn_cu": 55.48,
+  "itemized_estimate_cu": 55.63,
+  "reconciliation_diff_cu": -0.15,
+  "plan_budget_m1_cu": 480.0,
+  "savings_vs_plan_cu": 424.52,
+  "savings_vs_plan_pct": 88.44,
+  "active_sessions_verified_final": 0,
+  "work_packages": {
+    "pre_flight_and_oauth_teardown": {
+      "plan_cu": 0.0,
+      "actual_cu": 3.57,
+      "gpu": "A100-SXM4-40GB (22 min before clean teardown)",
+      "notes": "H100 >5 min -> A100 fallback; switched to zero-OAuth private Colab notebooks after teardown."
+    },
+    "WP-A1": {
+      "plan_cu": 128.0,
+      "actual_cu": 25.81,
+      "breakdown_cu": {
+        "4B_linearno_5seed_plus_smoke_A100": 8.49,
+        "4C_deconfound_5seed_L4": 7.13,
+        "4C_straighten_5seed_L4": 10.19
+      },
+      "runtime_min": {
+        "4B_linearno_A100": 52.07,
+        "4C_deconfound_L4": 156.66,
+        "4C_straighten_L4": 223.92
+      }
+    },
+    "WP-A2": {
+      "plan_cu": 25.0,
+      "actual_cu": 5.29,
+      "gpu": "NVIDIA L4 (2.73 CU/h)",
+      "runtime_min": 116.28
+    },
+    "WP-A3": {
+      "plan_cu": 261.0,
+      "actual_cu": 16.58,
+      "gpu": "NVIDIA L4 (2.73 CU/h, FlashAttention full_sdpa, bs=8)",
+      "runtime_min": 357.37
+    },
+    "WP-A4": {
+      "plan_cu": 30.0,
+      "actual_cu": 4.19,
+      "gpu": "NVIDIA L4 (2.73 CU/h)",
+      "runtime_min": 70.0
+    },
+    "WP-A5": {
+      "plan_cu": 36.0,
+      "actual_cu": 0.19,
+      "gpu": "NVIDIA L4 (2.73 CU/h)",
+      "runtime_min": 4.27
+    }
+  }
+}

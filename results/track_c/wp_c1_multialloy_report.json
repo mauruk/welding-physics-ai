@@ -1,0 +1,52 @@
+{
+  "device": "cuda",
+  "target_trajs": 4000,
+  "parity": {
+    "alloy": "Al2219",
+    "T_solidus_K": 816.15,
+    "T_liquidus_K": 916.15,
+    "cfl_6r_3d": 0.6475,
+    "rmse_K": 0.0187,
+    "rel_rmse_pct": 0.011,
+    "parity_lt_2_5pct": true
+  },
+  "alloys": {
+    "S355": {
+      "n_trajs": 1500,
+      "n_shards": 24,
+      "mean_energy_err_pct": 0.001,
+      "max_peak_T_K": 3998.0,
+      "mean_t_85_s": 4.137
+    },
+    "Al2219": {
+      "n_trajs": 1100,
+      "n_shards": 18,
+      "mean_energy_err_pct": 0.0016,
+      "max_peak_T_K": 2928.6,
+      "mean_t_85_s": 1.372
+    },
+    "S960QL": {
+      "n_trajs": 700,
+      "n_shards": 11,
+      "mean_energy_err_pct": 0.001,
+      "max_peak_T_K": 3889.5,
+      "mean_t_85_s": 3.548
+    },
+    "Inconel718": {
+      "n_trajs": 700,
+      "n_shards": 11,
+      "mean_energy_err_pct": 0.0004,
+      "max_peak_T_K": 3650.4,
+      "mean_t_85_s": 4.285
+    }
+  },
+  "total_trajs": 4000,
+  "total_nan": 0,
+  "max_energy_err_pct": 0.0078,
+  "total_wall_sec": 129.8,
+  "gates": {
+    "energy_err_lt_0_5pct": true,
+    "zero_nans": true,
+    "al2219_parity_lt_2_5pct": true
+  }
+}

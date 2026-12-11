@@ -1,0 +1,70 @@
+{
+  "campaign": "Track C (M3/M4) + Track D (M4/M5) Autonomous A100-80GB + Local Mac Sprint",
+  "timestamp_start_cet": "2026-12-09T10:54:00+01:00",
+  "timestamp_end_cet": "2026-12-09T12:34:04+01:00",
+  "balance_start_cu": 2739.6,
+  "balance_end_cu": 2717.76,
+  "total_track_cd_sprint_cu": 21.84,
+  "planned_track_cd_cu": 1810.0,
+  "savings_vs_plan_pct": 98.79,
+  "active_sessions_at_end": 0,
+  "idle_cu_after_finish": 0.0,
+  "cumulative_all_tracks_since_m1_start": {
+    "m1_start_cu": 3519.22,
+    "m1_spend_cu": 55.48,
+    "m2_net_spend_cu": 724.14,
+    "track_cd_sprint_spend_cu": 21.84,
+    "total_spent_cu": 801.46,
+    "remaining_cu": 2717.76
+  },
+  "work_packages": [
+    {
+      "id": "WP-C1a/b",
+      "name": "Multi-Pass 4-Alloy Warp-Engine (4,000 Trajectories: S355, Al2219, S960QL, Inconel718)",
+      "hardware": "Colab A100-SXM4-80GB (m2_wp_b4)",
+      "wall_sec": 200.3,
+      "gates": "3/3 PASS (Al2219 2D parity 0.011%, max energy err 0.0078%, 0 NaNs)",
+      "report": "paper_track_c/m3_results/wp_c1_multialloy/wp_c1_multialloy_report.json"
+    },
+    {
+      "id": "WP-C2a/b (v1 + v2)",
+      "name": "ThermoForge v1/v2 (25M/56M/80M Scaling + 3-Seed Physics-Loss 80M + PEFT 16-Shot Transfer)",
+      "hardware": "Colab A100-SXM4-80GB (m2_wp_b4)",
+      "wall_sec": 4528.9,
+      "gates": "2/5 PASS (+38.20% Zero-Shot vs Dim Baseline, 3.994% 16-Shot Cross-Alloy Enthalpy); honest partial falsification on ID <3.5% E (7.44%), Melt-IoU >=0.88 (0.842, peak 0.872), Nyquist <20K (29.26K v1 / 41.65K v2) -> queued for full-4k chirx night-shift",
+      "report": "paper_track_c/m3_results/wp_c2_thermoforge/wp_c2_thermoforge_v2_report.json"
+    },
+    {
+      "id": "WP-C3 + WP-C4",
+      "name": "950 3D Hex8 J2 Elastoplastic FEM (BAM S960QL Gleeble) + 3-Seed Stage 4D (30.9M) + 50 Pilgerschritt 2.0 FEM Proofs",
+      "hardware": "Colab A100-SXM4-80GB (m2_wp_b4)",
+      "wall_sec": 416.3,
+      "gates": "9/9 PASS (100% conv <1e-6, ang MAE 0.0058 deg, u_rel_L2 2.78%, 10.81 ms infer, 41.52% Pilgerschritt distortion reduction [34.1-52.0%])",
+      "report": "paper_track_c/m3_results/wp_c3_c4_stage4d/wp_c3_c4_stage4d_report.json"
+    },
+    {
+      "id": "WP-D1a/b",
+      "name": "WeldWorld-VLA v1 (8.91M, 3 Seeds: Real pulse700fps HDF5 + 11-Class Synth Fallback + Neural-PDE Kalman Assimilator)",
+      "hardware": "Colab A100-SXM4-80GB (m2_wp_b4)",
+      "wall_sec": 87.1,
+      "gates": "3/3 PASS (pulse700fps dark AUROC 1.0000 / mean 0.9996, 11-class synth fallback AUROC 0.9998, Kalman penetration RMSE -85.72% [0.6142 -> 0.0877 mm])",
+      "report": "paper_track_d/m4_results/wp_d1_weldworld_vla/wp_d1_weldworld_vla_report.json"
+    },
+    {
+      "id": "WP-D2",
+      "name": "Zero-Server WebGPU 3D Physics-AI Studio (welding-twin-v2.html + ONNX 4B FP16 + Conv3d-free 4C)",
+      "hardware": "Apple Silicon M5 Pro (Local, 0.00 CU)",
+      "wall_sec": 0.0,
+      "gates": "6/6 ONNX PASS (4B 0.00321 mm FP16 / 7.74 ms GPU, 4C 0-Conv3d 0.00215 K / 18.62 ms GPU; static audit clean; local draft only)",
+      "report": "paper_track_d/m4_results/wp_d2_webgpu_studio/wp_d2_onnx_parity_report.json"
+    },
+    {
+      "id": "WP-D3a/b",
+      "name": "AI-Welding-Scientist v1 (Evolutionary Dream-Verify-Prove + Top-150 Exact 3D Stefan PDE Proofs)",
+      "hardware": "Colab A100-SXM4-80GB (m2_wp_b4)",
+      "wall_sec": 46.3,
+      "gates": "3/3 PASS (+30.99% speed, 0.964% sym err, 100.0% DVS/EN-1011, -28.87% G/R proxy, S960QL t_8/5 11.314 s 100% in [5,15]s)",
+      "report": "paper_track_d/m5_results/wp_d3_ai_welding_scientist/wp_d3_ai_welding_scientist_report.json"
+    }
+  ]
+}

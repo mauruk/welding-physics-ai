@@ -1,0 +1,85 @@
+{
+  "milestone": "M2 (Paper-Track B + WP-A3c Synergy)",
+  "currency": "Google Colab Compute Units (CU)",
+  "m2_start_timestamp_cet": "2026-12-04T09:50:00+01:00",
+  "m2_end_timestamp_cet": "2026-12-09T10:54:00+01:00",
+  "balance_at_m2_start_cu": 3463.74,
+  "balance_at_m2_end_cu": 2739.6,
+  "total_m2_net_spend_cu": 724.14,
+  "planned_m2_balance_after_w4_cu": 2225.32,
+  "ahead_of_8week_plan_cu": 514.28,
+  "local_mac_m5_pro_savings_cu": 374.0,
+  "itemized_breakdown": [
+    {
+      "work_package": "WP-B1 (1,800 Multi-Thickness MPM + 12x10x8 Crops)",
+      "hardware": "Apple Silicon M5 Pro (Local MPS)",
+      "wall_sec": 291.8,
+      "actual_cu": 0.0,
+      "planned_cu": 180.0,
+      "gates_passed": "4/4"
+    },
+    {
+      "work_package": "WP-B2 (4B-LinearNO-Ens 5-Fold + Sentinel B v2)",
+      "hardware": "Apple Silicon M5 Pro (Local MPS)",
+      "wall_sec": 1158.0,
+      "actual_cu": 0.0,
+      "planned_cu": 48.0,
+      "gates_passed": "5/5"
+    },
+    {
+      "work_package": "WP-B3 (DiffThermalToMPMBridge + Online RTI Diff-MPC)",
+      "hardware": "Apple Silicon M5 Pro (Local MPS)",
+      "wall_sec": 420.0,
+      "actual_cu": 0.0,
+      "planned_cu": 67.0,
+      "gates_passed": "3/3"
+    },
+    {
+      "work_package": "WP-B5 (Stage 4A v3 8.33M 1x-RT Offline-DPC, 180 Live-Warp)",
+      "hardware": "Apple Silicon M5 Pro (Local MPS)",
+      "wall_sec": 860.0,
+      "actual_cu": 0.0,
+      "planned_cu": 79.0,
+      "gates_passed": "6/6"
+    },
+    {
+      "work_package": "WP-A3c (Full-Grid 104x56x24 10-Seed Rollout Calibration)",
+      "hardware": "Colab A100-40GB",
+      "wall_sec": 10288.0,
+      "actual_cu": 34.3,
+      "planned_cu": 36.0,
+      "gates_passed": "RMSE & OOD PASS; <15% FB honest partial falsification"
+    },
+    {
+      "work_package": "Honest Idle-Burn Audit (Browser Colab Idle Dec 4-6 prior to CLI Auto-Stop)",
+      "hardware": "Colab Browser Idle (Mitigated via detached CLI + Queue Keeper)",
+      "wall_sec": 0.0,
+      "actual_cu": 311.45,
+      "planned_cu": 0.0,
+      "gates_passed": "Mitigated (0.00 CU idle since Dec 6 CLI migration)"
+    },
+    {
+      "work_package": "WP-B4 Diagnostics & Seed 42 v2.4 Calibration (ctx=4096, gmu, Warp chunking)",
+      "hardware": "Colab A100-40GB / G4",
+      "wall_sec": 0.0,
+      "actual_cu": 97.69,
+      "planned_cu": 0.0,
+      "gates_passed": "Resolved ctx=2560 truncation, VRAM OOM & Warp alloc bug"
+    },
+    {
+      "work_package": "WP-B4a/b Final Campaign (7B v2 3-Seed + Output-FR + L2/L3 Cai + 14B Scaling + Hard +8pp 32B Pivot)",
+      "hardware": "Colab A100-SXM4-80GB High-RAM (m2_wp_b4, 13.10 CU/h)",
+      "wall_sec": 77160.0,
+      "actual_cu": 280.7,
+      "planned_cu": 376.0,
+      "gates_passed": "3/5 7B gates PASS (Teleport 0.42%, 4B-DVS 98.65%, FR 0.436 rad, Cai r=0.9883); Thin-Sheet & 14B collapse honest partial falsification; 32B CANCELLED saving >100 CU"
+    }
+  ],
+  "zero_cu_workstation_tier": {
+    "host": "chirx",
+    "hardware": "2x NVIDIA RTX 6000 Ada (96 GB ECC VRAM)",
+    "window_cet": "00:00-07:00",
+    "cost_cu_per_hr": 0.0,
+    "status": "Integrated into MULTI_WEEK_COMPUTE_PLAN.md & run_wp_b4_on_chirx.sh"
+  }
+}

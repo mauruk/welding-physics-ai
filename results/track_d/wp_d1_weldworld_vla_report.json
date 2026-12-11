@@ -1,0 +1,144 @@
+{
+  "work_packages": [
+    "WP-D1a",
+    "WP-D1b"
+  ],
+  "device": "cuda",
+  "pulse700fps_real_windows": {
+    "n_train": 1335,
+    "n_test": 1089,
+    "test_dark_frames": 4,
+    "test_sat_frames": 34
+  },
+  "seed_results": [
+    {
+      "seed": 7101,
+      "vla_params_M": 8.91,
+      "pulse700_dark_auroc": 1.0,
+      "pulse700_sat_auroc": 0.9993,
+      "pulse700_mean_auroc": 0.9996,
+      "defect11_macro_auroc": 0.9998,
+      "defect11_acc_pct": 98.75,
+      "open_loop_pen_rmse_mm": 0.6142,
+      "kalman_pen_rmse_mm": 0.0883,
+      "kalman_rmse_reduction_pct": 85.63
+    },
+    {
+      "seed": 7102,
+      "vla_params_M": 8.91,
+      "pulse700_dark_auroc": 1.0,
+      "pulse700_sat_auroc": 0.9999,
+      "pulse700_mean_auroc": 1.0,
+      "defect11_macro_auroc": 0.9997,
+      "defect11_acc_pct": 98.07,
+      "open_loop_pen_rmse_mm": 0.6142,
+      "kalman_pen_rmse_mm": 0.0877,
+      "kalman_rmse_reduction_pct": 85.72
+    },
+    {
+      "seed": 7103,
+      "vla_params_M": 8.91,
+      "pulse700_dark_auroc": 1.0,
+      "pulse700_sat_auroc": 0.9986,
+      "pulse700_mean_auroc": 0.9993,
+      "defect11_macro_auroc": 1.0,
+      "defect11_acc_pct": 99.32,
+      "open_loop_pen_rmse_mm": 0.6142,
+      "kalman_pen_rmse_mm": 0.0872,
+      "kalman_rmse_reduction_pct": 85.81
+    }
+  ],
+  "ci95": {
+    "pulse700_mean_auroc": {
+      "n": 3,
+      "mean": 0.99963,
+      "std": 0.00035,
+      "sem": 0.0002,
+      "ci95_t": [
+        0.99876,
+        1.00051
+      ],
+      "ci95_boot": [
+        0.9993,
+        1.0
+      ],
+      "min": 0.9993,
+      "max": 1.0,
+      "values": [
+        0.9996,
+        1.0,
+        0.9993
+      ]
+    },
+    "pulse700_dark_auroc": {
+      "n": 3,
+      "mean": 1.0,
+      "std": 0.0,
+      "sem": 0.0,
+      "ci95_t": [
+        1.0,
+        1.0
+      ],
+      "ci95_boot": [
+        1.0,
+        1.0
+      ],
+      "min": 1.0,
+      "max": 1.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "defect11_macro_auroc": {
+      "n": 3,
+      "mean": 0.99983,
+      "std": 0.00015,
+      "sem": 9e-05,
+      "ci95_t": [
+        0.99945,
+        1.00021
+      ],
+      "ci95_boot": [
+        0.9997,
+        1.0
+      ],
+      "min": 0.9997,
+      "max": 1.0,
+      "values": [
+        0.9998,
+        0.9997,
+        1.0
+      ]
+    },
+    "kalman_rmse_reduction_pct": {
+      "n": 3,
+      "mean": 85.72,
+      "std": 0.09,
+      "sem": 0.05196,
+      "ci95_t": [
+        85.49643,
+        85.94357
+      ],
+      "ci95_boot": [
+        85.63,
+        85.81
+      ],
+      "min": 85.63,
+      "max": 85.81,
+      "values": [
+        85.63,
+        85.72,
+        85.81
+      ]
+    }
+  },
+  "gates": {
+    "defect11_auroc_ge_0_94": true,
+    "pulse700_outage_auroc_ge_0_95": true,
+    "kalman_pen_rmse_reduction_ge_50pct": true,
+    "all_d1_gates_passed": true
+  },
+  "total_wall_sec": 87.1
+}

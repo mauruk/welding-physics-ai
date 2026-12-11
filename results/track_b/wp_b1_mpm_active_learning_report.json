@@ -1,0 +1,167 @@
+{
+  "total_sec": 291.8,
+  "config": {
+    "schedules_per_round": 50,
+    "n_rounds": 3,
+    "anchor_03mm_budget": 500,
+    "mpm_frames": 65,
+    "seed": 5101
+  },
+  "physics_sanity": {
+    "nominal": {
+      "leg_on_floor_mm": 5.0,
+      "leg_on_wall_mm": 5.0,
+      "throat_thickness_mm": 3.5355,
+      "effective_throat_mm": 3.9598,
+      "reinforcement_mm": 0.4243,
+      "y_extent_mm": 5.0,
+      "z_extent_mm": 5.0,
+      "V_peak_mm3": 5.025,
+      "burn_through_ratio": 0.0,
+      "score": 0.4,
+      "verdict": "INSUFFICIENT_FUSION",
+      "dvs_law_err_mm": 0.0,
+      "backend": "torch_mpm_fallback",
+      "n_particles": 6120,
+      "n_liquid_peak": 0,
+      "n_bad_final": 0,
+      "voxel_size_mm": 0.4,
+      "speed_peak_m_s": 0.0,
+      "wallclock_s": 0.008
+    },
+    "failterm_overheat": {
+      "leg_on_floor_mm": 6.5491,
+      "leg_on_wall_mm": 4.0531,
+      "throat_thickness_mm": 2.866,
+      "effective_throat_mm": 5.374,
+      "reinforcement_mm": 2.508,
+      "y_extent_mm": 6.2653,
+      "z_extent_mm": 5.3982,
+      "V_peak_mm3": 419.507,
+      "burn_through_ratio": 1.25,
+      "score": 0.2,
+      "verdict": "PARTIAL_FAIL",
+      "dvs_law_err_mm": 0.0,
+      "backend": "torch_mpm_fallback",
+      "n_particles": 10380,
+      "n_liquid_peak": 4914,
+      "n_bad_final": 0,
+      "voxel_size_mm": 0.4,
+      "speed_peak_m_s": 0.0784,
+      "wallclock_s": 0.05
+    },
+    "sagging_reproduced": true,
+    "dvs_law_ok": true,
+    "zero_divergence": true
+  },
+  "resolution_benchmark": {
+    "res_03mm": {
+      "leg_on_floor_mm": 5.25,
+      "leg_on_wall_mm": 5.25,
+      "throat_thickness_mm": 3.7123,
+      "effective_throat_mm": 4.238,
+      "reinforcement_mm": 0.5257,
+      "y_extent_mm": 4.95,
+      "z_extent_mm": 4.95,
+      "V_peak_mm3": 53.004,
+      "burn_through_ratio": 0.0,
+      "score": 1.0,
+      "verdict": "PERFECT",
+      "dvs_law_err_mm": 0.0,
+      "backend": "torch_mpm_fallback",
+      "n_particles": 15200,
+      "n_liquid_peak": 3518,
+      "n_bad_final": 0,
+      "voxel_size_mm": 0.3,
+      "speed_peak_m_s": 0.0049,
+      "wallclock_s": 0.087
+    },
+    "res_04mm": {
+      "leg_on_floor_mm": 5.0,
+      "leg_on_wall_mm": 5.0,
+      "throat_thickness_mm": 3.5355,
+      "effective_throat_mm": 4.2426,
+      "reinforcement_mm": 0.7071,
+      "y_extent_mm": 5.0,
+      "z_extent_mm": 5.0,
+      "V_peak_mm3": 53.004,
+      "burn_through_ratio": 0.0,
+      "score": 1.0,
+      "verdict": "PERFECT",
+      "dvs_law_err_mm": 0.0,
+      "backend": "torch_mpm_fallback",
+      "n_particles": 6420,
+      "n_liquid_peak": 1512,
+      "n_bad_final": 0,
+      "voxel_size_mm": 0.4,
+      "speed_peak_m_s": 0.0046,
+      "wallclock_s": 0.03
+    }
+  },
+  "round_summaries": [
+    {
+      "round": 1,
+      "n_schedules": 50,
+      "total_stations_cumulative": 600,
+      "round_sec": 103.5,
+      "verdicts": {
+        "INSUFFICIENT_FUSION": 125,
+        "PERFECT": 188,
+        "PARTIAL_PASS": 64,
+        "PARTIAL_FAIL": 223
+      }
+    },
+    {
+      "round": 2,
+      "n_schedules": 50,
+      "total_stations_cumulative": 1200,
+      "round_sec": 97.4,
+      "verdicts": {
+        "INSUFFICIENT_FUSION": 178,
+        "PARTIAL_FAIL": 340,
+        "PARTIAL_PASS": 17,
+        "PERFECT": 65
+      }
+    },
+    {
+      "round": 3,
+      "n_schedules": 50,
+      "total_stations_cumulative": 1800,
+      "round_sec": 90.7,
+      "verdicts": {
+        "INSUFFICIENT_FUSION": 223,
+        "PARTIAL_FAIL": 233,
+        "PARTIAL_PASS": 45,
+        "PERFECT": 99
+      }
+    }
+  ],
+  "counts_by_thickness": {
+    "thin_sheet": 636,
+    "medium_steel": 588,
+    "structural": 576
+  },
+  "counts_by_verdict": {
+    "INSUFFICIENT_FUSION": 526,
+    "PERFECT": 352,
+    "PARTIAL_PASS": 126,
+    "PARTIAL_FAIL": 796
+  },
+  "counts_by_resolution_mm": {
+    "0.3": 500,
+    "0.4": 1300
+  },
+  "n_diverged": 0,
+  "divergence_pct": 0.0,
+  "max_dvs_law_err_mm": 0.0,
+  "crops_npz_bytes": 1511489,
+  "stations_json_path": "artifacts/paper_track_b/m2_results/wp_b1_mpm_1800/real_mpm_stations_v2_1800.json",
+  "crops_npz_path": "artifacts/paper_track_b/m2_results/wp_b1_mpm_1800/mpm_crops_1800.npz",
+  "wp_b1_gate_check": {
+    "n_valid_stations": 1800,
+    "ge_1500_valid": true,
+    "ge_450_per_thickness": true,
+    "divergence_lt_1pct": true,
+    "dvs_law_err_lt_0_05mm": true
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "total_sec": 1719.2,
+  "config": {
+    "n_stations": 1800,
+    "n_folds": 5,
+    "epochs": 65,
+    "d_model": 192,
+    "n_layers": 4,
+    "attn_mode": "linearno_linear_mix",
+    "seed": 5201
+  },
+  "oof_cross_schedule_mae_mm": 0.1141,
+  "oof_verdict_acc": 0.9383,
+  "oof_verdict_acc_pct": 93.83,
+  "dvs_pred_law_err_mm": 0.00848,
+  "per_thickness": {
+    "medium_steel": {
+      "n": 588,
+      "mae_mm": 0.1179,
+      "verdict_acc": 0.9201,
+      "throat_mae_mm": 0.0971
+    },
+    "structural": {
+      "n": 576,
+      "mae_mm": 0.1482,
+      "verdict_acc": 0.9427,
+      "throat_mae_mm": 0.1554
+    },
+    "thin_sheet": {
+      "n": 636,
+      "mae_mm": 0.0795,
+      "verdict_acc": 0.9513,
+      "throat_mae_mm": 0.0619
+    }
+  },
+  "real_to_4c_shift_mm": 0.00179,
+  "real_to_4c_shift_method": "mc_17.5K_thermal_perturbation",
+  "ens_12station_ms": 167.59,
+  "sentinel_b_v2": {
+    "auroc_err_gt_0_5mm": 0.9875,
+    "auroc_err_gt_0_25mm": 0.9786,
+    "auroc_failterm_vs_id": 0.9996,
+    "auroc_all_extreme_ood_vs_id": 0.996,
+    "pb_only_auroc_failterm": 0.9961,
+    "n_err_gt_0_5mm": 535,
+    "failterm_catch_at_alpha10_pct": 99.85,
+    "id_defer_at_alpha10_pct": 9.9,
+    "accepted_mae_mm": 0.0646,
+    "unfiltered_mae_mm": 0.7512
+  },
+  "orig96_zero_shot": {
+    "n": 96,
+    "zero_shot_mae_mm": 1.0734,
+    "zero_shot_throat_mae_mm": 0.7826
+  },
+  "wp_b2_gate_check": {
+    "cross_thickness_lopo_mae_lt_0_12mm": true,
+    "verdict_acc_ge_93pct": true,
+    "real_to_4c_shift_lt_0_03mm": true,
+    "sentinel_b_auroc_err_ge_0_96": true,
+    "sentinel_b_auroc_failterm_ge_0_95": true
+  }
+}

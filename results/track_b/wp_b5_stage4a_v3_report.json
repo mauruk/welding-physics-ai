@@ -1,0 +1,33 @@
+{
+  "total_sec": 300.9,
+  "config": {
+    "params_M": 8.33,
+    "n_train_scenes": 320,
+    "n_chunks": 118372,
+    "n_eval_scenes": 180,
+    "dpc_mode": "frozen_waypoint_residual_dpc_head",
+    "seed": 5501
+  },
+  "eval_180_live_warp": {
+    "n_id_episodes": 150,
+    "n_ood_episodes": 30,
+    "id_pass_rate_pct": 100.0,
+    "mean_tcp_mm": 0.1167,
+    "ms_per_chunk": 4.373,
+    "control_hz": 228.7,
+    "mean_episode_duration_s": 57.9,
+    "live_warp_n_verified": 96,
+    "live_warp_sym_err_pct": 1.32,
+    "live_warp_med_coldstart_mean_mm3": 206.26,
+    "live_warp_med_coldstart_ge_96_pct": 100.0,
+    "ood_undetected_collision_pct": 0.0
+  },
+  "wp_b5_gate_check": {
+    "pass_rate_ge_98pct": true,
+    "tcp_le_0_15mm": true,
+    "latency_lt_6_0ms": true,
+    "live_warp_sym_le_1_5pct": true,
+    "med_coldstart_ge_92pct": true,
+    "ood_undetected_0pct": true
+  }
+}

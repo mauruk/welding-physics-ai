@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this code, benchmark scorecards, or companion preprints, please cite this repository and the relevant Paper-Track(s)."
+title: "Welding Physics AI: Multi-Physics Neural Operators, Differentiable Control, Verifiable RL, and Zero-Server WebGPU Twins for 3D Robotic Arc Welding"
+type: software
+version: "1.0.0"
+date-released: "2026-12-11"
+license: Apache-2.0
+repository-code: "https://github.com/mauruk/welding-physics-ai"
+url: "https://www.maurer-christoph.de/ai/welding.html"
+authors:
+  - family-names: "Maurer"
+    given-names: "Christoph"
+    affiliation: "Independent Research / Welding Physics AI Stack"
+keywords:
+  - physics-ai
+  - robotic-welding
+  - neural-operators
+  - differentiable-mpc
+  - reinforcement-learning
+  - material-point-method
+  - conformal-prediction
+  - webgpu
+references:
+  - type: article
+    title: "Thermodynamic Boundary Topology & Self-Skeptical Physics AI: Multi-Seed Deconfounded Pullback Geometry, Multi-Scale Phase Manifolds, Causal SAE-FNO, and Conformal+SDF Runtime Shields for 3D Robotic Welding"
+    authors:
+      - family-names: "Maurer"
+        given-names: "Christoph"
+    year: 2026
+    notes: "Paper-Track A v2 (Milestone M1)"
+  - type: article
+    title: "Multi-Fidelity Differentiable Control, Continuum MPM Active Learning, and Real-Time Neural Policy Distillation for 3D Robotic Arc Welding"
+    authors:
+      - family-names: "Maurer"
+        given-names: "Christoph"
+    year: 2026
+    notes: "Paper-Track B v3 (Milestone M2 + WP-A3c + WP-B4 Curriculum + WP-B2b)"
+  - type: article
+    title: "ThermoForge & Stage 4D: Dimensionless Multi-Alloy 3D PDE Foundation Models and Elastoplastic Pilgerschritt 2.0 Co-Design for Industrial Welding"
+    authors:
+      - family-names: "Maurer"
+        given-names: "Christoph"
+    year: 2026
+    notes: "Paper-Track C v2 (Milestones M3/M4)"
+  - type: article
+    title: "Multimodal Neural-PDE Assimilation, Zero-Server WebGPU Digital Twins, and Evolutionary Waveform Discovery for Autonomous Robotic Arc Welding"
+    authors:
+      - family-names: "Maurer"
+        given-names: "Christoph"
+    year: 2026
+    notes: "Paper-Track D v1 (Milestones M4/M5)"

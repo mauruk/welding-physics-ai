@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# macOS / OS metadata
+.DS_Store
+._*
+Thumbs.db
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Large model checkpoints, ONNX exports, datasets, and archives (hosted on Hugging Face Hub)
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.tar.gz
+*.zip
+artifacts/
+data/
+runs/
+outputs/
+external/
+
+# Credentials & local environment overrides
+.env
+.env.*
+*.pem
+*.key

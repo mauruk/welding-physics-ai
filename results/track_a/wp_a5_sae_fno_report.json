@@ -1,0 +1,309 @@
+{
+  "total_sec": 252.0,
+  "config": {
+    "d_sae": 1536,
+    "k_active": 24,
+    "sae_epochs": 20,
+    "max_tokens": 600000
+  },
+  "saes": {
+    "A2_stefan_L5": {
+      "reconstruction_r2": 0.99903,
+      "active_feature_frac": 0.4928,
+      "base_rollout_rmse_K": 39.07,
+      "sae_clean_rollout_rmse_K": 39.05,
+      "sae_clean_degradation_pct": -0.05,
+      "base_melt_iou": 0.7242,
+      "sae_clean_melt_iou": 0.7243,
+      "top_feature_correlations": {
+        "n_air_top3": [
+          0.67,
+          0.5434,
+          0.498
+        ],
+        "is_melt_top3": [
+          0.7368,
+          0.6661,
+          0.657
+        ],
+        "is_1811K_top3": [
+          0.4793,
+          0.4703,
+          0.4569
+        ],
+        "is_boil_top3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Q_max_top3": [
+          0.6821,
+          0.6332,
+          0.6186
+        ]
+      },
+      "sae_ablate_n_air": {
+        "rollout_rmse_K": 40.24,
+        "surface_vs_interior": {
+          "target_delta_rmse_K": 15.336,
+          "control_delta_rmse_K": 14.857,
+          "selectivity_ratio": 1.032,
+          "paired_p": 0.40932
+        }
+      },
+      "sae_ablate_1811K": {
+        "rollout_rmse_K": 42.67,
+        "melt_iou_after": 0.7033,
+        "melt_vs_cold_bulk": {
+          "target_delta_rmse_K": 93.535,
+          "control_delta_rmse_K": 13.38,
+          "selectivity_ratio": 6.991,
+          "paired_p": 0.0
+        }
+      },
+      "linear_svd_cca_control": {
+        "n_air_surface_vs_interior": {
+          "target_delta_rmse_K": 5.784,
+          "control_delta_rmse_K": 4.648,
+          "selectivity_ratio": 1.245,
+          "paired_p": 0.000214
+        },
+        "melt_vs_cold_bulk": {
+          "target_delta_rmse_K": 20.878,
+          "control_delta_rmse_K": 4.251,
+          "selectivity_ratio": 4.912,
+          "paired_p": 0.0
+        }
+      },
+      "train_meta": {
+        "train_sec": 26.9,
+        "n_tokens": 600000
+      }
+    },
+    "A2_stefan_L8": {
+      "reconstruction_r2": 0.99906,
+      "active_feature_frac": 0.4818,
+      "base_rollout_rmse_K": 39.07,
+      "sae_clean_rollout_rmse_K": 39.06,
+      "sae_clean_degradation_pct": -0.03,
+      "base_melt_iou": 0.7242,
+      "sae_clean_melt_iou": 0.7232,
+      "top_feature_correlations": {
+        "n_air_top3": [
+          0.6121,
+          0.4969,
+          0.4805
+        ],
+        "is_melt_top3": [
+          0.7454,
+          0.6534,
+          0.6165
+        ],
+        "is_1811K_top3": [
+          0.5049,
+          0.478,
+          0.4469
+        ],
+        "is_boil_top3": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Q_max_top3": [
+          0.6536,
+          0.6377,
+          0.6246
+        ]
+      },
+      "sae_ablate_n_air": {
+        "rollout_rmse_K": 40.97,
+        "surface_vs_interior": {
+          "target_delta_rmse_K": 16.133,
+          "control_delta_rmse_K": 16.324,
+          "selectivity_ratio": 0.988,
+          "paired_p": 0.851823
+        }
+      },
+      "sae_ablate_1811K": {
+        "rollout_rmse_K": 43.17,
+        "melt_iou_after": 0.7067,
+        "melt_vs_cold_bulk": {
+          "target_delta_rmse_K": 92.889,
+          "control_delta_rmse_K": 14.341,
+          "selectivity_ratio": 6.477,
+          "paired_p": 0.0
+        }
+      },
+      "linear_svd_cca_control": {
+        "n_air_surface_vs_interior": {
+          "target_delta_rmse_K": 5.902,
+          "control_delta_rmse_K": 4.691,
+          "selectivity_ratio": 1.258,
+          "paired_p": 0.0002
+        },
+        "melt_vs_cold_bulk": {
+          "target_delta_rmse_K": 21.028,
+          "control_delta_rmse_K": 4.266,
+          "selectivity_ratio": 4.93,
+          "paired_p": 0.0
+        }
+      },
+      "train_meta": {
+        "train_sec": 27.0,
+        "n_tokens": 600000
+      }
+    },
+    "A4_stefan_keyhole_L5": {
+      "reconstruction_r2": 0.99863,
+      "active_feature_frac": 0.4987,
+      "base_rollout_rmse_K": 34.8,
+      "sae_clean_rollout_rmse_K": 34.71,
+      "sae_clean_degradation_pct": -0.26,
+      "base_melt_iou": 0.8426,
+      "sae_clean_melt_iou": 0.8417,
+      "top_feature_correlations": {
+        "n_air_top3": [
+          0.5662,
+          0.5567,
+          0.5254
+        ],
+        "is_melt_top3": [
+          0.6299,
+          0.4716,
+          0.4677
+        ],
+        "is_1811K_top3": [
+          0.343,
+          0.3057,
+          0.3006
+        ],
+        "is_boil_top3": [
+          0.5899,
+          0.5702,
+          0.5677
+        ],
+        "Q_max_top3": [
+          0.6807,
+          0.6574,
+          0.6274
+        ]
+      },
+      "sae_ablate_n_air": {
+        "rollout_rmse_K": 36.57,
+        "surface_vs_interior": {
+          "target_delta_rmse_K": 20.219,
+          "control_delta_rmse_K": 15.713,
+          "selectivity_ratio": 1.287,
+          "paired_p": 0.00861
+        }
+      },
+      "sae_ablate_1811K": {
+        "rollout_rmse_K": 80.46,
+        "melt_iou_after": 0.7117,
+        "melt_vs_cold_bulk": {
+          "target_delta_rmse_K": 201.575,
+          "control_delta_rmse_K": 71.417,
+          "selectivity_ratio": 2.823,
+          "paired_p": 0.0
+        }
+      },
+      "linear_svd_cca_control": {
+        "n_air_surface_vs_interior": {
+          "target_delta_rmse_K": 11.111,
+          "control_delta_rmse_K": 8.26,
+          "selectivity_ratio": 1.345,
+          "paired_p": 0.000128
+        },
+        "melt_vs_cold_bulk": {
+          "target_delta_rmse_K": 22.179,
+          "control_delta_rmse_K": 3.217,
+          "selectivity_ratio": 6.895,
+          "paired_p": 0.0
+        }
+      },
+      "train_meta": {
+        "train_sec": 27.2,
+        "n_tokens": 600000
+      }
+    },
+    "A4_stefan_keyhole_L8": {
+      "reconstruction_r2": 0.99875,
+      "active_feature_frac": 0.4954,
+      "base_rollout_rmse_K": 34.8,
+      "sae_clean_rollout_rmse_K": 35.12,
+      "sae_clean_degradation_pct": 0.92,
+      "base_melt_iou": 0.8426,
+      "sae_clean_melt_iou": 0.8426,
+      "top_feature_correlations": {
+        "n_air_top3": [
+          0.5364,
+          0.5153,
+          0.5077
+        ],
+        "is_melt_top3": [
+          0.5815,
+          0.5008,
+          0.4953
+        ],
+        "is_1811K_top3": [
+          0.3796,
+          0.3444,
+          0.3361
+        ],
+        "is_boil_top3": [
+          0.5879,
+          0.5157,
+          0.5113
+        ],
+        "Q_max_top3": [
+          0.7493,
+          0.671,
+          0.6126
+        ]
+      },
+      "sae_ablate_n_air": {
+        "rollout_rmse_K": 43.48,
+        "surface_vs_interior": {
+          "target_delta_rmse_K": 31.919,
+          "control_delta_rmse_K": 24.778,
+          "selectivity_ratio": 1.288,
+          "paired_p": 0.129308
+        }
+      },
+      "sae_ablate_1811K": {
+        "rollout_rmse_K": 38.62,
+        "melt_iou_after": 0.8187,
+        "melt_vs_cold_bulk": {
+          "target_delta_rmse_K": 59.826,
+          "control_delta_rmse_K": 8.596,
+          "selectivity_ratio": 6.96,
+          "paired_p": 0.0
+        }
+      },
+      "linear_svd_cca_control": {
+        "n_air_surface_vs_interior": {
+          "target_delta_rmse_K": 10.973,
+          "control_delta_rmse_K": 7.992,
+          "selectivity_ratio": 1.373,
+          "paired_p": 0.000126
+        },
+        "melt_vs_cold_bulk": {
+          "target_delta_rmse_K": 22.436,
+          "control_delta_rmse_K": 3.083,
+          "selectivity_ratio": 7.278,
+          "paired_p": 0.0
+        }
+      },
+      "train_meta": {
+        "train_sec": 27.2,
+        "n_tokens": 600000
+      }
+    }
+  },
+  "wp_a5_gate_check": {
+    "all_r2_gt_0_97": true,
+    "all_clean_deg_lt_5pct": true,
+    "any_nair_selectivity_ge_3x": false,
+    "any_1811K_selectivity_ge_3x": true
+  }
+}
