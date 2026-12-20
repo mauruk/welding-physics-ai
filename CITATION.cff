@@ -3,7 +3,7 @@ message: "If you use this code, benchmark scorecards, or companion preprints, pl
 title: "Welding Physics AI: Multi-Physics Neural Operators, Differentiable Control, Verifiable RL, and Zero-Server WebGPU Twins for 3D Robotic Arc Welding"
 type: software
 version: "1.0.0"
-date-released: "2026-12-11"
+date-released: "2026-12-20"
 license: Apache-2.0
 repository-code: "https://github.com/mauruk/welding-physics-ai"
 url: "https://www.maurer-christoph.de/ai/welding.html"
@@ -41,11 +41,11 @@ references:
       - family-names: "Maurer"
         given-names: "Christoph"
     year: 2026
-    notes: "Paper-Track C v2 (Milestones M3/M4)"
+    notes: "Paper-Track C v2 (Milestones M3/M4 + Dec 16 OLM arXiv:2612.22806 sync)"
   - type: article
     title: "Multimodal Neural-PDE Assimilation, Zero-Server WebGPU Digital Twins, and Evolutionary Waveform Discovery for Autonomous Robotic Arc Welding"
     authors:
       - family-names: "Maurer"
         given-names: "Christoph"
     year: 2026
-    notes: "Paper-Track D v1 (Milestones M4/M5)"
+    notes: "Paper-Track D v1 (Milestones M4/M5 + Dec 16 OLM arXiv:2612.22806 sync)"

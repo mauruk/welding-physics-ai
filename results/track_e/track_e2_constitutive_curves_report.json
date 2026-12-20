@@ -1,0 +1,569 @@
+{
+  "work_package": "Track_E_Phase_E2_Constitutive_Curves",
+  "checkpoint": "medium-mpa-0",
+  "seed": 42,
+  "environment": {
+    "gpu_name": "NVIDIA L4",
+    "compute_capability": "8.9",
+    "gpu_total_mem_gb": 22.03,
+    "peak_vram_allocated_gb": 2.884,
+    "has_cxx_compiler": true,
+    "cueq_enabled": true,
+    "packages": {
+      "nvalchemi-toolkit": "0.3.0",
+      "nvalchemi-toolkit-ops": "0.6.0",
+      "mace-torch": "0.3.15",
+      "cuequivariance-ops-torch-cu13": "0.14.1",
+      "warp-lang": "1.20.1",
+      "torch": "2.14.1+cu130",
+      "ase": "3.30.0"
+    },
+    "model_load_sec": 18.48
+  },
+  "part1_stress_converged_equilibria": {
+    "wall_sec": 59.4,
+    "max_abs_pressure_GPa": 0.03273,
+    "dV_gamma_to_alpha_Fe_pct": 15.615,
+    "dV_H_interstitial_bcc_Fe_A3": 1.7802,
+    "systems": {
+      "Fe_bcc": {
+        "n_atoms": 128,
+        "a0_A": 2.87665,
+        "vol_per_atom_A3": 11.90226,
+        "rho_0K_kg_m3": 7791.2,
+        "energy_per_atom_eV": -8.469634,
+        "fmax_eV_A": 0.000653,
+        "pressure_GPa": -0.00463,
+        "max_stress_GPa": 0.00464,
+        "stress_converged": true,
+        "a0_exp_RT_A": 2.866,
+        "a0_rel_err_pct": 0.371
+      },
+      "Fe_fcc": {
+        "n_atoms": 108,
+        "a0_A": 3.45322,
+        "vol_per_atom_A3": 10.2947,
+        "rho_0K_kg_m3": 9007.8,
+        "energy_per_atom_eV": -8.351922,
+        "fmax_eV_A": 0.00477,
+        "pressure_GPa": 0.00241,
+        "max_stress_GPa": 0.00254,
+        "stress_converged": true
+      },
+      "Ni_fcc": {
+        "n_atoms": 108,
+        "a0_A": 3.52151,
+        "vol_per_atom_A3": 10.91758,
+        "rho_0K_kg_m3": 8927.1,
+        "energy_per_atom_eV": -5.786664,
+        "fmax_eV_A": 0.000515,
+        "pressure_GPa": -0.03273,
+        "max_stress_GPa": 0.03273,
+        "stress_converged": true,
+        "a0_exp_RT_A": 3.524,
+        "a0_rel_err_pct": 0.071
+      },
+      "Al_fcc": {
+        "n_atoms": 108,
+        "a0_A": 4.03898,
+        "vol_per_atom_A3": 16.47231,
+        "rho_0K_kg_m3": 2720.0,
+        "energy_per_atom_eV": -3.740005,
+        "fmax_eV_A": 0.000255,
+        "pressure_GPa": -0.01597,
+        "max_stress_GPa": 0.01598,
+        "stress_converged": true,
+        "a0_exp_RT_A": 4.05,
+        "a0_rel_err_pct": 0.272
+      },
+      "Fe_bcc_H": {
+        "n_atoms": 129,
+        "a0_A": 2.87777,
+        "vol_per_atom_A3": 11.82379,
+        "rho_0K_kg_m3": 7783.2,
+        "energy_per_atom_eV": -8.426122,
+        "fmax_eV_A": 0.002883,
+        "pressure_GPa": 0.00246,
+        "max_stress_GPa": 0.00839,
+        "stress_converged": true
+      }
+    }
+  },
+  "part2_elastic_constants_0K": {
+    "wall_sec": 5.158,
+    "eps_strain": 0.005,
+    "max_E_rel_err_pct": 24.57,
+    "phases": {
+      "Fe_bcc": {
+        "C11_GPa": 295.02,
+        "C12_GPa": 162.51,
+        "C44_GPa": 130.05,
+        "B_GPa": 206.68,
+        "G_VRH_GPa": 99.21,
+        "E_VRH_GPa": 256.58,
+        "nu_VRH": 0.2931,
+        "zener_A": 1.963,
+        "born_stable": true,
+        "E_exp_RT_GPa": 210.0,
+        "E_rel_err_pct": 22.18
+      },
+      "Fe_fcc": {
+        "C11_GPa": 98.12,
+        "C12_GPa": 35.59,
+        "C44_GPa": 119.86,
+        "B_GPa": 56.43,
+        "G_VRH_GPa": 70.3,
+        "E_VRH_GPa": 149.03,
+        "nu_VRH": 0.0599,
+        "zener_A": 3.834,
+        "born_stable": true
+      },
+      "Ni_fcc": {
+        "C11_GPa": 290.33,
+        "C12_GPa": 178.06,
+        "C44_GPa": 135.82,
+        "B_GPa": 215.48,
+        "G_VRH_GPa": 95.29,
+        "E_VRH_GPa": 249.14,
+        "nu_VRH": 0.3073,
+        "zener_A": 2.42,
+        "born_stable": true,
+        "E_exp_RT_GPa": 200.0,
+        "E_rel_err_pct": 24.57
+      },
+      "Al_fcc": {
+        "C11_GPa": 114.59,
+        "C12_GPa": 64.69,
+        "C44_GPa": 29.27,
+        "B_GPa": 81.32,
+        "G_VRH_GPa": 27.46,
+        "E_VRH_GPa": 74.03,
+        "nu_VRH": 0.3483,
+        "zener_A": 1.173,
+        "born_stable": true,
+        "E_exp_RT_GPa": 70.0,
+        "E_rel_err_pct": 5.76
+      }
+    }
+  },
+  "part3_batched_15sys_npt_curves": {
+    "wall_sec": 175.91,
+    "n_systems": 15,
+    "total_atoms": 1720,
+    "n_steps": 1600,
+    "equil_steps": 600,
+    "dt_fs": 1.0,
+    "finite": true,
+    "metals": {
+      "Fe_bcc": {
+        "points": [
+          {
+            "T_target_K": 300.0,
+            "T_meas_K": 298.16,
+            "P_meas_GPa": -0.3445,
+            "a_T_A": 2.87811,
+            "V_mean_A3": 1525.811,
+            "V_std_A3": 9.797,
+            "rho_kg_m3": 7779.3,
+            "E_tot_eV": -1074.2666,
+            "E_QH_GPa": 255.6,
+            "nu_QH": 0.2935,
+            "B_QH_GPa": 206.29
+          },
+          {
+            "T_target_K": 600.0,
+            "T_meas_K": 597.3,
+            "P_meas_GPa": -0.6995,
+            "a_T_A": 2.88047,
+            "V_mean_A3": 1529.568,
+            "V_std_A3": 14.719,
+            "rho_kg_m3": 7760.2,
+            "E_tot_eV": -1064.1727,
+            "E_QH_GPa": 253.98,
+            "nu_QH": 0.2941,
+            "B_QH_GPa": 205.55
+          },
+          {
+            "T_target_K": 900.0,
+            "T_meas_K": 901.11,
+            "P_meas_GPa": -1.0441,
+            "a_T_A": 2.88353,
+            "V_mean_A3": 1534.454,
+            "V_std_A3": 14.919,
+            "rho_kg_m3": 7735.5,
+            "E_tot_eV": -1053.4653,
+            "E_QH_GPa": 251.8,
+            "nu_QH": 0.2946,
+            "B_QH_GPa": 204.36
+          },
+          {
+            "T_target_K": 1200.0,
+            "T_meas_K": 1214.19,
+            "P_meas_GPa": -1.3796,
+            "a_T_A": 2.8881,
+            "V_mean_A3": 1541.754,
+            "V_std_A3": 23.526,
+            "rho_kg_m3": 7698.9,
+            "E_tot_eV": -1041.5561,
+            "E_QH_GPa": 248.4,
+            "nu_QH": 0.2952,
+            "B_QH_GPa": 202.17
+          },
+          {
+            "T_target_K": 1500.0,
+            "T_meas_K": 1524.49,
+            "P_meas_GPa": -1.654,
+            "a_T_A": 2.89508,
+            "V_mean_A3": 1552.971,
+            "V_std_A3": 32.738,
+            "rho_kg_m3": 7643.3,
+            "E_tot_eV": -1027.0327,
+            "E_QH_GPa": 242.96,
+            "nu_QH": 0.2954,
+            "B_QH_GPa": 197.96
+          }
+        ],
+        "alpha_L_1e6_per_K": 4.74,
+        "cp_J_per_kgK": 515.1,
+        "E_softening_Tmax_over_300K": 0.9505
+      },
+      "Ni_fcc": {
+        "points": [
+          {
+            "T_target_K": 300.0,
+            "T_meas_K": 297.05,
+            "P_meas_GPa": -0.356,
+            "a_T_A": 3.53452,
+            "V_mean_A3": 1192.217,
+            "V_std_A3": 7.782,
+            "rho_kg_m3": 8828.9,
+            "E_tot_eV": -616.6035,
+            "E_QH_GPa": 239.27,
+            "nu_QH": 0.3029,
+            "B_QH_GPa": 202.32
+          },
+          {
+            "T_target_K": 600.0,
+            "T_meas_K": 598.23,
+            "P_meas_GPa": -0.7324,
+            "a_T_A": 3.54733,
+            "V_mean_A3": 1205.226,
+            "V_std_A3": 11.395,
+            "rho_kg_m3": 8733.6,
+            "E_tot_eV": -607.9961,
+            "E_QH_GPa": 229.92,
+            "nu_QH": 0.2986,
+            "B_QH_GPa": 190.25
+          },
+          {
+            "T_target_K": 900.0,
+            "T_meas_K": 898.04,
+            "P_meas_GPa": -1.0751,
+            "a_T_A": 3.56161,
+            "V_mean_A3": 1219.843,
+            "V_std_A3": 14.238,
+            "rho_kg_m3": 8629.0,
+            "E_tot_eV": -599.2055,
+            "E_QH_GPa": 220.28,
+            "nu_QH": 0.2936,
+            "B_QH_GPa": 177.88
+          },
+          {
+            "T_target_K": 1200.0,
+            "T_meas_K": 1207.49,
+            "P_meas_GPa": -1.4131,
+            "a_T_A": 3.577,
+            "V_mean_A3": 1235.723,
+            "V_std_A3": 12.127,
+            "rho_kg_m3": 8518.1,
+            "E_tot_eV": -589.687,
+            "E_QH_GPa": 211.16,
+            "nu_QH": 0.2878,
+            "B_QH_GPa": 165.83
+          },
+          {
+            "T_target_K": 1500.0,
+            "T_meas_K": 1518.74,
+            "P_meas_GPa": -1.7876,
+            "a_T_A": 3.59609,
+            "V_mean_A3": 1255.608,
+            "V_std_A3": 14.408,
+            "rho_kg_m3": 8383.2,
+            "E_tot_eV": -579.6414,
+            "E_QH_GPa": 201.68,
+            "nu_QH": 0.2796,
+            "B_QH_GPa": 152.49
+          }
+        ],
+        "alpha_L_1e6_per_K": 14.41,
+        "cp_J_per_kgK": 460.0,
+        "E_softening_Tmax_over_300K": 0.8429
+      },
+      "Al_fcc": {
+        "points": [
+          {
+            "T_target_K": 300.0,
+            "T_meas_K": 296.87,
+            "P_meas_GPa": -0.2358,
+            "a_T_A": 4.06627,
+            "V_mean_A3": 1815.31,
+            "V_std_A3": 14.193,
+            "rho_kg_m3": 2665.6,
+            "E_tot_eV": -395.7105,
+            "E_QH_GPa": 71.38,
+            "nu_QH": 0.3434,
+            "B_QH_GPa": 75.95
+          },
+          {
+            "T_target_K": 450.0,
+            "T_meas_K": 451.03,
+            "P_meas_GPa": -0.3713,
+            "a_T_A": 4.08206,
+            "V_mean_A3": 1836.55,
+            "V_std_A3": 8.635,
+            "rho_kg_m3": 2634.7,
+            "E_tot_eV": -391.3523,
+            "E_QH_GPa": 69.49,
+            "nu_QH": 0.3406,
+            "B_QH_GPa": 72.68
+          },
+          {
+            "T_target_K": 600.0,
+            "T_meas_K": 601.42,
+            "P_meas_GPa": -0.4847,
+            "a_T_A": 4.09917,
+            "V_mean_A3": 1859.732,
+            "V_std_A3": 15.006,
+            "rho_kg_m3": 2601.9,
+            "E_tot_eV": -386.7979,
+            "E_QH_GPa": 66.74,
+            "nu_QH": 0.3382,
+            "B_QH_GPa": 68.73
+          },
+          {
+            "T_target_K": 750.0,
+            "T_meas_K": 755.77,
+            "P_meas_GPa": -0.581,
+            "a_T_A": 4.11903,
+            "V_mean_A3": 1886.896,
+            "V_std_A3": 16.085,
+            "rho_kg_m3": 2564.4,
+            "E_tot_eV": -381.8927,
+            "E_QH_GPa": 62.38,
+            "nu_QH": 0.3364,
+            "B_QH_GPa": 63.54
+          },
+          {
+            "T_target_K": 900.0,
+            "T_meas_K": 914.76,
+            "P_meas_GPa": -0.718,
+            "a_T_A": 4.14264,
+            "V_mean_A3": 1919.528,
+            "V_std_A3": 21.304,
+            "rho_kg_m3": 2520.8,
+            "E_tot_eV": -376.5533,
+            "E_QH_GPa": 55.6,
+            "nu_QH": 0.3363,
+            "B_QH_GPa": 56.61
+          }
+        ],
+        "alpha_L_1e6_per_K": 30.87,
+        "cp_J_per_kgK": 1027.1,
+        "E_softening_Tmax_over_300K": 0.7789
+      }
+    }
+  },
+  "part4_surface_and_melting": {
+    "wall_sec": 123.65,
+    "finite": true,
+    "surface_energy_100": {
+      "Fe_bcc": {
+        "n_atoms": 72,
+        "area_A2": 74.476,
+        "fmax_eV_A": 0.01798,
+        "gamma100_J_m2": 2.499,
+        "ref_gamma100_J_m2": 2.4
+      },
+      "Ni_fcc": {
+        "n_atoms": 72,
+        "area_A2": 55.805,
+        "fmax_eV_A": 0.0192,
+        "gamma100_J_m2": 3.292,
+        "ref_gamma100_J_m2": 2.4
+      },
+      "Al_fcc": {
+        "n_atoms": 72,
+        "area_A2": 73.41,
+        "fmax_eV_A": 0.01859,
+        "gamma100_J_m2": 0.997,
+        "ref_gamma100_J_m2": 0.95
+      }
+    },
+    "latent_heat_at_Tm": {
+      "Fe_bcc": {
+        "Tm_eval_K": 1811.0,
+        "T_melt_init_K": 3200.0,
+        "T_sol_meas_K": 1805.8,
+        "T_liq_meas_K": 1775.8,
+        "rho_sol_at_Tm_kg_m3": 7542.1,
+        "rho_liq_at_Tm_kg_m3": 7322.7,
+        "dV_melt_pct": 3.0,
+        "Lf_kJ_per_kg": 279.1,
+        "ref_Lf_kJ_per_kg": 270.0,
+        "Lf_rel_err_pct": 3.4
+      },
+      "Ni_fcc": {
+        "Tm_eval_K": 1728.0,
+        "T_melt_init_K": 3000.0,
+        "T_sol_meas_K": 1739.8,
+        "T_liq_meas_K": 1725.0,
+        "rho_sol_at_Tm_kg_m3": 8275.4,
+        "rho_liq_at_Tm_kg_m3": 7882.9,
+        "dV_melt_pct": 4.98,
+        "Lf_kJ_per_kg": 274.1,
+        "ref_Lf_kJ_per_kg": 297.0,
+        "Lf_rel_err_pct": 7.7
+      },
+      "Al_fcc": {
+        "Tm_eval_K": 933.5,
+        "T_melt_init_K": 2000.0,
+        "T_sol_meas_K": 941.4,
+        "T_liq_meas_K": 925.9,
+        "rho_sol_at_Tm_kg_m3": 2511.6,
+        "rho_liq_at_Tm_kg_m3": 2362.9,
+        "dV_melt_pct": 6.29,
+        "Lf_kJ_per_kg": 325.1,
+        "ref_Lf_kJ_per_kg": 397.0,
+        "Lf_rel_err_pct": 18.1
+      }
+    }
+  },
+  "part5_continuum_comparison_vs_tracks_bc": {
+    "Fe_bcc": {
+      "a0_A": {
+        "alchemi": 2.87665,
+        "ref": 2.866
+      },
+      "rho_300K_kg_m3": {
+        "alchemi": 7779.3,
+        "ref": 7874.0
+      },
+      "E_0K_GPa": {
+        "alchemi": 256.58,
+        "ref_RT": 210.0
+      },
+      "E_300K_QH_GPa": {
+        "alchemi": 255.6,
+        "ref_RT": 210.0
+      },
+      "nu_0K": {
+        "alchemi": 0.2931,
+        "ref_RT": 0.29
+      },
+      "alpha_L_1e6_K": {
+        "alchemi": 4.74,
+        "ref": 12.2
+      },
+      "cp_J_kgK": {
+        "alchemi": 515.1,
+        "ref": 490.0
+      },
+      "gamma100_J_m2": {
+        "alchemi": 2.499,
+        "ref": 2.4
+      },
+      "Lf_kJ_kg": {
+        "alchemi": 279.1,
+        "ref": 270.0
+      },
+      "dV_melt_pct": 3.0
+    },
+    "Ni_fcc": {
+      "a0_A": {
+        "alchemi": 3.52151,
+        "ref": 3.524
+      },
+      "rho_300K_kg_m3": {
+        "alchemi": 8828.9,
+        "ref": 8908.0
+      },
+      "E_0K_GPa": {
+        "alchemi": 249.14,
+        "ref_RT": 200.0
+      },
+      "E_300K_QH_GPa": {
+        "alchemi": 239.27,
+        "ref_RT": 200.0
+      },
+      "nu_0K": {
+        "alchemi": 0.3073,
+        "ref_RT": 0.31
+      },
+      "alpha_L_1e6_K": {
+        "alchemi": 14.41,
+        "ref": 13.4
+      },
+      "cp_J_kgK": {
+        "alchemi": 460.0,
+        "ref": 444.0
+      },
+      "gamma100_J_m2": {
+        "alchemi": 3.292,
+        "ref": 2.4
+      },
+      "Lf_kJ_kg": {
+        "alchemi": 274.1,
+        "ref": 297.0
+      },
+      "dV_melt_pct": 4.98
+    },
+    "Al_fcc": {
+      "a0_A": {
+        "alchemi": 4.03898,
+        "ref": 4.05
+      },
+      "rho_300K_kg_m3": {
+        "alchemi": 2665.6,
+        "ref": 2700.0
+      },
+      "E_0K_GPa": {
+        "alchemi": 74.03,
+        "ref_RT": 70.0
+      },
+      "E_300K_QH_GPa": {
+        "alchemi": 71.38,
+        "ref_RT": 70.0
+      },
+      "nu_0K": {
+        "alchemi": 0.3483,
+        "ref_RT": 0.35
+      },
+      "alpha_L_1e6_K": {
+        "alchemi": 30.87,
+        "ref": 23.1
+      },
+      "cp_J_kgK": {
+        "alchemi": 1027.1,
+        "ref": 897.0
+      },
+      "gamma100_J_m2": {
+        "alchemi": 0.997,
+        "ref": 0.95
+      },
+      "Lf_kJ_kg": {
+        "alchemi": 325.1,
+        "ref": 397.0
+      },
+      "dV_melt_pct": 6.29
+    }
+  },
+  "gates": {
+    "E2_1_stress_converged_varcell_and_positive_dV_H": true,
+    "E2_2_born_stable_and_E_within_20pct": false,
+    "E2_3_npt_15sys_positive_alpha_and_E_softening": true,
+    "E2_4_surface_gamma_and_latent_heat_physical": true,
+    "E2_5_continuum_comparison_complete": true,
+    "all_e2_gates_passed": false
+  },
+  "total_wall_sec": 404.14
+}

@@ -1,6 +1,6 @@
 # Intel Robotic Welding Multimodal Dataset (`arXiv:2409.02290`) : Integration Guide for `WP-D1` (`WeldWorld-VLA`)
 
-> **Status & Scientific Transparency:** In Paper-Track D v1 (`WP-D1`), the high-speed arc-outage & saturation benchmark uses **100% real 715-FPS HDF5 camera recordings** (`pulse700fps`: `t9_.h5`–`t12_.h5`, `1,335` train / `1,089` held-out test windows), whereas the 11-class multimodal welding defect benchmark used our pre-registered synthetic coaxial/acoustic/electrical fallback (`synthesize_multimodal_11class` in `wp_d1_weldworld_vla.py`) because the external Intel dataset is gated behind manual Hugging Face access approval. This guide and [`prepare_intel_welding_dataset.py`](../../pocketrl-colab/stage5_science/prepare_intel_welding_dataset.py) provide the verified primary metadata, exact schema adapter, and drop-in commands to upgrade `WP-D1` onto the real Intel production-floor dataset once access is granted.
+> **Status & Scientific Transparency:** In Paper-Track D v1 (`WP-D1`), the high-speed arc-outage & saturation benchmark uses **100% real 715-FPS HDF5 camera recordings** (`pulse700fps`: `t9_.h5`–`t12_.h5`, `1,335` train / `1,089` held-out test windows), whereas the 11-class multimodal welding defect benchmark used our pre-registered synthetic coaxial/acoustic/electrical fallback (`synthesize_multimodal_11class` in `wp_d1_weldworld_vla.py`) because the external Intel dataset is gated behind manual Hugging Face access approval. This guide and [`prepare_intel_welding_dataset.py`](../stage5_science/prepare_intel_welding_dataset.py) provide the verified primary metadata, exact schema adapter, and drop-in commands to upgrade `WP-D1` onto the real Intel production-floor dataset once access is granted.
 
 ---
 
@@ -73,12 +73,12 @@ Per sample subdirectory, the dataset stores:
 
 ### Step 1 : Request Gated Access & Authenticate
 1. Visit `https://huggingface.co/datasets/IntelLabs/Intel_Robotic_Welding_Multimodal_Dataset`, sign in with non-anonymous contact details, and accept the **Intel Research Use License Agreement**.
-2. Once approved, authenticate locally (or on `chirx`):
+2. Once approved, authenticate locally (or on a local GPU workstation):
    ```bash
    huggingface-cli login
    ```
 
-### Step 2 : Download Dataset Snapshot (Multi-GB, Run on `chirx` or Local Storage)
+### Step 2 : Download Dataset Snapshot (Multi-GB, Run on a Local GPU Workstation or Local Storage)
 ```bash
 huggingface-cli download \
   IntelLabs/Intel_Robotic_Welding_Multimodal_Dataset \

@@ -1,0 +1,205 @@
+{
+  "work_package": "Track_E_Phase_E0_ALCHEMI_Welding_Benchmark",
+  "checkpoint": "medium-mpa-0",
+  "seed": 42,
+  "environment": {
+    "gpu_name": "NVIDIA L4",
+    "compute_capability": "8.9",
+    "gpu_total_mem_gb": 22.03,
+    "peak_vram_allocated_gb": 9.272,
+    "has_cxx_compiler": true,
+    "cueq_enabled": false,
+    "stress_enabled": true,
+    "packages": {
+      "nvalchemi-toolkit": "0.3.0",
+      "nvalchemi-toolkit-ops": "0.6.0",
+      "mace-torch": "0.3.15",
+      "cuequivariance-torch": "0.14.1",
+      "warp-lang": "1.20.1",
+      "torch": "2.14.1+cu130",
+      "ase": "3.30.0"
+    },
+    "model_load_sec": 8.59
+  },
+  "stage1_variable_cell_relaxation": {
+    "wall_sec": 41.501,
+    "fmax_threshold_eV_A": 0.05,
+    "max_lattice_err_pct": 0.013,
+    "systems": {
+      "Fe_bcc_128": {
+        "n_atoms": 128,
+        "energy_eV": -1083.996338,
+        "energy_per_atom_eV": -8.468721,
+        "fmax_eV_A": 0.043726,
+        "status": 1,
+        "converged": true,
+        "volume_A3": 1507.2406,
+        "a_relaxed_A": 2.86638,
+        "a_exp_RT_A": 2.866,
+        "a_rel_err_pct": 0.013
+      },
+      "Fe_bcc_H_tet_129": {
+        "n_atoms": 129,
+        "energy_eV": -1086.830688,
+        "energy_per_atom_eV": -8.425044,
+        "fmax_eV_A": 0.03011,
+        "status": 1,
+        "converged": true,
+        "volume_A3": 1507.429,
+        "a_relaxed_A": 2.8665,
+        "min_Fe_H_dist_A": 1.6591,
+        "four_nn_Fe_H_mean_A": 1.6662
+      },
+      "Ni_fcc_108": {
+        "n_atoms": 108,
+        "energy_eV": -624.950378,
+        "energy_per_atom_eV": -5.786578,
+        "fmax_eV_A": 0.049328,
+        "status": 1,
+        "converged": true,
+        "volume_A3": 1181.5062,
+        "a_relaxed_A": 3.5239,
+        "a_exp_RT_A": 3.524,
+        "a_rel_err_pct": 0.003
+      },
+      "Al_fcc_108": {
+        "n_atoms": 108,
+        "energy_eV": -403.877625,
+        "energy_per_atom_eV": -3.739608,
+        "fmax_eV_A": 0.044884,
+        "status": 1,
+        "converged": true,
+        "volume_A3": 1793.301,
+        "a_relaxed_A": 4.04977,
+        "a_exp_RT_A": 4.05,
+        "a_rel_err_pct": 0.006
+      }
+    },
+    "h_interstitial_thermodynamics": {
+      "E_H2_eV": -6.51849,
+      "H2_bond_length_A": 0.7508,
+      "dE_sol_H_bcc_Fe_eV": 0.42489,
+      "dV_H_interstitial_A3": 0.1884,
+      "literature_dE_sol_ferromagnetic_bcc_Fe_eV_range": [
+        0.2,
+        0.32
+      ],
+      "literature_dV_H_bcc_Fe_A3_range": [
+        2.5,
+        3.8
+      ]
+    }
+  },
+  "stage2_nve_conservation": {
+    "n_steps": 50,
+    "dt_fs": 0.5,
+    "wall_sec": 14.556,
+    "max_abs_dev_meV_per_atom_worst": 0.0066,
+    "per_system": {
+      "Fe_bcc_128": {
+        "max_abs_dev_meV_per_atom": 0.0038,
+        "end_drift_meV_per_atom": 0.0038
+      },
+      "Fe_bcc_H_tet_129": {
+        "max_abs_dev_meV_per_atom": 0.0066,
+        "end_drift_meV_per_atom": 0.0047
+      },
+      "Ni_fcc_108": {
+        "max_abs_dev_meV_per_atom": 0.0034,
+        "end_drift_meV_per_atom": 0.0028
+      },
+      "Al_fcc_108": {
+        "max_abs_dev_meV_per_atom": 0.002,
+        "end_drift_meV_per_atom": 0.0017
+      }
+    }
+  },
+  "stage3_fused_relax_nvt": {
+    "300K": {
+      "wall_sec": 29.142,
+      "exit_status": 2,
+      "statuses": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "all_graduated": true,
+      "finite": true,
+      "final_T_K": {
+        "Fe_bcc_128": 201.7,
+        "Fe_bcc_H_tet_129": 172.84,
+        "Ni_fcc_108": 222.16,
+        "Al_fcc_108": 335.24
+      },
+      "rmsd_A": {
+        "Fe_bcc_128": 0.10686,
+        "Fe_bcc_H_tet_129": 0.10513,
+        "Ni_fcc_108": 0.11681,
+        "Al_fcc_108": 0.2107
+      },
+      "mean_rmsd_A": 0.13487
+    },
+    "1200K": {
+      "wall_sec": 24.303,
+      "exit_status": 2,
+      "statuses": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "all_graduated": true,
+      "finite": true,
+      "final_T_K": {
+        "Fe_bcc_128": 811.22,
+        "Fe_bcc_H_tet_129": 674.24,
+        "Ni_fcc_108": 815.87,
+        "Al_fcc_108": 962.71
+      },
+      "rmsd_A": {
+        "Fe_bcc_128": 0.1682,
+        "Fe_bcc_H_tet_129": 0.17314,
+        "Ni_fcc_108": 0.17753,
+        "Al_fcc_108": 0.26736
+      },
+      "mean_rmsd_A": 0.19656
+    }
+  },
+  "stage4_zarr_roundtrip": {
+    "n_samples": 4,
+    "max_pos_diff_A": 0.0,
+    "integrity_ok": true
+  },
+  "stage5_throughput_benchmark": {
+    "n_warmup_steps": 5,
+    "n_measured_steps": 20,
+    "batch_4sys": {
+      "n_systems": 4,
+      "n_atoms": 473,
+      "batched_sec": 4.2287,
+      "sequential_sec": 4.1397,
+      "speedup": 0.979,
+      "batched_atoms_steps_per_sec": 2237.1,
+      "sequential_atoms_steps_per_sec": 2285.2
+    },
+    "batch_16sys": {
+      "n_systems": 16,
+      "n_atoms": 1892,
+      "batched_sec": 16.133,
+      "sequential_sec": 16.5589,
+      "speedup": 1.026,
+      "batched_atoms_steps_per_sec": 2345.5,
+      "sequential_atoms_steps_per_sec": 2285.2
+    }
+  },
+  "gates": {
+    "E0_1_cuda_stack_zero_nans": true,
+    "E0_2_relax_converged_and_lattice_le_3pct": true,
+    "E0_3_nve_drift_lt_5meV_per_atom": true,
+    "E0_4_fused_nvt_thermal_and_zarr_ok": true,
+    "E0_5_batched_speedup_gt_1_5x_and_3x": false,
+    "all_e0_gates_passed": false
+  },
+  "total_wall_sec": 192.89
+}

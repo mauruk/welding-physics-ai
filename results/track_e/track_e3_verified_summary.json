@@ -1,0 +1,166 @@
+{
+  "work_package": "Track_E_Phase_E3_MLIP_Alloys_LoRA_Distillation",
+  "source_log": "track_e3_alchemi_verified_stdout.log",
+  "exit_code": 0,
+  "elapsed_sec": 749.2,
+  "gpu": "NVIDIA L4 (22 GiB, SM 8.9, CUDA 13.0, enable_cueq=True)",
+  "part1_foundation_mlip_head_to_head": {
+    "wall_sec": 266.7,
+    "overall_winner": "medium-omat-0",
+    "selected_teacher": "medium-omat-0",
+    "models": {
+      "medium-mpa-0": {
+        "E_300K_QH_GPa": {
+          "Fe_bcc": 255.88,
+          "Ni_fcc": 238.85,
+          "Al_fcc": 71.33
+        },
+        "mean_E_300K_rel_err_pct": 14.4,
+        "alpha_L_1e6_per_K": {
+          "Fe_bcc": 3.74,
+          "Ni_fcc": 13.1,
+          "Al_fcc": 28.55
+        },
+        "dV_gamma_to_alpha_pct": 15.6,
+        "composite_error_score": 31.13
+      },
+      "medium-omat-0": {
+        "E_300K_QH_GPa": {
+          "Fe_bcc": 260.5,
+          "Ni_fcc": 223.25,
+          "Al_fcc": 65.31
+        },
+        "mean_E_300K_rel_err_pct": 14.1,
+        "alpha_L_1e6_per_K": {
+          "Fe_bcc": 8.18,
+          "Ni_fcc": 13.84,
+          "Al_fcc": 29.27
+        },
+        "dV_gamma_to_alpha_pct": 18.9,
+        "composite_error_score": 30.64
+      },
+      "mace-matpes-r2scan-0": {
+        "E_300K_QH_GPa": {
+          "Fe_bcc": 214.23,
+          "Ni_fcc": 252.97,
+          "Al_fcc": 90.61
+        },
+        "mean_E_300K_rel_err_pct": 19.3,
+        "alpha_L_1e6_per_K": {
+          "Fe_bcc": 14.09,
+          "Ni_fcc": 13.8,
+          "Al_fcc": 23.72
+        },
+        "dV_gamma_to_alpha_pct": -3.7,
+        "composite_error_score": 30.94
+      }
+    }
+  },
+  "part2_real_welding_alloys": {
+    "wall_sec": 12.2,
+    "teacher_model": "medium-omat-0",
+    "S960QL": {
+      "E_0K_GPa": 267.2,
+      "rho_0K_kg_m3": 7971.7
+    },
+    "Inconel_718": {
+      "E_0K_GPa": 215.66,
+      "rho_0K_kg_m3": 8464.0,
+      "dE_seg_Nb_Ni100_eV": 0.161
+    },
+    "Al_2219": {
+      "E_0K_GPa": 81.88,
+      "rho_0K_kg_m3": 2860.1,
+      "dE_seg_Cu_Al100_eV": -0.107
+    }
+  },
+  "part3_zarr_dataset_and_epistemic_audit": {
+    "n_train": 111,
+    "n_test": 42,
+    "n_test_solid": 24,
+    "n_test_melt": 18,
+    "zarr_fields": [
+      "atom_categories",
+      "atomic_masses",
+      "atomic_numbers",
+      "cell",
+      "energy",
+      "forces",
+      "pbc",
+      "positions",
+      "stress",
+      "teacher_energy",
+      "teacher_forces",
+      "teacher_stress",
+      "velocities"
+    ],
+    "epistemic_uncertainty_3_models": {
+      "solid_force_std_meV_per_A": 60.7,
+      "melt_force_std_meV_per_A": 94.7,
+      "melt_over_solid_ratio": 1.56,
+      "solid_stress_std_GPa": 0.564,
+      "melt_stress_std_GPa": 0.725
+    }
+  },
+  "part4_equivariant_lora_finetuning": {
+    "wall_sec": 256.0,
+    "base_model": "medium-mpa-0",
+    "teacher_target": "medium-omat-0",
+    "adapters_inserted": 15,
+    "lora_params": 87984,
+    "total_trainable_params": 251844,
+    "total_base_params": 9151188,
+    "trainable_fraction_pct": 2.75,
+    "epochs": 20,
+    "before_lora": {
+      "energy_mae_meV_per_atom": 6.99,
+      "force_mae_solid_meV_per_A": 70.7,
+      "force_mae_melt_meV_per_A": 88.3,
+      "stress_mae_GPa": 0.451,
+      "E_Fe_GPa": 269.1,
+      "E_Ni_GPa": 248.8,
+      "E_Inconel718_GPa": 218.35
+    },
+    "after_lora_reloaded": {
+      "energy_mae_meV_per_atom": 1.97,
+      "force_mae_solid_meV_per_A": 21.1,
+      "force_mae_melt_meV_per_A": 44.1,
+      "stress_mae_GPa": 0.135,
+      "E_Fe_GPa": 263.79,
+      "E_Ni_GPa": 238.73,
+      "E_Inconel718_GPa": 217.73
+    }
+  },
+  "part5_offline_knowledge_distillation": {
+    "wall_sec": 124.9,
+    "teacher_model": "medium-omat-0",
+    "student_model": "small-0b2",
+    "student_zero_shot": {
+      "energy_mae_meV_per_atom": 31.56,
+      "force_mae_solid_meV_per_A": 172.5,
+      "force_mae_melt_meV_per_A": 190.1,
+      "stress_mae_GPa": 0.757
+    },
+    "student_distilled": {
+      "energy_mae_meV_per_atom": 19.41,
+      "force_mae_solid_meV_per_A": 26.6,
+      "force_mae_melt_meV_per_A": 55.1,
+      "stress_mae_GPa": 0.221
+    },
+    "throughput_12sys_1380atoms_80steps": {
+      "teacher_sec": 5.2,
+      "teacher_atoms_steps_per_sec": 21244,
+      "student_sec": 3.71,
+      "student_atoms_steps_per_sec": 29732,
+      "student_speedup_x": 1.4
+    }
+  },
+  "gates": {
+    "E3_1_three_foundation_mlips_benchmarked": false,
+    "E3_2_real_welding_alloys_and_epistemic_audit": true,
+    "E3_3_zarr_teacher_dataset_labeled": true,
+    "E3_4_equivariant_lora_improved_heldout_and_reloaded": true,
+    "E3_5_distilled_student_improved_and_faster": false,
+    "all_e3_gates_passed": false
+  }
+}
